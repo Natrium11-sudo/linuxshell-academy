@@ -1,0 +1,49 @@
+name: mkdir
+short:
+  en: "Create directories"
+  de: "Verzeichnisse erstellen"
+description:
+  en: |
+    `mkdir` creates one or more directories. With `-p` it also creates missing
+    parent directories and does not complain if the target already exists, which
+    makes it safe to use in scripts. New directories get 755 minus your umask
+    (usually 022), so 755 by default.
+  de: |
+    `mkdir` erstellt ein oder mehrere Verzeichnisse. Mit `-p` legt es fehlende
+    übergeordnete Verzeichnisse mit an und beschwert sich nicht, wenn das Ziel
+    schon existiert — ideal für Skripte. Neue Verzeichnisse bekommen 755 minus
+    deine umask (meist 022), also standardmäßig 755.
+syntax: "mkdir [-p] [-m MODE] DIRECTORY..."
+options:
+  - flag: "-p, --parents"
+    description:
+      en: "Create parents as needed; no error if the directory exists."
+      de: "Übergeordnete Verzeichnisse anlegen; kein Fehler, wenn es das Verzeichnis schon gibt."
+  - flag: "-m, --mode"
+    description:
+      en: "Set the mode explicitly, e.g. `-m 700` for a private directory."
+      de: "Modus explizit setzen, z. B. `-m 700` für ein privates Verzeichnis."
+examples:
+  - command: "mkdir projects"
+    explanation:
+      en: "Create one directory in the current directory."
+      de: "Ein Verzeichnis im aktuellen Verzeichnis erstellen."
+  - command: "mkdir -p ~/notes/2026/november"
+    explanation:
+      en: "Create the whole path, including any missing parents."
+      de: "Den ganzen Pfad anlegen, inklusive fehlender übergeordneter Verzeichnisse."
+mistakes:
+  en:
+    - "Forgetting `-p` and getting 'No such file or directory' for a nested path."
+    - "Creating directories as root with sudo — they then belong to root."
+    - "Using spaces in names without quotes: `mkdir my dir` creates two directories."
+  de:
+    - "`-p` vergessen und bei einem verschachtelten Pfad 'No such file or directory' bekommen."
+    - "Verzeichnisse mit sudo als root anlegen — sie gehören dann root."
+    - "Leerzeichen im Namen ohne Anführungszeichen: `mkdir mein ordner` erstellt zwei Verzeichnisse."
+when:
+  en: "Before creating files in a new structure, e.g. a project folder."
+  de: "Bevor du Dateien in einer neuen Struktur anlegst, z. B. einem Projektordner."
+related: [touch, cp, rmdir]
+man: mkdir
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

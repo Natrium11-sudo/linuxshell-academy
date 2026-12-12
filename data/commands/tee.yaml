@@ -1,0 +1,47 @@
+name: tee
+short:
+  en: "Write a stream to a file and to the terminal"
+  de: "Einen Strom in eine Datei und ins Terminal schreiben"
+description:
+  en: |
+    A redirect (`>`) sends output only to the file. `tee` splits it: the text
+    appears on the terminal and lands in the file at the same time. `tee -a`
+    appends instead of overwriting. This is how you keep watching a log while
+    saving it.
+  de: |
+    Eine Umleitung (`>`) schickt die Ausgabe nur in die Datei. `tee` teilt sie:
+    Der Text erscheint im Terminal und landet gleichzeitig in der Datei.
+    `tee -a` hängt an, statt zu überschreiben. So siehst du weiter zu und
+    speicherst trotzdem.
+syntax: "COMMAND | tee [OPTION]... FILE..."
+options:
+  - flag: "-a"
+    description:
+      en: "Append to the file instead of truncating it."
+      de: "An die Datei anhängen, statt sie zu leeren."
+  - flag: "-i"
+    description:
+      en: "Ignore interrupt signals, keep writing."
+      de: "Unterbrechungssignale ignorieren und weiterschreiben."
+examples:
+  - command: "ls -l | tee listing.txt"
+    explanation:
+      en: "See the listing and save an identical copy."
+      de: "Die Auflistung sehen und eine identische Kopie speichern."
+  - command: "make 2>&1 | tee -a build.log"
+    explanation:
+      en: "Watch the build and keep a growing log of it."
+      de: "Den Build verfolgen und ein wachsendes Log davon behalten."
+mistakes:
+  en:
+    - "Forgetting `-a` and overwriting yesterday's log."
+    - "Using tee where a plain `>` would do and printing noise to the screen."
+  de:
+    - "`-a` vergessen und das Log von gestern überschreiben."
+    - "tee nutzen, wo ein einfaches `>` reicht, und den Bildschirm zumüllen."
+when:
+  en: "When you want to see and keep the same output."
+  de: "Wenn du dieselbe Ausgabe sehen und behalten willst."
+related: [cat, grep, sort]
+man: tee
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

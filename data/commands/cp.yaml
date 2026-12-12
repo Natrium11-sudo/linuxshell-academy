@@ -1,0 +1,53 @@
+name: cp
+short:
+  en: "Copy files and directories"
+  de: "Dateien und Verzeichnisse kopieren"
+description:
+  en: |
+    `cp SOURCE DEST` copies a file, `cp SOURCE... DIR` copies several files into
+    a directory. Directories need `-r` (recursive). Without `-i` an existing
+    target is overwritten silently, which is the most common way to lose data in
+    a terminal.
+  de: |
+    `cp QUELLE ZIEL` kopiert eine Datei, `cp QUELLE... VERZEICHNIS` kopiert
+    mehrere Dateien in ein Verzeichnis. Verzeichnisse brauchen `-r` (rekursiv).
+    Ohne `-i` wird ein vorhandenes Ziel still überschrieben — der häufigste Weg,
+    im Terminal Daten zu verlieren.
+syntax: "cp [OPTION]... SOURCE... DEST"
+options:
+  - flag: "-r, -R"
+    description:
+      en: "Copy directories recursively."
+      de: "Verzeichnisse rekursiv kopieren."
+  - flag: "-i"
+    description:
+      en: "Ask before overwriting an existing file."
+      de: "Vor dem Überschreiben einer vorhandenen Datei nachfragen."
+  - flag: "-a"
+    description:
+      en: "Archive mode: recursive, keeps permissions and timestamps."
+      de: "Archivmodus: rekursiv, behält Rechte und Zeitstempel."
+examples:
+  - command: "cp notes.txt notes-backup.txt"
+    explanation:
+      en: "Make a copy with a new name in the same directory."
+      de: "Eine Kopie mit neuem Namen im selben Verzeichnis erstellen."
+  - command: "cp -r projects projects-backup"
+    explanation:
+      en: "Copy a whole directory tree."
+      de: "Einen ganzen Verzeichnisbaum kopieren."
+mistakes:
+  en:
+    - "Copying a directory without `-r` — the command reports 'omitting directory'."
+    - "Swapping source and destination: `cp new old` overwrites old with new."
+    - "Assuming `cp` keeps permissions; use `-a` or `-p` if that matters."
+  de:
+    - "Ein Verzeichnis ohne `-r` kopieren — der Befehl meldet 'omitting directory'."
+    - "Quelle und Ziel vertauschen: `cp neu alt` überschreibt alt mit neu."
+    - "Annehmen, `cp` behalte Rechte; nutze `-a` oder `-p`, wenn das wichtig ist."
+when:
+  en: "Before editing a configuration file — copy it first, then edit the copy."
+  de: "Bevor du eine Konfigurationsdatei bearbeitest — erst kopieren, dann die Kopie bearbeiten."
+related: [mv, rm, rsync]
+man: cp
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

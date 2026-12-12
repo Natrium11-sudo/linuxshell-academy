@@ -1,0 +1,55 @@
+name: sort
+short:
+  en: "Sort the lines of a text stream"
+  de: "Die Zeilen eines Textstroms sortieren"
+description:
+  en: |
+    `sort` orders lines alphabetically by default, using the current locale.
+    `-n` sorts numerically (`10` after `9` instead of before `2`), `-r`
+    reverses, `-u` removes duplicates and `-k` selects a field. It reads a file
+    or standard input, so it is usually the middle of a pipe.
+  de: |
+    `sort` ordnet Zeilen standardmäßig alphabetisch nach der aktuellen Locale.
+    `-n` sortiert numerisch (`10` nach `9` statt vor `2`), `-r` dreht um,
+    `-u` entfernt Duplikate und `-k` wählt ein Feld. Es liest eine Datei oder
+    die Standardeingabe und steht daher meist in der Mitte einer Pipe.
+syntax: "sort [OPTION]... [FILE]..."
+options:
+  - flag: "-n"
+    description:
+      en: "Compare as numbers, not as text."
+      de: "Als Zahlen vergleichen, nicht als Text."
+  - flag: "-r"
+    description:
+      en: "Reverse the order."
+      de: "Die Reihenfolge umdrehen."
+  - flag: "-u"
+    description:
+      en: "Print only unique lines."
+      de: "Nur eindeutige Zeilen ausgeben."
+  - flag: "-k N"
+    description:
+      en: "Sort by the Nth whitespace-separated field."
+      de: "Nach dem N-ten durch Leerraum getrennten Feld sortieren."
+examples:
+  - command: "sort names.txt"
+    explanation:
+      en: "Alphabetical order, one line each."
+      de: "Alphabetische Reihenfolge, eine Zeile pro Eintrag."
+  - command: "sort -n sizes.txt | tail -1"
+    explanation:
+      en: "The largest number in the file."
+      de: "Die größte Zahl in der Datei."
+mistakes:
+  en:
+    - "Sorting numbers without `-n`, which puts 10 before 2."
+    - "Expecting `sort` to remove duplicates without `-u`."
+  de:
+    - "Zahlen ohne `-n` sortieren, wodurch 10 vor 2 steht."
+    - "Erwarten, dass `sort` ohne `-u` Duplikate entfernt."
+when:
+  en: "Before comparing, deduplicating or taking the top of a list."
+  de: "Bevor du Listen vergleichst, entdoppelst oder die Spitze nimmst."
+related: [uniq, wc, grep]
+man: sort
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

@@ -1,0 +1,183 @@
+schema_version: 1
+id: basics_01
+module: 01_basics
+order: 1
+level: beginner
+estimated_minutes: 8
+tags: [shell, prompt, echo, history]
+
+title:
+  en: "The shell, the prompt and your first command"
+  de: "Die Shell, der Prompt und dein erster Befehl"
+
+summary:
+  en: "Where commands go, what the prompt tells you, and how to run your first one."
+  de: "Wohin Befehle gehören, was der Prompt verrät und wie du den ersten ausführst."
+
+goals:
+  en:
+    - "Explain what a shell is and what it does with your input"
+    - "Read the information in the prompt"
+    - "Run a command and see its output"
+    - "Find your past commands with history"
+  de:
+    - "Erklären, was eine Shell ist und was sie mit deiner Eingabe macht"
+    - "Die Informationen im Prompt lesen"
+    - "Einen Befehl ausführen und seine Ausgabe sehen"
+    - "Vergangene Befehle mit history finden"
+
+theory:
+  - heading:
+      en: "What a shell is"
+      de: "Was eine Shell ist"
+    body:
+      en: |
+        A shell is a program that reads a line, interprets it, and starts
+        something. In Arch Linux the default is bash. It also does smaller jobs
+        that look like magic until you know them: expanding `~` to your home
+        directory, turning `*.txt` into a list of files, and remembering what you
+        typed. The shell is the layer between you and the programs.
+      de: |
+        Eine Shell ist ein Programm, das eine Zeile liest, sie interpretiert und
+        etwas startet. Unter Arch Linux ist das standardmäßig bash. Sie erledigt
+        außerdem Kleinigkeiten, die wie Magie wirken, bis man sie kennt: `~` wird
+        zum Home-Verzeichnis, `*.txt` zu einer Dateiliste, und sie merkt sich, was
+        du getippt hast. Die Shell ist die Schicht zwischen dir und den Programmen.
+  - heading:
+      en: "Reading the prompt"
+      de: "Den Prompt lesen"
+    body:
+      en: |
+        `learner@linuxshell:~$` tells you three things: the user (`learner`), the
+        host (`linuxshell`) and the current directory (`~` is your home). The `$`
+        means you are a normal user; a `#` would mean root. The prompt is only a
+        reminder — `pwd` prints the exact path.
+      de: |
+        `learner@linuxshell:~$` verrät drei Dinge: den Benutzer (`learner`), den
+        Rechner (`linuxshell`) und das aktuelle Verzeichnis (`~` ist dein Home).
+        Das `$` bedeutet normaler Benutzer; ein `#` stünde für root. Der Prompt
+        ist nur eine Erinnerung — `pwd` gibt den exakten Pfad aus.
+
+examples:
+  - command: "echo hello"
+    explanation:
+      en: "`echo` prints its arguments. The shell builds the argument list before echo runs."
+      de: "`echo` gibt seine Argumente aus. Die Shell baut die Argumentliste, bevor echo läuft."
+    output: "hello"
+  - command: "history"
+    explanation:
+      en: "Shows the numbered list of commands from this session."
+      de: "Zeigt die nummerierte Liste der Befehle dieser Sitzung."
+  - command: "clear"
+    explanation:
+      en: "Clears the visible terminal output. The history stays intact."
+      de: "Leert die sichtbare Terminalausgabe. Die History bleibt erhalten."
+
+common_mistakes:
+  en:
+    - "Typing a command into the wrong window (editor, browser) instead of the terminal."
+    - "Forgetting the space between command and argument: `echohello` is a different command."
+    - "Thinking the prompt disappears because the command failed — it failed, the shell is still there."
+  de:
+    - "Einen Befehl ins falsche Fenster tippen (Editor, Browser) statt ins Terminal."
+    - "Das Leerzeichen zwischen Befehl und Argument vergessen: `echohello` ist ein anderer Befehl."
+    - "Denken, der Prompt sei weg, weil der Befehl fehlschlug — er schlug fehl, die Shell ist noch da."
+
+simulation_note:
+  en: "This practice shell simulates bash. `echo`, `history` and `clear` behave like the real ones; nothing leaves this app."
+  de: "Diese Übungsshell simuliert bash. `echo`, `history` und `clear` verhalten sich wie die echten; nichts verlässt diese App."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Print the word hello."
+      de: "Gib das Wort hello aus."
+    hint:
+      en: "`echo` followed by a space and the text."
+      de: "`echo`, dann ein Leerzeichen und der Text."
+    solution:
+      commands: ["echo hello"]
+      explanation:
+        en: "The shell splits the line into the command `echo` and one argument `hello`."
+        de: "Die Shell teilt die Zeile in den Befehl `echo` und ein Argument `hello`."
+    checks:
+      - type: command_executed
+        argv: ["echo", "hello"]
+      - type: output_matches
+        pattern: "^hello$"
+        scope: last
+        fail_hint:
+          en: "The output should be exactly `hello`. Did you add extra words?"
+          de: "Die Ausgabe sollte genau `hello` sein. Hast du zusätzliche Wörter getippt?"
+
+  - id: task_2
+    text:
+      en: "Show the command history of this session."
+      de: "Zeige den Befehlsverlauf dieser Sitzung."
+    hint:
+      en: "The command is called like the feature: history."
+      de: "Der Befehl heißt wie die Funktion: history."
+    solution:
+      commands: ["history"]
+      explanation:
+        en: "`history` prints every command with a number. `!42` would repeat number 42."
+        de: "`history` gibt jeden Befehl mit Nummer aus. `!42` würde Nummer 42 wiederholen."
+    checks:
+      - type: command_executed
+        argv: ["history"]
+      - type: output_matches
+        pattern: "echo hello"
+        scope: last
+        fail_hint:
+          en: "Your earlier `echo hello` should appear in the history output."
+          de: "Dein früheres `echo hello` sollte in der History-Ausgabe stehen."
+
+  - id: task_3
+    text:
+      en: "Clear the visible terminal output."
+      de: "Leere die sichtbare Terminalausgabe."
+    hint:
+      en: "One word, four letters. It does not delete your history."
+      de: "Ein Wort, fünf Buchstaben. Die History wird dabei nicht gelöscht."
+    solution:
+      commands: ["clear"]
+      explanation:
+        en: "`clear` only clears the screen; the scrollback in a real terminal usually keeps the old lines."
+        de: "`clear` leert nur den Bildschirm; ein echtes Terminal behält die alten Zeilen meist im Scrollback."
+    checks:
+      - type: command_executed
+        argv: ["clear"]
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What does the `$` at the end of the prompt usually mean?"
+      de: "Was bedeutet das `$` am Ende des Prompts normalerweise?"
+    options:
+      - text:
+          en: "You are working as a normal user."
+          de: "Du arbeitest als normaler Benutzer."
+        correct: true
+      - text:
+          en: "The shell is waiting for a password."
+          de: "Die Shell wartet auf ein Passwort."
+        correct: false
+      - text:
+          en: "The last command failed."
+          de: "Der letzte Befehl ist fehlgeschlagen."
+        correct: false
+    explanation:
+      en: "`$` is the normal user, `#` is root. A failed command does not change the prompt by default."
+      de: "`$` steht für den normalen Benutzer, `#` für root. Ein fehlgeschlagener Befehl ändert den Prompt standardmäßig nicht."
+
+related_commands: [echo, history, man]
+
+archwiki:
+  - title:
+      en: "Bash"
+      de: "Bash"
+    url: "https://wiki.archlinux.org/title/Bash"

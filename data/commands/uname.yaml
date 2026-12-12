@@ -1,0 +1,52 @@
+name: uname
+short:
+  en: "Print system information"
+  de: "Systeminformationen ausgeben"
+description:
+  en: |
+    `uname` prints what the kernel knows about itself. Plain `uname` says
+    `Linux`; `uname -r` prints the kernel release, which is the number you
+    need when a module or driver complains. `uname -a` prints everything:
+    kernel name, hostname, release, build, architecture and operating system.
+  de: |
+    `uname` gibt aus, was der Kernel über sich selbst weiß. Ein einfaches
+    `uname` sagt `Linux`; `uname -r` gibt die Kernel-Version aus, die Zahl, die
+    du brauchst, wenn ein Modul oder Treiber sich beschwert. `uname -a` gibt
+    alles aus: Kernelname, Hostname, Version, Build, Architektur und
+    Betriebssystem.
+syntax: "uname [OPTION]..."
+options:
+  - flag: "-r"
+    description:
+      en: "Kernel release, e.g. 6.12.4-arch1-1."
+      de: "Kernel-Version, z. B. 6.12.4-arch1-1."
+  - flag: "-m"
+    description:
+      en: "Machine architecture, usually x86_64."
+      de: "Rechnerarchitektur, meist x86_64."
+  - flag: "-a"
+    description:
+      en: "All available information on one line."
+      de: "Alle verfügbaren Informationen in einer Zeile."
+examples:
+  - command: "uname -r"
+    explanation:
+      en: "Which kernel am I running right now?"
+      de: "Welchen Kernel nutze ich gerade?"
+  - command: "uname -a"
+    explanation:
+      en: "Everything in one line — handy when asking for help."
+      de: "Alles in einer Zeile — praktisch, wenn du um Hilfe bittest."
+mistakes:
+  en:
+    - "Confusing the kernel release with the distribution version."
+    - "Pasting `uname -a` into bug reports without removing the hostname."
+  de:
+    - "Die Kernel-Version mit der Distributionsversion verwechseln."
+    - "`uname -a` in Bugreports kopieren, ohne den Hostnamen zu entfernen."
+when:
+  en: "Before installing kernel modules, drivers or reporting a bug."
+  de: "Vor der Installation von Kernelmodulen, Treibern oder einem Bugreport."
+related: [uptime, cat]
+man: uname
+archwiki: "https://wiki.archlinux.org/title/Kernel"

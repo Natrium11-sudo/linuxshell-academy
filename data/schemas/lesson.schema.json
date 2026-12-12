@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linuxshell.academy/schemas/lesson.schema.json",
+  "title": "LinuxShell Academy lesson",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "module",
+    "order",
+    "level",
+    "estimated_minutes",
+    "title",
+    "summary",
+    "goals",
+    "theory",
+    "examples",
+    "environment",
+    "tasks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "module": { "type": "string", "pattern": "^[0-9]{2}_[a-z0-9_]+$" },
+    "order": { "type": "integer", "minimum": 1 },
+    "level": { "enum": ["beginner", "intermediate", "advanced"] },
+    "estimated_minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
+    "prerequisites": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "systems": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["arch", "fedora", "ubuntu"] }
+    },
+    "title": { "$ref": "#/$defs/localizedText" },
+    "summary": { "$ref": "#/$defs/localizedText" },
+    "goals": { "$ref": "#/$defs/localizedList" },
+    "theory": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["body"],
+        "additionalProperties": false,
+        "properties": {
+          "heading": { "$ref": "#/$defs/localizedText" },
+          "body": { "$ref": "#/$defs/localizedText" }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "explanation"],
+        "additionalProperties": false,
+        "properties": {
+          "command": { "type": "string", "minLength": 1 },
+          "explanation": { "$ref": "#/$defs/localizedText" },
+          "output": { "type": "string" }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["base"],
+      "additionalProperties": false,
+      "properties": {
+        "base": { "type": "string" },
+        "cwd": { "type": "string", "pattern": "^/" },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string", "pattern": "^/" },
+              "kind": { "enum": ["file", "dir", "symlink"] },
+              "content": { "type": "string" },
+              "mode": { "type": "string", "pattern": "^0?[0-7]{3,4}$" },
+              "owner": { "type": "string" },
+              "group": { "type": "string" },
+              "target": { "type": "string" }
+            }
+          }
+        },
+        "pacman": { "type": "object" },
+        "packages": { "type": "object" }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/task" }
+    },
+    "quiz": { "type": "array", "items": { "$ref": "#/$defs/quizQuestion" } },
+    "common_mistakes": { "$ref": "#/$defs/localizedList" },
+    "simulation_note": { "$ref": "#/$defs/localizedText" },
+    "related_commands": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "archwiki": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "$ref": "#/$defs/localizedText" },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "required": ["en"],
+      "additionalProperties": { "type": "string" },
+      "minProperties": 2,
+      "properties": { "en": { "type": "string", "minLength": 1 } }
+    },
+    "localizedList": {
+      "type": "object",
+      "required": ["en", "de"],
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "de": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "command_executed",
+            "commands_in_order",
+            "current_directory_is",
+            "path_exists",
+            "path_absent",
+            "permissions_are",
+            "file_contents",
+            "listing_equals",
+            "output_matches",
+            "exit_code_is",
+            "sim_state"
+          ]
+        },
+        "fail_hint": { "$ref": "#/$defs/localizedText" }
+      }
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "text", "solution", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "text": { "$ref": "#/$defs/localizedText" },
+        "hint": { "$ref": "#/$defs/localizedText" },
+        "solution": {
+          "type": "object",
+          "required": ["commands"],
+          "additionalProperties": false,
+          "properties": {
+            "commands": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "explanation": { "$ref": "#/$defs/localizedText" }
+          }
+        },
+        "checks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/check" } }
+      }
+    },
+    "quizQuestion": {
+      "type": "object",
+      "required": ["id", "question", "options"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "$ref": "#/$defs/localizedText" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "$ref": "#/$defs/localizedText" },
+              "correct": { "type": "boolean" }
+            }
+          }
+        },
+        "explanation": { "$ref": "#/$defs/localizedText" }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+name: mv
+short:
+  en: "Move or rename files and directories"
+  de: "Dateien und Verzeichnisse verschieben oder umbenennen"
+description:
+  en: |
+    `mv` moves a file or directory to a new path, which is also how you rename
+    it. Moving inside the same filesystem is instant and does not copy data.
+    An existing target file is overwritten without asking unless you use `-i`.
+  de: |
+    `mv` verschiebt eine Datei oder ein Verzeichnis auf einen neuen Pfad — so
+    benennt man auch um. Innerhalb desselben Dateisystems ist das sofort erledigt
+    und kopiert keine Daten. Ein vorhandenes Ziel wird ohne Nachfrage
+    überschrieben, außer du nutzt `-i`.
+syntax: "mv [OPTION]... SOURCE... DEST"
+options:
+  - flag: "-i"
+    description:
+      en: "Ask before overwriting."
+      de: "Vor dem Überschreiben nachfragen."
+  - flag: "-n"
+    description:
+      en: "Never overwrite an existing file."
+      de: "Nie eine vorhandene Datei überschreiben."
+  - flag: "-v"
+    description:
+      en: "Print what was moved — helpful while learning."
+      de: "Ausgeben, was verschoben wurde — hilfreich beim Lernen."
+examples:
+  - command: "mv notes.txt notes-2026.txt"
+    explanation:
+      en: "Rename a file in place."
+      de: "Eine Datei an Ort und Stelle umbenennen."
+  - command: "mv *.txt archive/"
+    explanation:
+      en: "Move all text files into the archive directory."
+      de: "Alle Textdateien ins archive-Verzeichnis verschieben."
+mistakes:
+  en:
+    - "Overwriting an existing file because `mv` does not ask by default."
+    - "Moving a file into a directory that does not exist — it becomes a rename."
+  de:
+    - "Eine vorhandene Datei überschreiben, weil `mv` nicht standardmäßig nachfragt."
+    - "Eine Datei in ein nicht existierendes Verzeichnis verschieben — daraus wird ein Umbenennen."
+when:
+  en: "To reorganise files, or to rename without copying the data."
+  de: "Um Dateien zu ordnen oder umzubenennen, ohne Daten zu kopieren."
+related: [cp, rm, mkdir]
+man: mv
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

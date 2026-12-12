@@ -1,0 +1,177 @@
+schema_version: 1
+id: filesystem_02
+module: 02_filesystem
+order: 2
+level: beginner
+estimated_minutes: 12
+prerequisites: [filesystem_01]
+tags: [paths, absolute, relative, filesystem tree]
+
+title:
+  en: "Absolute and relative paths"
+  de: "Absolute und relative Pfade"
+
+summary:
+  en: "Why the same directory can be reached with three different paths, and when to use which."
+  de: "Warum dasselbe Verzeichnis über drei verschiedene Pfade erreichbar ist und wann du welchen nutzt."
+
+goals:
+  en:
+    - "Tell absolute and relative paths apart"
+    - "Use /, ., .. and ~ correctly"
+    - "Know the purpose of /etc, /var, /usr, /tmp and /home"
+  de:
+    - "Absolute und relative Pfade unterscheiden"
+    - "/, ., .. und ~ korrekt verwenden"
+    - "Den Zweck von /etc, /var, /usr, /tmp und /home kennen"
+
+theory:
+  - heading:
+      en: "One tree, many ways"
+      de: "Ein Baum, viele Wege"
+    body:
+      en: |
+        Linux has a single tree that starts at `/`. A path that starts with `/`
+        is absolute: it means the same thing from anywhere. Everything else is
+        relative to the current directory. `.` is the current directory, `..` is
+        the parent, `~` is your home. So `cd ../../home/learner` and
+        `cd /home/learner` can lead to the same place.
+      de: |
+        Linux hat einen einzigen Baum, der bei `/` beginnt. Ein Pfad mit `/` am
+        Anfang ist absolut: Er bedeutet von überall dasselbe. Alles andere ist
+        relativ zum aktuellen Verzeichnis. `.` ist das aktuelle Verzeichnis, `..`
+        das übergeordnete, `~` dein Home. `cd ../../home/learner` und
+        `cd /home/learner` können also am selben Ort landen.
+  - heading:
+      en: "The directories you will meet"
+      de: "Die Verzeichnisse, die dir begegnen"
+    body:
+      en: |
+        `/etc` holds configuration, `/var` variable data such as logs and caches,
+        `/usr` programs and their files, `/tmp` temporary data, `/home` the home
+        directories of users. As a normal user you can read most of it and write
+        almost none of it — that is by design.
+      de: |
+        `/etc` enthält Konfiguration, `/var` veränderliche Daten wie Logs und
+        Caches, `/usr` Programme und ihre Dateien, `/tmp` temporäre Daten,
+        `/home` die Home-Verzeichnisse der Benutzer. Als normaler Benutzer kannst
+        du das meiste lesen und fast nichts schreiben — das ist Absicht.
+
+examples:
+  - command: "cd /var/log"
+    explanation:
+      en: "Absolute path: works from any directory."
+      de: "Absoluter Pfad: funktioniert aus jedem Verzeichnis."
+  - command: "cd ../log"
+    explanation:
+      en: "Relative path: go up one level, then into log."
+      de: "Relativer Pfad: eine Ebene hoch, dann in log."
+  - command: "cd ~/projects"
+    explanation:
+      en: "`~` expands to /home/learner before cd sees the argument."
+      de: "`~` wird zu /home/learner, bevor cd das Argument sieht."
+
+common_mistakes:
+  en:
+    - "Forgetting the leading slash and landing in a subdirectory instead of /etc."
+    - "Using `..` more often than needed and ending up in /."
+    - "Writing to /etc or /usr as a normal user — those paths are read-only for you."
+  de:
+    - "Den führenden Schrägstrich vergessen und in einem Unterverzeichnis statt in /etc landen."
+    - "`..` öfter als nötig nutzen und in / landen."
+    - "Als normaler Benutzer nach /etc oder /usr schreiben — diese Pfade sind für dich schreibgeschützt."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Change into the system configuration directory using an absolute path."
+      de: "Wechsle mit einem absoluten Pfad in das Systemkonfigurations-Verzeichnis."
+    hint:
+      en: "Configuration lives in a three-letter directory directly below /."
+      de: "Konfiguration liegt in einem dre Buchstaben langen Verzeichnis direkt unter /."
+    solution:
+      commands: ["cd /etc"]
+      explanation:
+        en: "`/etc` is absolute, so it works independently of the current directory."
+        de: "`/etc` ist absolut und funktioniert unabhängig vom aktuellen Verzeichnis."
+    checks:
+      - type: current_directory_is
+        path: "/etc"
+        fail_hint:
+          en: "You should be in /etc. `pwd` shows where you are; `cd /etc` goes there."
+          de: "Du solltest in /etc sein. `pwd` zeigt, wo du bist; `cd /etc` bringt dich hin."
+
+  - id: task_2
+    text:
+      en: "From /etc, go back to your home directory using a relative path."
+      de: "Gehe von /etc mit einem relativen Pfad zurück in dein Home-Verzeichnis."
+    hint:
+      en: "One level up, then into home/learner. Do not start the path with /."
+      de: "Eine Ebene hoch, dann in home/learner. Beginne den Pfad nicht mit /."
+    solution:
+      commands: ["cd ../home/learner"]
+      explanation:
+        en: "`../home/learner` is resolved from /etc and ends in /home/learner. `cd ~` would also work, but is not relative to the current directory."
+        de: "`../home/learner` wird von /etc aus aufgelöst und endet in /home/learner. `cd ~` würde auch funktionieren, ist aber nicht relativ zum aktuellen Verzeichnis."
+    checks:
+      - type: current_directory_is
+        path: "/home/learner"
+        fail_hint:
+          en: "Not home yet. From /etc, `cd ../home/learner` leads to /home/learner."
+          de: "Noch nicht im Home. Von /etc führt `cd ../home/learner` nach /home/learner."
+
+  - id: task_3
+    text:
+      en: "List the log directory and find the pacman log."
+      de: "Liste das Log-Verzeichnis auf und finde das pacman-Log."
+    hint:
+      en: "Logs live in /var/log."
+      de: "Logs liegen in /var/log."
+    solution:
+      commands: ["ls /var/log"]
+      explanation:
+        en: "You may read /var/log as a normal user; writing needs root."
+        de: "Du darfst /var/log als normaler Benutzer lesen; Schreiben braucht root."
+    checks:
+      - type: command_executed
+        argv: ["ls", "/var/log"]
+      - type: output_matches
+        pattern: "pacman\\.log"
+        scope: last
+        fail_hint:
+          en: "The listing should contain pacman.log. Did you list /var/log?"
+          de: "Die Auflistung sollte pacman.log enthalten. Hast du /var/log aufgelistet?"
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Which of these paths is absolute?"
+      de: "Welcher dieser Pfade ist absolut?"
+    options:
+      - text:
+          en: "/var/log"
+          de: "/var/log"
+        correct: true
+      - text:
+          en: "../log"
+          de: "../log"
+        correct: false
+      - text:
+          en: "~/log"
+          de: "~/log"
+        correct: false
+    explanation:
+      en: "Only paths starting with `/` are absolute. `~` is expanded by the shell, but the result is only absolute after expansion."
+      de: "Nur Pfade mit `/` am Anfang sind absolut. `~` wird von der Shell ersetzt, ist aber erst nach der Ersetzung absolut."
+
+related_commands: [cd, pwd, ls]
+
+archwiki:
+  - title:
+      en: "File system"
+      de: "Dateisystem"
+    url: "https://wiki.archlinux.org/title/File_system"

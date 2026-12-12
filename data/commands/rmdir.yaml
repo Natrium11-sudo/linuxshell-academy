@@ -1,0 +1,43 @@
+name: rmdir
+short:
+  en: "Remove empty directories"
+  de: "Leere Verzeichnisse entfernen"
+description:
+  en: |
+    `rmdir` deletes directories, but only if they are empty. That restriction
+    is the point: it refuses instead of silently throwing away files. To
+    remove a directory with contents you need `rm -r`, which is a much more
+    dangerous command.
+  de: |
+    `rmdir` löscht Verzeichnisse, aber nur, wenn sie leer sind. Genau darin
+    liegt der Nutzen: Es verweigert, statt still Dateien wegzuwerfen. Für ein
+    Verzeichnis mit Inhalt brauchst du `rm -r` — ein deutlich gefährlicherer
+    Befehl.
+syntax: "rmdir [OPTION]... DIRECTORY..."
+options:
+  - flag: "-p"
+    description:
+      en: "Remove the directory and then its now-empty parents."
+      de: "Das Verzeichnis und danach die nun leeren Eltern entfernen."
+  - flag: "-v"
+    description:
+      en: "Print a line for every directory removed."
+      de: "Für jedes entfernte Verzeichnis eine Zeile ausgeben."
+examples:
+  - command: "rmdir old_project"
+    explanation:
+      en: "Fails loudly if old_project still contains files — read the error."
+      de: "Schlägt laut fehl, wenn old_project noch Dateien enthält — lies den Fehler."
+mistakes:
+  en:
+    - "Trying to remove a non-empty directory; use `rm -r` deliberately instead."
+    - "Confusing rmdir with rm; rmdir never deletes files."
+  de:
+    - "Ein nicht leeres Verzeichnis entfernen wollen; nutze bewusst `rm -r`."
+    - "rmdir mit rm verwechseln; rmdir löscht nie Dateien."
+when:
+  en: "When you are sure a directory is empty and want a safe delete."
+  de: "Wenn du sicher bist, dass ein Verzeichnis leer ist, und sicher löschen willst."
+related: [rm, mkdir, ls]
+man: rmdir
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

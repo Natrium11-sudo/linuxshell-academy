@@ -1,0 +1,51 @@
+feedback:
+  task:
+    solved: "Solved. Well done."
+    not_solved: "Not solved yet — read the feedback and try again."
+    hint: "Hint"
+    solution_revealed: "Solution shown. The task stays open until you run the commands yourself."
+  check:
+    ok:
+      command_executed: "Command executed."
+      commands_in_order: "Commands executed in the right order."
+      current_directory_is: "You are in the right directory."
+      path_exists: "The path exists."
+      path_absent: "The path is gone."
+      permissions_are: "Permissions are correct."
+      file_contents: "File content is correct."
+      listing_equals: "Directory contents are correct."
+      output_matches: "Output is correct."
+      exit_code_is: "Exit code is correct."
+      sim_state: "Simulated state is correct."
+    command_executed:
+      not_found: "`{expected}` has not been executed successfully yet."
+    commands_in_order:
+      incomplete: "{done} of {total} commands were executed in the expected order."
+    current_directory_is:
+      mismatch: "You are in {found}, but {expected} is expected. `pwd` shows your position."
+    path_exists:
+      missing: "{path} does not exist yet."
+      wrong_kind: "{path} exists, but it is a {found}, not a {expected}."
+    path_absent:
+      still_exists: "{path} still exists."
+    permissions_are:
+      missing: "{path} does not exist."
+      mode_mismatch: "{path} has mode {found}, expected {expected}. Check with `ls -l {path}`."
+      owner_mismatch: "{path} is owned by {found}, expected {expected}."
+      group_mismatch: "{path} belongs to group {found}, expected {expected}."
+    file_contents:
+      missing: "{path} does not exist."
+      content_mismatch: "The content of {path} does not match the expected text."
+      content_missing: "{path} does not contain the expected text: {expected}"
+    listing_equals:
+      missing: "{path} does not exist."
+      mismatch: "Contents of {path} differ. Missing: {missing}. Unexpected: {extra}."
+    output_matches:
+      no_match: "The output does not contain what is expected: {expected}"
+      no_output: "No output to check yet — run a command first."
+    exit_code_is:
+      mismatch: "Exit code was {found}, expected {expected}."
+    sim_state:
+      mismatch: "The simulated state for {package} is not what is expected ({expected})."
+    unknown: "This check type is not supported."
+    error: "The check could not be evaluated."

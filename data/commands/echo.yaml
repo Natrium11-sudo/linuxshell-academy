@@ -1,0 +1,47 @@
+name: echo
+short:
+  en: "Print text or variables"
+  de: "Text oder Variablen ausgeben"
+description:
+  en: |
+    `echo` writes its arguments to standard output. In lessons it is the smallest
+    possible command; in practice it is how you inspect variables, build file
+    contents with redirection, or debug a script. The shell expands `$VARIABLE`
+    before `echo` sees the text, so `echo $HOME` prints a path.
+  de: |
+    `echo` schreibt seine Argumente auf die Standardausgabe. In Lektionen ist es
+    der kleinste mögliche Befehl; in der Praxis prüfst du damit Variablen,
+    erzeugst Dateiinhalte per Umleitung oder debuggst Skripte. Die Shell ersetzt
+    `$VARIABLE` bevor `echo` den Text sieht, `echo $HOME` gibt also einen Pfad aus.
+syntax: "echo [-n] [-e] [STRING...]"
+options:
+  - flag: "-n"
+    description:
+      en: "Do not print the trailing newline."
+      de: "Kein abschließendes Newline ausgeben."
+  - flag: "-e"
+    description:
+      en: "Interpret backslash escapes such as \\n and \\t."
+      de: "Backslash-Escapes wie \\n und \\t interpretieren."
+examples:
+  - command: "echo hello"
+    explanation:
+      en: "Print a single word and a newline."
+      de: "Ein einzelnes Wort und ein Newline ausgeben."
+  - command: "echo $HOME"
+    explanation:
+      en: "Print the value of the HOME variable — the shell expands it first."
+      de: "Den Wert der Variablen HOME ausgeben — die Shell ersetzt sie zuerst."
+mistakes:
+  en:
+    - "Expecting `echo $PATH` to show the literal word PATH: use single quotes for that."
+    - "Using `echo` to write files without a redirection; nothing is saved."
+  de:
+    - "Erwarten, dass `echo $PATH` das Wort PATH zeigt: Nutze dafür einfache Anführungszeichen."
+    - "Mit `echo` Dateien schreiben wollen, ohne Umleitung; nichts wird gespeichert."
+when:
+  en: "Inspecting variables, writing small files with `>`, and debugging scripts."
+  de: "Variablen prüfen, kleine Dateien mit `>` schreiben und Skripte debuggen."
+related: [export, cat, tee]
+man: echo
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

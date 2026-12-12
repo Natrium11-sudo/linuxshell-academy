@@ -1,0 +1,57 @@
+name: systemctl
+short:
+  en: "Control systemd units and services"
+  de: "systemd-Units und Dienste steuern"
+description:
+  en: |
+    `systemctl` is the control tool for systemd. `status` shows whether a unit
+    is loaded, active and running, together with its last log lines. `start`,
+    `stop`, `restart` and `enable` change the system and therefore need root.
+    `list-units` gives an overview of everything systemd currently manages.
+  de: |
+    `systemctl` ist das Steuerwerkzeug für systemd. `status` zeigt, ob eine Unit
+    geladen, aktiv und laufend ist, zusammen mit den letzten Logzeilen. `start`,
+    `stop`, `restart` und `enable` verändern das System und brauchen daher root.
+    `list-units` gibt einen Überblick über alles, was systemd gerade verwaltet.
+syntax: "systemctl [OPTION] COMMAND [UNIT]..."
+options:
+  - flag: "status UNIT"
+    description:
+      en: "State plus the most recent journal lines of the unit."
+      de: "Zustand plus die letzten Journalzeilen der Unit."
+  - flag: "start|stop|restart UNIT"
+    description:
+      en: "Change the runtime state; needs root."
+      de: "Den Laufzeitzustand ändern; braucht root."
+  - flag: "enable|disable UNIT"
+    description:
+      en: "Control whether the unit starts at boot; does not start it now."
+      de: "Steuert, ob die Unit beim Boot startet; startet sie nicht sofort."
+  - flag: "list-units"
+    description:
+      en: "List loaded units with their state."
+      de: "Geladene Units mit ihrem Zustand auflisten."
+examples:
+  - command: "systemctl status sshd"
+    explanation:
+      en: "Is the SSH daemon active right now?"
+      de: "Ist der SSH-Daemon gerade aktiv?"
+  - command: "sudo systemctl restart sshd"
+    explanation:
+      en: "Restart the daemon after a configuration change."
+      de: "Den Daemon nach einer Konfigurationsänderung neu starten."
+mistakes:
+  en:
+    - "Confusing `enable` (autostart at boot) with `start` (run now)."
+    - "Forgetting sudo and reading the access error as 'service broken'."
+    - "Restarting a service without checking `status` and the journal first."
+  de:
+    - "`enable` (Autostart beim Boot) mit `start` (jetzt starten) verwechseln."
+    - "sudo vergessen und die Zugriffsfehlermeldung als „Dienst kaputt“ lesen."
+    - "Einen Dienst neu starten, ohne vorher `status` und das Journal zu prüfen."
+when:
+  en: "Whenever you need to know or change whether a background service runs."
+  de: "Immer wenn du wissen oder ändern willst, ob ein Hintergrunddienst läuft."
+related: [journalctl, sudo, ps]
+man: systemctl
+archwiki: "https://wiki.archlinux.org/title/Systemd"

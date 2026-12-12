@@ -1,0 +1,56 @@
+name: makepkg
+short:
+  en: "Build a package from a PKGBUILD"
+  de: "Ein Paket aus einem PKGBUILD bauen"
+description:
+  en: |
+    `makepkg` reads a `PKGBUILD`, downloads the sources, verifies their
+    checksums, compiles them and packs the result into a `.pkg.tar.zst`.
+    `-i` installs the built package with pacman, `-s` installs missing build
+    dependencies, `-c` cleans up afterwards. This is the step an AUR helper
+    performs for you — and the step whose script you should read.
+  de: |
+    `makepkg` liest ein `PKGBUILD`, lädt die Quellen, prüft ihre Prüfsummen,
+    kompiliert sie und packt das Ergebnis in ein `.pkg.tar.zst`. `-i`
+    installiert das gebaute Paket mit pacman, `-s` installiert fehlende
+    Build-Abhängigkeiten, `-c` räumt danach auf. Das ist der Schritt, den ein
+    AUR-Helfer für dich ausführt — und dessen Skript du lesen solltest.
+syntax: "makepkg [OPTION]..."
+options:
+  - flag: "-i"
+    description:
+      en: "Install the package after a successful build."
+      de: "Das Paket nach erfolgreichem Bau installieren."
+  - flag: "-s"
+    description:
+      en: "Install missing build dependencies with pacman."
+      de: "Fehlende Build-Abhängigkeiten mit pacman installieren."
+  - flag: "-c"
+    description:
+      en: "Clean the source and build directories afterwards."
+      de: "Danach Quell- und Build-Verzeichnisse aufräumen."
+  - flag: "--noconfirm"
+    description:
+      en: "Answer all prompts with the default; use with care."
+      de: "Alle Abfragen mit der Vorgabe beantworten; mit Vorsicht nutzen."
+examples:
+  - command: "makepkg -si"
+    explanation:
+      en: "Build in the current directory and install the result."
+      de: "Im aktuellen Verzeichnis bauen und das Ergebnis installieren."
+mistakes:
+  en:
+    - "Running makepkg as root; it refuses, and it should."
+    - "Building a PKGBUILD you have not read."
+  de:
+    - "makepkg als root ausführen; es verweigert zu Recht."
+    - "Ein PKGBUILD bauen, das du nicht gelesen hast."
+when:
+  en: "When you maintain an AUR package or build your own."
+  de: "Wenn du ein AUR-Paket betreust oder dein eigenes baust."
+related: [pacman, yay, paru]
+risk:
+  en: "PKGBUILDs are shell scripts. A malicious one can do anything your user can."
+  de: "PKGBUILDs sind Shell-Skripte. Ein bösartiges kann alles tun, was dein Nutzer darf."
+man: makepkg
+archwiki: "https://wiki.archlinux.org/title/Makepkg"

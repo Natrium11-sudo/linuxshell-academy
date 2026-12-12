@@ -1,0 +1,45 @@
+name: head
+short:
+  en: "Show the first lines of a file"
+  de: "Die ersten Zeilen einer Datei anzeigen"
+description:
+  en: |
+    `head` prints the first ten lines of a file or stream. `-n` changes the
+    count. It is the safe way to look at a large log or data file without
+    flooding the terminal, and it works in the middle of a pipeline.
+  de: |
+    `head` gibt die ersten zehn Zeilen einer Datei oder eines Streams aus. `-n`
+    ändert die Anzahl. Es ist der sichere Weg, eine große Log- oder Datendatei
+    anzusehen, ohne das Terminal zu fluten — auch mitten in einer Pipeline.
+syntax: "head [-n COUNT] [FILE]..."
+options:
+  - flag: "-n COUNT"
+    description:
+      en: "Print COUNT lines instead of 10."
+      de: "COUNT Zeilen statt 10 ausgeben."
+  - flag: "-c BYTES"
+    description:
+      en: "Print the first BYTES bytes."
+      de: "Die ersten BYTES Bytes ausgeben."
+examples:
+  - command: "head /etc/pacman.conf"
+    explanation:
+      en: "Look at the beginning of the pacman configuration."
+      de: "Den Anfang der pacman-Konfiguration ansehen."
+  - command: "head -n 3 notes.txt"
+    explanation:
+      en: "Only the first three lines."
+      de: "Nur die ersten drei Zeilen."
+mistakes:
+  en:
+    - "Forgetting `-n`: ten lines may still be too many for a huge table."
+    - "Using `head file | wc -l` when `head -n N` already limits the output."
+  de:
+    - "`-n` vergessen: Auch zehn Zeilen können bei einer großen Tabelle zu viel sein."
+    - "`head datei | wc -l` nutzen, obwohl `head -n N` die Ausgabe schon begrenzt."
+when:
+  en: "Quickly inspecting a file, or trimming pipeline output."
+  de: "Dateien schnell prüfen oder Pipeline-Ausgaben begrenzen."
+related: [tail, cat, less]
+man: head
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

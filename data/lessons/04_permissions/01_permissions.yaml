@@ -1,0 +1,248 @@
+schema_version: 1
+id: permissions_01
+module: 04_permissions
+order: 1
+level: intermediate
+estimated_minutes: 15
+prerequisites: [files_03]
+tags: [permissions, chmod, ls -l, users, groups]
+
+title:
+  en: "Understanding and changing permissions"
+  de: "Berechtigungen verstehen und ändern"
+
+summary:
+  en: "Read the permission string of ls -l and change file modes with chmod."
+  de: "Den Rechte-String von ls -l lesen und Dateimodi mit chmod ändern."
+
+goals:
+  en:
+    - "Read owner, group and other permissions from ls -l"
+    - "Convert rwx notation into octal digits"
+    - "Change permissions with chmod in octal and symbolic form"
+    - "Know why chmod -R 777 is a bad idea"
+  de:
+    - "Besitzer-, Gruppen- und Andere-Rechte aus ls -l lesen"
+    - "rwx-Notation in Oktalziffern umrechnen"
+    - "Berechtigungen mit chmod oktal und symbolisch ändern"
+    - "Wissen, warum chmod -R 777 eine schlechte Idee ist"
+
+theory:
+  - heading:
+      en: "Three triplets"
+      de: "Drei Tripel"
+    body:
+      en: |
+        Every file has permissions for three groups: the owner (user), the
+        group, and everybody else (other). Each triplet has three bits: read
+        (r = 4), write (w = 2), execute (x = 1). `rw-r--r--` therefore means
+        6-4-4, or 644: the owner may read and write, everybody else may only read.
+      de: |
+        Jede Datei hat Rechte für drei Gruppen: den Besitzer (user), die Gruppe
+        und alle anderen (other). Jedes Tripel hat drei Bits: Lesen (r = 4),
+        Schreiben (w = 2), Ausführen (x = 1). `rw-r--r--` bedeutet also 6-4-4,
+        kurz 644: Der Besitzer darf lesen und schreiben, alle anderen nur lesen.
+  - heading:
+      en: "chmod, octal and symbolic"
+      de: "chmod, oktal und symbolisch"
+    body:
+      en: |
+        `chmod 600 notes.txt` sets the mode to exactly 600 — this replaces all
+        three triplets. `chmod u+x script.sh` adds the execute bit for the owner
+        only, leaving the rest untouched. Symbolic form uses `u`, `g`, `o`, `a`
+        with `+`, `-` or `=` and the letters `r`, `w`, `x`.
+      de: |
+        `chmod 600 notes.txt` setzt den Modus exakt auf 600 — das ersetzt alle
+        drei Tripel. `chmod u+x script.sh` fügt das Ausführ-Bit nur für den
+        Besitzer hinzu, der Rest bleibt unverändert. Die symbolische Form nutzt
+        `u`, `g`, `o`, `a` mit `+`, `-` oder `=` und den Buchstaben `r`, `w`, `x`.
+  - heading:
+      en: "Why 777 is a warning sign"
+      de: "Warum 777 ein Warnsignal ist"
+    body:
+      en: |
+        `chmod -R 777` makes everything world-writable. It hides the real
+        problem instead of fixing it, and on a system path it can break
+        services and security. Grant only the permissions a task needs.
+      de: |
+        `chmod -R 777` macht alles für alle beschreibbar. Es verdeckt das
+        eigentliche Problem, statt es zu lösen, und kann auf Systempfaden
+        Dienste und Sicherheit beschädigen. Vergib nur die Rechte, die eine
+        Aufgabe braucht.
+
+examples:
+  - command: "ls -l notes.txt"
+    explanation:
+      en: "The first column is the mode: -rw-r--r-- means a regular file with 644."
+      de: "Die erste Spalte ist der Modus: -rw-r--r-- bedeutet eine reguläre Datei mit 644."
+    output: "-rw-r--r-- 1 learner learner 214 Nov 12 09:14 notes.txt"
+  - command: "chmod 600 notes.txt"
+    explanation:
+      en: "Only the owner may read and write; group and others get nothing."
+      de: "Nur der Besitzer darf lesen und schreiben; Gruppe und Andere bekommen nichts."
+  - command: "chmod u+x deploy.sh"
+    explanation:
+      en: "Adds execute permission for the owner, leaving 644 as 744."
+      de: "Fügt dem Besitzer das Ausführrecht hinzu, aus 644 wird 744."
+
+common_mistakes:
+  en:
+    - "Reading the mode from right to left — it is user, group, other."
+    - "Using octal chmod when only one bit should change; symbolic form is safer there."
+    - "Running `chmod -R` on a parent directory by accident."
+    - "Believing that `chmod` changes who owns a file — that is `chown`."
+  de:
+    - "Den Modus von rechts nach links lesen — die Reihenfolge ist user, group, other."
+    - "Oktales chmod nutzen, wenn nur ein Bit geändert werden soll; symbolisch ist dort sicherer."
+    - "Aus Versehen `chmod -R` auf ein übergeordnetes Verzeichnis anwenden."
+    - "Glauben, `chmod` ändere den Besitzer — das macht `chown`."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+  entries:
+    - path: /home/learner/notes.txt
+      kind: file
+      content: "private notes\n"
+      mode: "0644"
+    - path: /home/learner/deploy.sh
+      kind: file
+      content: "#!/bin/sh\necho deploying\n"
+      mode: "0644"
+    - path: /home/learner/shared
+      kind: dir
+      mode: "0755"
+    - path: /home/learner/shared/report.txt
+      kind: file
+      content: "quarterly report\n"
+      mode: "0644"
+
+tasks:
+  - id: task_1
+    text:
+      en: "Show the long listing of notes.txt and read its mode."
+      de: "Zeige die lange Auflistung von notes.txt und lies ihren Modus."
+    hint:
+      en: "`-l` switches ls to the long format with the permission column."
+      de: "`-l` schaltet ls in das lange Format mit der Rechte-Spalte."
+    solution:
+      commands: ["ls -l notes.txt"]
+      explanation:
+        en: "The line starts with `-rw-r--r--`: owner rw, group r, others r."
+        de: "Die Zeile beginnt mit `-rw-r--r--`: Besitzer rw, Gruppe r, Andere r."
+    checks:
+      - type: command_executed
+        argv: ["ls", "-l", "notes.txt"]
+        fail_hint:
+          en: "Use `ls -l notes.txt` so the mode column is visible."
+          de: "Nutze `ls -l notes.txt`, damit die Modus-Spalte sichtbar ist."
+      - type: output_matches
+        pattern: "^-rw-r--r--"
+        scope: last
+        fail_hint:
+          en: "The output does not start with -rw-r--r--. Did you list the right file?"
+          de: "Die Ausgabe beginnt nicht mit -rw-r--r--. Hast du die richtige Datei aufgelistet?"
+
+  - id: task_2
+    text:
+      en: "Make notes.txt readable and writable for you only (mode 600)."
+      de: "Mache notes.txt nur für dich lesbar und schreibbar (Modus 600)."
+    hint:
+      en: "Octal chmod replaces all three triplets at once."
+      de: "Oktales chmod ersetzt alle drei Tripel auf einmal."
+    solution:
+      commands: ["chmod 600 notes.txt"]
+      explanation:
+        en: "600 means rw for the owner and no permissions for group and others."
+        de: "600 bedeutet rw für den Besitzer und keine Rechte für Gruppe und Andere."
+    checks:
+      - type: permissions_are
+        path: "/home/learner/notes.txt"
+        mode: "600"
+        fail_hint:
+          en: "The mode is not 600 yet. `chmod 600 notes.txt` sets it exactly."
+          de: "Der Modus ist noch nicht 600. `chmod 600 notes.txt` setzt ihn exakt."
+
+  - id: task_3
+    text:
+      en: "Make deploy.sh executable for its owner without changing any other permission bit."
+      de: "Mache deploy.sh für den Besitzer ausführbar, ohne ein anderes Recht zu ändern."
+    hint:
+      en: "Symbolic mode: who, operator, permission."
+      de: "Symbolischer Modus: wer, Operator, Recht."
+    solution:
+      commands: ["chmod u+x deploy.sh"]
+      explanation:
+        en: "`u+x` adds only the owner's execute bit; 644 becomes 744."
+        de: "`u+x` ergänzt nur das Ausführ-Bit des Besitzers; aus 644 wird 744."
+    checks:
+      - type: permissions_are
+        path: "/home/learner/deploy.sh"
+        mode: "744"
+        fail_hint:
+          en: "Expected 744 (644 plus owner execute). Check with `ls -l deploy.sh`."
+          de: "Erwartet ist 744 (644 plus Ausführrecht für den Besitzer). Prüfe mit `ls -l deploy.sh`."
+      - type: command_executed
+        argv: ["chmod", "u+x", "deploy.sh"]
+        fail_hint:
+          en: "Use the symbolic form `chmod u+x deploy.sh`, not 755 — that would change group and others too."
+          de: "Nutze die symbolische Form `chmod u+x deploy.sh`, nicht 755 — das würde Gruppe und Andere mitändern."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Which octal value matches rw-r--r--?"
+      de: "Welcher Oktalwert gehört zu rw-r--r--?"
+    options:
+      - text:
+          en: "644"
+          de: "644"
+        correct: true
+      - text:
+          en: "755"
+          de: "755"
+        correct: false
+      - text:
+          en: "600"
+          de: "600"
+        correct: false
+      - text:
+          en: "466"
+          de: "466"
+        correct: false
+    explanation:
+      en: "rw = 4+2 = 6, r = 4, r = 4, so 644."
+      de: "rw = 4+2 = 6, r = 4, r = 4, also 644."
+
+  - id: quiz_2
+    question:
+      en: "Why is `chmod -R 777 /home/learner` a bad habit?"
+      de: "Warum ist `chmod -R 777 /home/learner` eine schlechte Angewohnheit?"
+    options:
+      - text:
+          en: "It gives every user write access to everything and hides the real permission problem."
+          de: "Es gibt jedem Nutzer Schreibzugriff auf alles und verdeckt das eigentliche Rechteproblem."
+        correct: true
+      - text:
+          en: "It deletes files that are not owned by the user."
+          de: "Es löscht Dateien, die dem Nutzer nicht gehören."
+        correct: false
+      - text:
+          en: "It has no effect because chmod cannot work recursively."
+          de: "Es hat keine Wirkung, weil chmod nicht rekursiv arbeiten kann."
+        correct: false
+    explanation:
+      en: "777 removes the protection model. Fix the ownership or the missing bit instead."
+      de: "777 hebt das Schutzmodell auf. Korrigiere stattdessen den Besitz oder das fehlende Bit."
+
+related_commands: [ls, chmod, chown, sudo]
+
+archwiki:
+  - title:
+      en: "File permissions"
+      de: "Dateiberechtigungen"
+    url: "https://wiki.archlinux.org/title/File_permissions"
+  - title:
+      en: "Users and groups"
+      de: "Benutzer und Gruppen"
+    url: "https://wiki.archlinux.org/title/Users_and_groups"

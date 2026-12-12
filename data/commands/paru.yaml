@@ -1,0 +1,50 @@
+name: paru
+short:
+  en: "AUR helper with a pacman-like interface"
+  de: "AUR-Helfer mit pacman-ähnlicher Oberfläche"
+description:
+  en: |
+    `paru` is another AUR helper. Its flags mirror pacman (`-S`, `-Ss`,
+    `-Syu`), so what you learn with pacman transfers directly. Like yay it
+    builds AUR packages locally and shows you the PKGBUILD first. In this
+    academy paru is simulated.
+  de: |
+    `paru` ist ein weiterer AUR-Helfer. Seine Flags spiegeln pacman (`-S`,
+    `-Ss`, `-Syu`), das Gelernte überträgt sich also direkt. Wie yay baut es
+    AUR-Pakete lokal und zeigt dir vorher das PKGBUILD. In dieser Akademie ist
+    paru simuliert.
+syntax: "paru [OPTION]... [PACKAGE]..."
+options:
+  - flag: "-S"
+    description:
+      en: "Install a package."
+      de: "Ein Paket installieren."
+  - flag: "-Ss"
+    description:
+      en: "Search the repositories and the AUR."
+      de: "Repositories und AUR durchsuchen."
+  - flag: "--review"
+    description:
+      en: "Show the PKGBUILD diff before building."
+      de: "Den PKGBUILD-Diff vor dem Bauen anzeigen."
+examples:
+  - command: "paru -S visual-studio-code-bin"
+    explanation:
+      en: "Build and install an AUR package after reviewing it."
+      de: "Ein AUR-Paket nach der Prüfung bauen und installieren."
+mistakes:
+  en:
+    - "Skipping the review prompt out of habit."
+    - "Mixing paru and yay flags that are not actually identical."
+  de:
+    - "Die Review-Abfrage aus Gewohnheit überspringen."
+    - "paru- und yay-Flags mischen, die nicht wirklich identisch sind."
+when:
+  en: "As an alternative to yay when it is the helper you installed."
+  de: "Als Alternative zu yay, wenn du diesen Helfer installiert hast."
+related: [pacman, yay, makepkg]
+risk:
+  en: "Same as yay: the build script runs as you. Review it."
+  de: "Wie bei yay: Das Build-Skript läuft als du. Prüfe es."
+man: paru
+archwiki: "https://wiki.archlinux.org/title/AUR_helpers"

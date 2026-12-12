@@ -1,0 +1,281 @@
+schema_version: 1
+id: processes_02
+module: 06_processes
+order: 2
+level: intermediate
+estimated_minutes: 14
+prerequisites: [processes_01]
+tags: [systemd, systemctl, journalctl, df, du, services, logs]
+
+title:
+  en: "Services, logs and disk space"
+  de: "Dienste, Logs und Speicherplatz"
+
+summary:
+  en: "Inspect systemd units with systemctl, read the journal with journalctl and see what fills your disks."
+  de: "systemd-Units mit systemctl prüfen, das Journal mit journalctl lesen und sehen, was deine Platten füllt."
+
+goals:
+  en:
+    - "Read the state of a service with systemctl status"
+    - "Filter journal entries by unit and by count"
+    - "Understand why root is needed to start or stop services"
+    - "Check free disk space with df and directory sizes with du"
+  de:
+    - "Den Zustand eines Dienstes mit systemctl status lesen"
+    - "Journal-Einträge nach Unit und Anzahl filtern"
+    - "Verstehen, warum root nötig ist, um Dienste zu starten oder zu stoppen"
+    - "Freien Speicherplatz mit df und Verzeichnisgrößen mit du prüfen"
+
+theory:
+  - heading:
+      en: "Units, not background processes"
+      de: "Units, nicht Hintergrundprozesse"
+    body:
+      en: |
+        On Arch, systemd starts and supervises almost everything. A *unit* is a
+        description of something systemd manages; the most common kind is a
+        `.service`. `systemctl status sshd` shows whether the unit is loaded,
+        active and running, plus the last log lines. Starting, stopping or
+        enabling a unit changes the system, so it needs root:
+        `sudo systemctl restart sshd`.
+      de: |
+        Auf Arch startet und überwacht systemd fast alles. Eine *Unit* beschreibt,
+        was systemd verwaltet; die häufigste Art ist ein `.service`. `systemctl
+        status sshd` zeigt, ob die Unit geladen, aktiv und laufend ist, dazu die
+        letzten Logzeilen. Starten, Stoppen oder Aktivieren verändert das System
+        und braucht deshalb root: `sudo systemctl restart sshd`.
+  - heading:
+      en: "One journal for everything"
+      de: "Ein Journal für alles"
+    body:
+      en: |
+        systemd-journald collects logs from the kernel, from services and from
+        your session in binary form. `journalctl` reads them: `-u sshd` limits
+        the output to one unit, `-n 50` shows the last 50 lines and `-b` only
+        the current boot. Compare that with `/var/log`, where some programs
+        still write plain text files.
+      de: |
+        systemd-journald sammelt Logs von Kernel, Diensten und deiner Sitzung in
+        binärer Form. `journalctl` liest sie: `-u sshd` beschränkt die Ausgabe
+        auf eine Unit, `-n 50` zeigt die letzten 50 Zeilen und `-b` nur den
+        aktuellen Boot. Vergleiche das mit `/var/log`, wo manche Programme
+        weiterhin Klartextdateien schreiben.
+  - heading:
+      en: "Two questions, two commands"
+      de: "Zwei Fragen, zwei Befehle"
+    body:
+      en: |
+        `df -h` answers "how full are my filesystems?" — one row per mounted
+        filesystem. `du -sh <path>` answers "how much space does this directory
+        use?" and is the tool you actually want when `/` is full: it walks the
+        tree. Start with `du -sh *` inside a suspicious directory and descend
+        into the largest result.
+      de: |
+        `df -h` beantwortet „wie voll sind meine Dateisysteme?“ — eine Zeile pro
+        eingehängtem Dateisystem. `du -sh <pfad>` beantwortet „wie viel Platz
+        belegt dieses Verzeichnis?“ und ist das Werkzeug, das du bei vollem `/`
+        wirklich brauchst: es läuft den Baum ab. Beginne mit `du -sh *` in einem
+        verdächtigen Verzeichnis und steige in das größte Ergebnis ab.
+
+examples:
+  - command: "systemctl status sshd"
+    explanation:
+      en: "State of the SSH daemon: loaded, active (running) or inactive (dead)."
+      de: "Zustand des SSH-Daemons: geladen, aktiv (läuft) oder inaktiv (beendet)."
+  - command: "journalctl -u sshd -n 20"
+    explanation:
+      en: "The last 20 journal lines that belong to the sshd unit."
+      de: "Die letzten 20 Journalzeilen, die zur Unit sshd gehören."
+  - command: "df -h"
+    explanation:
+      en: "Size, used and available space per mounted filesystem."
+      de: "Größe, belegter und freier Platz pro eingehängtem Dateisystem."
+  - command: "du -sh /home/learner"
+    explanation:
+      en: "Total size of the home directory in human-readable form."
+      de: "Gesamtgröße des Home-Verzeichnisses in lesbarer Form."
+
+common_mistakes:
+  en:
+    - "Starting or stopping a unit without root and wondering about the 'access denied' message."
+    - "Using `du` on `/` without `-s` and drowning in output."
+    - "Confusing `df` (filesystems) with `du` (directory sizes)."
+  de:
+    - "Eine Unit ohne root starten oder stoppen und sich über „access denied“ wundern."
+    - "`du` ohne `-s` auf `/` laufen lassen und in der Ausgabe untergehen."
+    - "`df` (Dateisysteme) mit `du` (Verzeichnisgrößen) verwechseln."
+
+simulation_note:
+  en: |
+    The practice environment has a fixed set of units, journal entries and
+    disks. `systemctl start`/`stop` are refused with an explanation because
+    they would need root — exactly as in the real world.
+  de: |
+    Die Übungsumgebung hat eine feste Menge an Units, Journal-Einträgen und
+    Datenträgern. `systemctl start`/`stop` werden mit einer Erklärung
+    abgelehnt, weil sie root bräuchten — genau wie in der Realität.
+
+environment:
+  base: arch_minimal
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Show the status of the NetworkManager service."
+      de: "Zeige den Status des Dienstes NetworkManager."
+    hint:
+      en: "`systemctl status <name>` — the `.service` suffix is optional."
+      de: "`systemctl status <name>` — das Suffix `.service` ist optional."
+    solution:
+      commands: ["systemctl status NetworkManager"]
+      explanation:
+        en: "`systemctl status` prints the unit state and the most recent log lines."
+        de: "`systemctl status` gibt den Unit-Zustand und die letzten Logzeilen aus."
+    checks:
+      - type: command_executed
+        argv: ["systemctl", "status", "NetworkManager"]
+        fail_hint:
+          en: "Run `systemctl status NetworkManager`."
+          de: "Führe `systemctl status NetworkManager` aus."
+      - type: output_matches
+        pattern: "Active:\\s*active"
+        scope: last
+        fail_hint:
+          en: "The status output should contain an 'Active: active' line."
+          de: "Die Statusausgabe sollte eine Zeile „Active: active“ enthalten."
+
+  - id: task_2
+    text:
+      en: "Show the journal entries that belong to the sshd unit."
+      de: "Zeige die Journal-Einträge, die zur Unit sshd gehören."
+    hint:
+      en: "`journalctl` filters by unit with `-u`."
+      de: "`journalctl` filtert nach Unit mit `-u`."
+    solution:
+      commands: ["journalctl -u sshd"]
+      explanation:
+        en: "`-u sshd` keeps only entries whose unit name starts with sshd."
+        de: "`-u sshd` behält nur Einträge, deren Unit-Name mit sshd beginnt."
+    checks:
+      - type: command_executed
+        argv: ["journalctl", "-u", "sshd"]
+        fail_hint:
+          en: "Run `journalctl -u sshd`."
+          de: "Führe `journalctl -u sshd` aus."
+      - type: output_matches
+        pattern: "Server listening"
+        scope: last
+        fail_hint:
+          en: "The journal should mention the SSH server listening on port 22."
+          de: "Das Journal sollte den lauschenden SSH-Server auf Port 22 nennen."
+
+  - id: task_3
+    text:
+      en: "Show only the last two journal entries."
+      de: "Zeige nur die letzten zwei Journal-Einträge."
+    hint:
+      en: "The number of lines is a flag value: `-n 2`."
+      de: "Die Anzahl der Zeilen ist ein Flag-Wert: `-n 2`."
+    solution:
+      commands: ["journalctl -n 2"]
+      explanation:
+        en: "`-n 2` cuts the journal down to its last two lines."
+        de: "`-n 2` kürzt das Journal auf die letzten zwei Zeilen."
+    checks:
+      - type: command_executed
+        argv: ["journalctl", "-n", "2"]
+        fail_hint:
+          en: "Run `journalctl -n 2`."
+          de: "Führe `journalctl -n 2` aus."
+      - type: output_matches
+        pattern: "Multi-User System"
+        scope: last
+        fail_hint:
+          en: "The last of the two entries should be the 'Reached target Multi-User System' line."
+          de: "Der letzte der beiden Einträge sollte die Zeile „Reached target Multi-User System“ sein."
+
+  - id: task_4
+    text:
+      en: "Check how full your filesystems are."
+      de: "Prüfe, wie voll deine Dateisysteme sind."
+    hint:
+      en: "`df` reports filesystems; `-h` makes the sizes readable."
+      de: "`df` meldet Dateisysteme; `-h` macht die Größen lesbar."
+    solution:
+      commands: ["df -h"]
+      explanation:
+        en: "`df -h` lists every mounted filesystem with size, usage and mount point."
+        de: "`df -h` listet jedes eingehängte Dateisystem mit Größe, Nutzung und Einhängepunkt."
+    checks:
+      - type: command_executed
+        argv: ["df", "-h"]
+        fail_hint:
+          en: "Run `df -h`."
+          de: "Führe `df -h` aus."
+      - type: output_matches
+        pattern: "/dev/sda2"
+        scope: last
+        fail_hint:
+          en: "The output should list the root filesystem /dev/sda2."
+          de: "Die Ausgabe sollte das Wurzel-Dateisystem /dev/sda2 auflisten."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Which command shows whether sshd is running right now?"
+      de: "Welcher Befehl zeigt, ob sshd gerade läuft?"
+    options:
+      - text:
+          en: "systemctl status sshd"
+          de: "systemctl status sshd"
+        correct: true
+      - text:
+          en: "systemctl enable sshd"
+          de: "systemctl enable sshd"
+        correct: false
+      - text:
+          en: "journalctl -n sshd"
+          de: "journalctl -n sshd"
+        correct: false
+    explanation:
+      en: "`status` reports the current state; `enable` only configures autostart at boot."
+      de: "`status` meldet den aktuellen Zustand; `enable` konfiguriert nur den Autostart beim Boot."
+
+  - id: quiz_2
+    question:
+      en: "What is the difference between df and du?"
+      de: "Was ist der Unterschied zwischen df und du?"
+    options:
+      - text:
+          en: "df shows free space per filesystem, du shows the size of a directory."
+          de: "df zeigt freien Platz pro Dateisystem, du die Größe eines Verzeichnisses."
+        correct: true
+      - text:
+          en: "df shows directory sizes, du shows filesystems."
+          de: "df zeigt Verzeichnisgrößen, du zeigt Dateisysteme."
+        correct: false
+      - text:
+          en: "Both show the same values, only the units differ."
+          de: "Beide zeigen dieselben Werte, nur die Einheiten unterscheiden sich."
+        correct: false
+    explanation:
+      en: "`df` reads filesystem statistics, `du` walks the directory tree and adds up file sizes."
+      de: "`df` liest Dateisystem-Statistiken, `du` läuft den Verzeichnisbaum ab und summiert Dateigrößen."
+
+related_commands: [systemctl, journalctl, df, du, ps]
+
+archwiki:
+  - title:
+      en: "systemd"
+      de: "systemd"
+    url: "https://wiki.archlinux.org/title/Systemd"
+  - title:
+      en: "Journal"
+      de: "Journal"
+    url: "https://wiki.archlinux.org/title/Systemd/Journal"
+  - title:
+      en: "Disk usage"
+      de: "Speicherplatznutzung"
+    url: "https://wiki.archlinux.org/title/Disk_usage"

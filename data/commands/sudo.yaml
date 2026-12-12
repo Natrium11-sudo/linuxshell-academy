@@ -1,0 +1,58 @@
+name: sudo
+short:
+  en: "Run a command as another user (usually root)"
+  de: "Einen Befehl als anderer Benutzer ausführen (meist root)"
+description:
+  en: |
+    `sudo` runs one command with the rights of another user, by default root.
+    It asks for *your* password, checks `/etc/sudoers`, and logs the command.
+    The important part is not the syntax but the scope: everything after `sudo`
+    runs without the protection that normally stops you from damaging the
+    system.
+  de: |
+    `sudo` führt einen Befehl mit den Rechten eines anderen Benutzers aus,
+    standardmäßig root. Es fragt nach *deinem* Passwort, prüft `/etc/sudoers` und
+    protokolliert den Befehl. Wichtig ist weniger die Syntax als der Umfang:
+    Alles nach `sudo` läuft ohne den Schutz, der dich normalerweise vom
+    Beschädigen des Systems abhält.
+syntax: "sudo [OPTION] COMMAND [ARG...]"
+options:
+  - flag: "-i"
+    description:
+      en: "Start an interactive root shell — powerful and easy to misuse."
+      de: "Eine interaktive Root-Shell starten — mächtig und leicht zu missbrauchen."
+  - flag: "-u USER"
+    description:
+      en: "Run the command as USER instead of root."
+      de: "Den Befehl als USER statt als root ausführen."
+  - flag: "-l"
+    description:
+      en: "List what you are allowed to run with sudo."
+      de: "Auflisten, was du mit sudo ausführen darfst."
+examples:
+  - command: "sudo pacman -Syu"
+    explanation:
+      en: "Full system upgrade; pacman needs root to write to /var and /usr."
+      de: "Vollständiges Systemupdate; pacman braucht root, um nach /var und /usr zu schreiben."
+  - command: "sudo -l"
+    explanation:
+      en: "See your sudo rights before using them."
+      de: "Deine sudo-Rechte ansehen, bevor du sie nutzt."
+mistakes:
+  en:
+    - "Running graphical or user tools with sudo, leaving root-owned files in your home."
+    - "Using `sudo` for commands that do not need it, e.g. `sudo ls`."
+    - "Piping into sudo without thinking: `sudo echo x > /etc/file` still redirects as your user."
+  de:
+    - "Grafische Programme oder Nutzerwerkzeuge mit sudo starten und root-Dateien im Home hinterlassen."
+    - "`sudo` für Befehle nutzen, die es nicht brauchen, z. B. `sudo ls`."
+    - "Unbedacht in sudo hineinpipen: `sudo echo x > /etc/datei` leitet weiterhin als dein Benutzer um."
+risk:
+  en: "sudo has no undo. `sudo rm -rf /`, `sudo chmod -R 777 /` or `sudo dd` can destroy the installation in seconds. Read the full command before pressing Enter."
+  de: "sudo kennt kein Rückgängig. `sudo rm -rf /`, `sudo chmod -R 777 /` oder `sudo dd` können die Installation in Sekunden zerstören. Lies den ganzen Befehl, bevor du Enter drückst."
+when:
+  en: "Only for system-wide changes: packages, services, files in /etc, /usr or /var."
+  de: "Nur für systemweite Änderungen: Pakete, Dienste, Dateien in /etc, /usr oder /var."
+related: [su, chown, pacman]
+man: sudo
+archwiki: "https://wiki.archlinux.org/title/Sudo"

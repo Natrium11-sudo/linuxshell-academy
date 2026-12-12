@@ -1,0 +1,277 @@
+schema_version: 1
+id: processes_01
+module: 06_processes
+order: 1
+level: beginner
+estimated_minutes: 12
+prerequisites: [basics_02]
+tags: [processes, ps, grep, kill, signals, memory]
+
+title:
+  en: "Processes: look, find, terminate"
+  de: "Prozesse: ansehen, finden, beenden"
+
+summary:
+  en: "List running programs with ps, find the one you need with a pipe, and stop it with kill."
+  de: "Laufende Programme mit ps auflisten, das richtige mit einer Pipe finden und mit kill beenden."
+
+goals:
+  en:
+    - "Explain what a process and a PID are"
+    - "List processes with ps aux"
+    - "Find a process by name with a pipe into grep"
+    - "Terminate a process with kill and understand SIGTERM"
+  de:
+    - "Erklären, was ein Prozess und eine PID sind"
+    - "Prozesse mit ps aux auflisten"
+    - "Einen Prozess per Pipe in grep nach Namen finden"
+    - "Einen Prozess mit kill beenden und SIGTERM einordnen"
+
+theory:
+  - heading:
+      en: "Every program becomes a process"
+      de: "Aus jedem Programm wird ein Prozess"
+    body:
+      en: |
+        When you start a program, the kernel gives it a number: the *process
+        id*, short PID. A process has an owner, an open terminal, a state and a
+        parent process. PID 1 (`/sbin/init`, on Arch it is systemd) starts
+        everything else and must never be killed.
+      de: |
+        Wenn du ein Programm startest, gibt ihm der Kernel eine Nummer: die
+        *Prozess-ID*, kurz PID. Ein Prozess hat einen Besitzer, ein Terminal,
+        einen Zustand und einen Elternprozess. PID 1 (`/sbin/init`, auf Arch
+        ist das systemd) startet alles andere und darf niemals beendet werden.
+  - heading:
+      en: "ps shows a snapshot"
+      de: "ps zeigt einen Schnappschuss"
+    body:
+      en: |
+        `ps` prints the processes that exist at that moment — it does not
+        update. `ps aux` shows every process of every user with CPU and memory
+        usage. On a busy system that is a long list, so you filter it:
+        `ps aux | grep firefox` keeps only the matching lines. Use `grep -v
+        grep` to hide the grep line itself when it bothers you.
+      de: |
+        `ps` gibt die Prozesse aus, die in diesem Moment existieren — es
+        aktualisiert nicht. `ps aux` zeigt alle Prozesse aller Benutzer mit CPU-
+        und Speichernutzung. Auf einem vollen System ist das eine lange Liste,
+        also filterst du sie: `ps aux | grep firefox` behält nur die passenden
+        Zeilen. Mit `grep -v grep` blendest du die grep-Zeile selbst aus.
+  - heading:
+      en: "Signals, not force"
+      de: "Signale, nicht Gewalt"
+    body:
+      en: |
+        `kill` does not simply destroy a process: it sends a signal. The
+        default is SIGTERM (15) and means "please shut down cleanly" — the
+        program may save its data first. Only if that does not help, SIGKILL
+        (9) ends the process immediately with no chance to clean up. Killing
+        a process is not the same as fixing the reason it hung.
+      de: |
+        `kill` zerstört einen Prozess nicht einfach, sondern sendet ein Signal.
+        Standard ist SIGTERM (15) und bedeutet „bitte sauber beenden“ — das
+        Programm darf vorher noch speichern. Erst wenn das nicht hilft, beendet
+        SIGKILL (9) den Prozess sofort, ohne Aufräumen. Einen Prozess zu beenden
+        ist nicht dasselbe, wie die Ursache für sein Hängen zu beheben.
+
+examples:
+  - command: "ps aux | grep pacman"
+    explanation:
+      en: "Only the lines that mention pacman remain — useful to find a stuck package transaction."
+      de: "Nur die Zeilen mit pacman bleiben übrig — praktisch, um eine hängende Pakettransaktion zu finden."
+  - command: "kill 902"
+    explanation:
+      en: "Sends SIGTERM to PID 902: the process is asked to terminate."
+      de: "Sendet SIGTERM an PID 902: der Prozess wird zum Beenden aufgefordert."
+  - command: "free -h"
+    explanation:
+      en: "Shows used and available RAM in human-readable units."
+      de: "Zeigt belegten und freien Arbeitsspeicher in lesbaren Einheiten."
+
+common_mistakes:
+  en:
+    - "Killing PID 1 — the kernel refuses it, and you rarely want to stop init anyway."
+    - "Reaching for SIGKILL first and losing unsaved data."
+    - "Confusing `ps` with `top`: `ps` is a snapshot, `top`/`htop` refreshes."
+  de:
+    - "PID 1 beenden wollen — der Kernel verweigert es, und init willst du ohnehin nicht stoppen."
+    - "Sofort zu SIGKILL greifen und ungespeicherte Daten verlieren."
+    - "`ps` mit `top` verwechseln: `ps` ist ein Schnappschuss, `top`/`htop` aktualisiert."
+
+simulation_note:
+  en: |
+    The practice environment has a fixed list of processes, and `kill` only
+    explains what would happen — nothing is terminated on your machine. On a
+    real system you may kill your own processes; processes of others need root.
+  de: |
+    Die Übungsumgebung hat eine feste Prozessliste, und `kill` erklärt nur, was
+    passieren würde — auf deinem Rechner wird nichts beendet. Auf einem echten
+    System darfst du deine eigenen Prozesse beenden; fremde brauchen root.
+
+environment:
+  base: arch_minimal
+  cwd: /home/learner
+  entries:
+    - path: /home/learner/runaway.log
+      kind: file
+      content: "package transaction started\nwaiting for database lock...\n"
+      mode: "0644"
+
+tasks:
+  - id: task_1
+    text:
+      en: "List all running processes with their PID, terminal and command."
+      de: "Liste alle laufenden Prozesse mit PID, Terminal und Befehl auf."
+    hint:
+      en: "`ps` needs the flags for all users (`a`), user-oriented output (`u`) and even processes without a terminal (`x`)."
+      de: "`ps` braucht die Flags für alle Benutzer (`a`), benutzerorientierte Ausgabe (`u`) und auch Prozesse ohne Terminal (`x`)."
+    solution:
+      commands: ["ps aux"]
+      explanation:
+        en: "`ps aux` is the classic overview: every process, with CPU and memory columns."
+        de: "`ps aux` ist die klassische Übersicht: jeder Prozess, mit CPU- und Speicherspalten."
+    checks:
+      - type: command_executed
+        argv: ["ps", "aux"]
+        fail_hint:
+          en: "Run `ps aux` — plain `ps` only shows your own terminal."
+          de: "Führe `ps aux` aus — ein einfaches `ps` zeigt nur dein eigenes Terminal."
+      - type: output_matches
+        pattern: "PID\\s+TTY"
+        scope: last
+        fail_hint:
+          en: "The output should start with a header containing PID and TTY."
+          de: "Die Ausgabe sollte mit einer Kopfzeile mit PID und TTY beginnen."
+
+  - id: task_2
+    text:
+      en: "Find the running pacman process by filtering the process list with a pipe."
+      de: "Finde den laufenden pacman-Prozess, indem du die Prozessliste mit einer Pipe filterst."
+    hint:
+      en: "`ps aux | grep pacman` — the pipe sends the list to grep."
+      de: "`ps aux | grep pacman` — die Pipe schickt die Liste an grep."
+    solution:
+      commands: ["ps aux | grep pacman"]
+      explanation:
+        en: "The pipe keeps the output of ps out of the terminal and hands it to grep, which prints only matching lines."
+        de: "Die Pipe hält die Ausgabe von ps vom Terminal fern und gibt sie an grep, das nur passende Zeilen druckt."
+    checks:
+      - type: commands_in_order
+        sequence: [["ps", "aux"], ["grep", "pacman"]]
+        fail_hint:
+          en: "Use a pipe: `ps aux | grep pacman`."
+          de: "Nutze eine Pipe: `ps aux | grep pacman`."
+      - type: output_matches
+        pattern: "pacman -Syu"
+        scope: last
+        fail_hint:
+          en: "The filtered output should contain the pacman process. Are you filtering the full list?"
+          de: "Die gefilterte Ausgabe sollte den pacman-Prozess enthalten. Filterst du die vollständige Liste?"
+
+  - id: task_3
+    text:
+      en: "The package transaction is stuck: send SIGTERM to process 902."
+      de: "Die Pakettransaktion hängt: Sende SIGTERM an Prozess 902."
+    hint:
+      en: "`kill` followed by the PID sends SIGTERM by default."
+      de: "`kill` gefolgt von der PID sendet standardmäßig SIGTERM."
+    solution:
+      commands: ["kill 902"]
+      explanation:
+        en: "`kill 902` sends signal 15 (SIGTERM). The process may finish its work and exit cleanly."
+        de: "`kill 902` sendet Signal 15 (SIGTERM). Der Prozess kann seine Arbeit beenden und sauber austreten."
+    checks:
+      - type: command_executed
+        argv: ["kill", "902"]
+        ignore_exit_code: true
+        fail_hint:
+          en: "Run `kill 902` — the PID comes after the command."
+          de: "Führe `kill 902` aus — die PID steht hinter dem Befehl."
+      - type: output_matches
+        pattern: "SIGTERM"
+        stream: stderr
+        scope: last
+        fail_hint:
+          en: "The simulation should report SIGTERM. Did you send the signal to 902?"
+          de: "Die Simulation sollte SIGTERM melden. Hast du das Signal an 902 gesendet?"
+
+  - id: task_4
+    text:
+      en: "Check how much memory is used and how much is still available."
+      de: "Prüfe, wie viel Speicher belegt und wie viel noch verfügbar ist."
+    hint:
+      en: "The command is called `free`; `-h` prints human-readable units."
+      de: "Der Befehl heißt `free`; `-h` gibt lesbare Einheiten aus."
+    solution:
+      commands: ["free -h"]
+      explanation:
+        en: "`free -h` prints total, used and available memory; the `available` column is the one that matters."
+        de: "`free -h` zeigt gesamten, belegten und verfügbaren Speicher; die Spalte `available` ist die entscheidende."
+    checks:
+      - type: command_executed
+        argv: ["free", "-h"]
+        fail_hint:
+          en: "Run `free -h`."
+          de: "Führe `free -h` aus."
+      - type: output_matches
+        pattern: "Mem:"
+        scope: last
+        fail_hint:
+          en: "The output should contain a Mem: line."
+          de: "Die Ausgabe sollte eine Mem:-Zeile enthalten."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What does a PID identify?"
+      de: "Was identifiziert eine PID?"
+    options:
+      - text:
+          en: "One running process"
+          de: "Einen laufenden Prozess"
+        correct: true
+      - text:
+          en: "One installed package"
+          de: "Ein installiertes Paket"
+        correct: false
+      - text:
+          en: "One file on disk"
+          de: "Eine Datei auf der Festplatte"
+        correct: false
+    explanation:
+      en: "The kernel numbers processes; package names and paths are something else entirely."
+      de: "Der Kernel nummeriert Prozesse; Paketnamen und Pfade sind etwas völlig anderes."
+
+  - id: quiz_2
+    question:
+      en: "What happens when you run `kill 731` without a signal flag?"
+      de: "Was passiert bei `kill 731` ohne Signal-Flag?"
+    options:
+      - text:
+          en: "SIGTERM is sent: the process is asked to terminate cleanly."
+          de: "SIGTERM wird gesendet: der Prozess wird zum sauberen Beenden aufgefordert."
+        correct: true
+      - text:
+          en: "The process is destroyed immediately with no chance to save."
+          de: "Der Prozess wird sofort zerstört, ohne Speicherchance."
+        correct: false
+      - text:
+          en: "The whole system reboots."
+          de: "Das ganze System startet neu."
+        correct: false
+    explanation:
+      en: "Default is signal 15 (SIGTERM). Only `kill -9` sends SIGKILL."
+      de: "Standard ist Signal 15 (SIGTERM). Nur `kill -9` sendet SIGKILL."
+
+related_commands: [ps, kill, free, uptime]
+
+archwiki:
+  - title:
+      en: "Processes"
+      de: "Prozesse"
+    url: "https://wiki.archlinux.org/title/Processes"
+  - title:
+      en: "Core utilities"
+      de: "Core utilities"
+    url: "https://wiki.archlinux.org/title/Core_utilities"

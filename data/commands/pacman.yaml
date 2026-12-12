@@ -1,0 +1,62 @@
+name: pacman
+short:
+  en: "Arch Linux package manager"
+  de: "Paketmanager von Arch Linux"
+description:
+  en: |
+    pacman installs, updates and removes packages from the official
+    repositories. One letter selects the operation: `-S` sync/install, `-Q` query
+    installed packages, `-R` remove. Combined with `-y` (refresh databases) and
+    `-u` (upgrade), `pacman -Syu` is the full system update. Everything that
+    writes needs root.
+  de: |
+    pacman installiert, aktualisiert und entfernt Pakete aus den offiziellen
+    Repositories. Ein Buchstabe wählt die Operation: `-S` Sync/Installieren,
+    `-Q` installierte Pakete abfragen, `-R` entfernen. Kombiniert mit `-y`
+    (Datenbanken aktualisieren) und `-u` (Upgrade) ist `pacman -Syu` das
+    vollständige Systemupdate. Alles, was schreibt, braucht root.
+syntax: "pacman -Syu | -S PACKAGE | -Ss TERM | -Qi PACKAGE | -Rns PACKAGE"
+options:
+  - flag: "-Syu"
+    description:
+      en: "Refresh databases and upgrade all installed packages."
+      de: "Datenbanken aktualisieren und alle installierten Pakete upgraden."
+  - flag: "-Ss TERM"
+    description:
+      en: "Search repositories by name and description."
+      de: "Repositories nach Name und Beschreibung durchsuchen."
+  - flag: "-Qi PACKAGE"
+    description:
+      en: "Show details of an installed package."
+      de: "Details eines installierten Pakets anzeigen."
+  - flag: "-Rns PACKAGE"
+    description:
+      en: "Remove a package, its unneeded dependencies and its config."
+      de: "Paket, nicht mehr benötigte Abhängigkeiten und Konfiguration entfernen."
+examples:
+  - command: "pacman -Ss firefox"
+    explanation:
+      en: "Search the repositories; the output shows repo, name, version and description."
+      de: "Die Repositories durchsuchen; die Ausgabe zeigt Repo, Name, Version und Beschreibung."
+  - command: "sudo pacman -Syu"
+    explanation:
+      en: "The standard update: sync, then upgrade everything."
+      de: "Das Standard-Update: synchronisieren, dann alles upgraden."
+mistakes:
+  en:
+    - "Running `pacman -Sy package` without `u` — that creates a partial upgrade."
+    - "Using `-Rdd` to force a removal and breaking dependencies."
+    - "Forgetting `sudo` for anything that writes."
+  de:
+    - "`pacman -Sy paket` ohne `u` ausführen — das erzeugt ein Teil-Update."
+    - "Mit `-Rdd` ein Entfernen erzwingen und Abhängigkeiten beschädigen."
+    - "Bei allem, was schreibt, `sudo` vergessen."
+risk:
+  en: "Partial upgrades mix package versions and are unsupported on Arch. Removing dependencies with `-Rdd` can break the system. pacman changes /usr, /var and /etc — there is no undo."
+  de: "Teil-Updates mischen Paketversionen und werden auf Arch nicht unterstützt. Abhängigkeiten mit `-Rdd` zu entfernen kann das System beschädigen. pacman ändert /usr, /var und /etc — es gibt kein Rückgängig."
+when:
+  en: "Installing software, keeping the system current, and inspecting what is installed."
+  de: "Software installieren, das System aktuell halten und Installiertes prüfen."
+related: [yay, paru, makepkg, systemctl]
+man: pacman
+archwiki: "https://wiki.archlinux.org/title/Pacman"

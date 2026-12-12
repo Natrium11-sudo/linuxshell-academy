@@ -1,0 +1,182 @@
+schema_version: 1
+id: files_03
+module: 03_files
+order: 3
+level: intermediate
+estimated_minutes: 14
+prerequisites: [files_02]
+tags: [find, stat, file, ln, symlink]
+
+title:
+  en: "Finding and inspecting files"
+  de: "Dateien finden und prüfen"
+
+summary:
+  en: "Locate files by name, read their metadata and create a symbolic link."
+  de: "Dateien nach Namen finden, Metadaten lesen und einen symbolischen Link anlegen."
+
+goals:
+  en:
+    - "Search a tree with find -name"
+    - "Read inode data with stat"
+    - "Identify a file type with file"
+    - "Create a symbolic link with ln -s"
+  de:
+    - "Einen Baum mit find -name durchsuchen"
+    - "Inode-Daten mit stat lesen"
+    - "Einen Dateityp mit file bestimmen"
+    - "Einen symbolischen Link mit ln -s anlegen"
+
+theory:
+  - heading:
+      en: "find searches, ls does not"
+      de: "find sucht, ls nicht"
+    body:
+      en: |
+        `ls` shows one directory. `find` walks a tree and applies tests: name,
+        type, size, age. Quote the pattern so the shell does not expand it before
+        find sees it: `find . -name "*.txt"`.
+      de: |
+        `ls` zeigt ein Verzeichnis. `find` durchläuft einen Baum und wendet Tests
+        an: Name, Typ, Größe, Alter. Setze das Muster in Anführungszeichen, damit
+        die Shell es nicht vorher auflöst: `find . -name "*.txt"`.
+  - heading:
+      en: "Metadata and links"
+      de: "Metadaten und Links"
+    body:
+      en: |
+        `stat` shows what `ls -l` only summarises: mode in octal, inode, size in
+        bytes, timestamps. `ln -s target link` creates a shortcut that stores a
+        path, not a copy. If the target disappears, the link is broken but still
+        there.
+      de: |
+        `stat` zeigt, was `ls -l` nur zusammenfasst: Modus in Oktal, Inode, Größe
+        in Bytes, Zeitstempel. `ln -s ziel link` erstellt eine Verknüpfung, die
+        einen Pfad speichert, keine Kopie. Verschwindet das Ziel, ist der Link
+        kaputt, aber weiterhin vorhanden.
+
+examples:
+  - command: "find . -name \"*.txt\""
+    explanation:
+      en: "All .txt files below the current directory."
+      de: "Alle .txt-Dateien unterhalb des aktuellen Verzeichnisses."
+  - command: "stat notes.txt"
+    explanation:
+      en: "Mode, owner, size and timestamps in one view."
+      de: "Modus, Besitzer, Größe und Zeitstempel in einer Ansicht."
+  - command: "ln -s notes.txt link.txt"
+    explanation:
+      en: "Creates link.txt that points to notes.txt."
+      de: "Erstellt link.txt, das auf notes.txt zeigt."
+
+common_mistakes:
+  en:
+    - "Unquoted `*.txt` — the shell expands it and find only sees the first result."
+    - "Confusing a symbolic link with a copy: editing the link edits the target."
+    - "Using `find /` without filters and drowning in permission errors."
+  de:
+    - "Unquotiertes `*.txt` — die Shell löst es auf und find sieht nur das erste Ergebnis."
+    - "Einen symbolischen Link mit einer Kopie verwechseln: Wer den Link bearbeitet, bearbeitet das Ziel."
+    - "`find /` ohne Filter nutzen und in Berechtigungsfehlern untergehen."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Find all .txt files below the current directory."
+      de: "Finde alle .txt-Dateien unterhalb des aktuellen Verzeichnisses."
+    hint:
+      en: "Start at `.`, test with `-name`, and quote the pattern."
+      de: "Starte bei `.`, teste mit `-name` und setze das Muster in Anführungszeichen."
+    solution:
+      commands: ["find . -name \"*.txt\""]
+      explanation:
+        en: "The quotes keep the shell from expanding `*.txt`; find does the matching."
+        de: "Die Anführungszeichen verhindern, dass die Shell `*.txt` auflöst; find übernimmt das Matchen."
+    checks:
+      - type: command_executed
+        argv: ["find", ".", "-name", "*.txt"]
+        fail_hint:
+          en: "Use `find . -name \"*.txt\"` — with quotes around the pattern."
+          de: "Nutze `find . -name \"*.txt\"` — mit Anführungszeichen um das Muster."
+      - type: output_matches
+        pattern: "notes\\.txt"
+        scope: last
+        fail_hint:
+          en: "The output should contain notes.txt. Are you in /home/learner?"
+          de: "Die Ausgabe sollte notes.txt enthalten. Bist du in /home/learner?"
+
+  - id: task_2
+    text:
+      en: "Show the metadata of notes.txt, including its mode in octal."
+      de: "Zeige die Metadaten von notes.txt, inklusive Modus in Oktal."
+    hint:
+      en: "One command, four letters, shows inode data."
+      de: "Ein Befehl, vier Buchstaben, zeigt Inode-Daten."
+    solution:
+      commands: ["stat notes.txt"]
+      explanation:
+        en: "The Access line contains `(0644/-rw-r--r--)`."
+        de: "Die Access-Zeile enthält `(0644/-rw-r--r--)`."
+    checks:
+      - type: command_executed
+        argv: ["stat", "notes.txt"]
+      - type: output_matches
+        pattern: "0644"
+        scope: last
+        fail_hint:
+          en: "The output should contain 0644. Did you run `stat notes.txt`?"
+          de: "Die Ausgabe sollte 0644 enthalten. Hast du `stat notes.txt` ausgeführt?"
+
+  - id: task_3
+    text:
+      en: "Create a symbolic link named link.txt that points to notes.txt."
+      de: "Erstelle einen symbolischen Link namens link.txt, der auf notes.txt zeigt."
+    hint:
+      en: "`ln` needs `-s` for symbolic and takes target then link name."
+      de: "`ln` braucht `-s` für symbolisch und erwartet Ziel und Linknamen."
+    solution:
+      commands: ["ln -s notes.txt link.txt"]
+      explanation:
+        en: "`link.txt` now stores the path `notes.txt`; it does not copy the content."
+        de: "`link.txt` speichert jetzt den Pfad `notes.txt`; der Inhalt wird nicht kopiert."
+    checks:
+      - type: path_exists
+        path: "/home/learner/link.txt"
+        kind: symlink
+        fail_hint:
+          en: "link.txt should be a symlink. Use `ln -s notes.txt link.txt`."
+          de: "link.txt sollte ein Symlink sein. Nutze `ln -s notes.txt link.txt`."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "You delete the target of a symbolic link. What happens to the link?"
+      de: "Du löschst das Ziel eines symbolischen Links. Was passiert mit dem Link?"
+    options:
+      - text:
+          en: "The link stays but points to nothing (broken link)."
+          de: "Der Link bleibt, zeigt aber ins Leere (kaputter Link)."
+        correct: true
+      - text:
+          en: "The link is deleted automatically."
+          de: "Der Link wird automatisch gelöscht."
+        correct: false
+      - text:
+          en: "The link becomes a copy of the last content."
+          de: "Der Link wird zu einer Kopie des letzten Inhalts."
+        correct: false
+    explanation:
+      en: "A symlink stores a path. Removing the target leaves the path pointing nowhere."
+      de: "Ein Symlink speichert einen Pfad. Wird das Ziel entfernt, zeigt der Pfad ins Leere."
+
+related_commands: [find, stat, file, ln, ls]
+
+archwiki:
+  - title:
+      en: "Find"
+      de: "Find"
+    url: "https://wiki.archlinux.org/title/Find"

@@ -1,0 +1,16 @@
+# Default practice environment: the Arch-like system tree plus a few files in
+# /home/learner that the first lessons work with.
+base: arch_minimal
+cwd: /home/learner
+
+entries:
+  - { path: /home/learner/notes.txt, kind: file, owner: learner, mode: "0644", content: "grocery list\n- coffee\n- bread\n- apples\n" }
+  - { path: /home/learner/projects, kind: dir, owner: learner, mode: "0755" }
+  - { path: /home/learner/projects/notes.txt, kind: file, owner: learner, mode: "0644", content: "first notes\n" }
+  - { path: /home/learner/projects/hello.sh, kind: file, owner: learner, mode: "0644", content: "#!/bin/bash\necho \"hello from the practice shell\"\n" }
+  - { path: /home/learner/pictures, kind: dir, owner: learner, mode: "0755" }
+  - { path: /home/learner/archive, kind: dir, owner: learner, mode: "0755" }
+  - { path: /home/learner/archive/old-notes.txt, kind: file, owner: learner, mode: "0644", content: "old notes from last year\n" }
+  - { path: /home/learner/.config, kind: dir, owner: learner, mode: "0755" }
+  - { path: /home/learner/.config/linuxshell, kind: dir, owner: learner, mode: "0755" }
+  - { path: /home/learner/.bashrc, kind: file, owner: learner, mode: "0644", content: "# ~/.bashrc\nalias ll='ls -l'\nalias la='ls -a'\nexport EDITOR=nano\nexport PATH=\"$HOME/bin:$PATH\"\n" }

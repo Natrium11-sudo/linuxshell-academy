@@ -1,0 +1,317 @@
+schema_version: 1
+id: dnf_01
+module: 07_pacman
+order: 2
+level: beginner
+estimated_minutes: 15
+prerequisites: [basics_02, filesystem_02]
+tags: [dnf, packages, repositories, fedora, simulation]
+systems: [fedora]
+
+title:
+  en: "Searching and installing packages with dnf (Fedora)"
+  de: "Pakete mit dnf suchen und installieren (Fedora)"
+
+summary:
+  en: "The Fedora counterpart to pacman: search repositories with dnf, install a package, inspect it and remove it — in a simulated environment."
+  de: "Das Fedora-Gegenstück zu pacman: Repositories mit dnf durchsuchen, ein Paket installieren, prüfen und entfernen — in einer simulierten Umgebung."
+
+goals:
+  en:
+    - "Explain what dnf, a repository and an RPM package are on Fedora"
+    - "Search for packages with dnf search"
+    - "Install a package with dnf install"
+    - "Inspect a package with dnf info and dnf list installed"
+    - "Remove a package safely with dnf remove"
+  de:
+    - "Erklären, was dnf, ein Repository und ein RPM-Paket unter Fedora sind"
+    - "Mit dnf search nach Paketen suchen"
+    - "Ein Paket mit dnf install installieren"
+    - "Ein Paket mit dnf info und dnf list installed prüfen"
+    - "Ein Paket mit dnf remove sauber entfernen"
+
+theory:
+  - heading:
+      en: "dnf and Fedora repositories"
+      de: "dnf und Fedora-Repositories"
+    body:
+      en: |
+        Fedora ships software as RPM packages. `dnf` is the package manager:
+        it reads metadata from repositories such as `fedora` (the release) and
+        `updates` (bug and security fixes), resolves dependencies and runs
+        transactions. The metadata is cached locally, which is why dnf often
+        prints a "Last metadata expiration check" line before the result.
+      de: |
+        Fedora liefert Software als RPM-Pakete. `dnf` ist die Paketverwaltung:
+        Es liest Metadaten aus Repositories wie `fedora` (die Release-Pakete)
+        und `updates` (Fehler- und Sicherheitskorrekturen), löst
+        Abhängigkeiten auf und führt Transaktionen aus. Die Metadaten werden
+        lokal zwischengespeichert, daher beginnt die Ausgabe oft mit einer
+        Zeile "Last metadata expiration check".
+  - heading:
+      en: "Search, install, inspect, remove"
+      de: "Suchen, installieren, prüfen, entfernen"
+    body:
+      en: |
+        `dnf search <term>` looks in package names and descriptions of every
+        enabled repository. `dnf install <package>` adds a package together
+        with its dependencies. `dnf info <package>` shows version, release,
+        size and description — for installed and available packages alike.
+        `dnf list installed` answers "what is on this system?" and
+        `dnf remove <package>` deletes a package; dnf refuses when another
+        installed package still needs it.
+      de: |
+        `dnf search <begriff>` durchsucht Namen und Beschreibungen aller
+        aktiven Repositories. `dnf install <paket>` installiert ein Paket
+        samt Abhängigkeiten. `dnf info <paket>` zeigt Version, Release, Größe
+        und Beschreibung — für installierte und verfügbare Pakete.
+        `dnf list installed` beantwortet "was ist auf diesem System?" und
+        `dnf remove <paket>` entfernt ein Paket; dnf verweigert das, wenn ein
+        anderes installiertes Paket es noch braucht.
+  - heading:
+      en: "Updates are a system task"
+      de: "Updates sind eine Systemaufgabe"
+    body:
+      en: |
+        Fedora expects regular full upgrades: `dnf upgrade` (or
+        `dnf upgrade --refresh`) moves every installed package to the current
+        repository state. Unlike Arch there is no separate "partial upgrade"
+        command to be afraid of — but you should still not mix dnf with
+        packages installed from random RPM files, and you should let
+        `dnf upgrade` finish before installing new software from a fresh
+        metadata cache. When the cache looks stale, `dnf makecache` refreshes
+        it explicitly.
+      de: |
+        Fedora erwartet regelmäßige vollständige Upgrades: `dnf upgrade` (oder
+        `dnf upgrade --refresh`) bringt alle installierten Pakete auf den
+        Stand der Repositories. Anders als bei Arch gibt es kein eigentliches
+        "Teil-Update"-Kommando, vor dem man sich hüten muss — trotzdem sollte
+        man dnf nicht mit Paketen aus fremden RPM-Dateien mischen und
+        `dnf upgrade` abschließen lassen, bevor man mit frischem Metadaten-Cache
+        neue Software installiert. Wirkt der Cache veraltet, aktualisiert
+        `dnf makecache` ihn gezielt.
+  - heading:
+      en: "This lesson is simulated"
+      de: "Diese Lektion ist simuliert"
+    body:
+      en: |
+        The practice environment contains a fake dnf with a fixed package
+        database. Nothing is downloaded and nothing touches your real system.
+        On a real Fedora machine these commands need root, so you would run
+        them as `sudo dnf ...`; the simulation does not model root at all.
+      de: |
+        Die Übungsumgebung enthält ein simuliertes dnf mit fester
+        Paketdatenbank. Es wird nichts heruntergeladen und nichts an deinem
+        echten System verändert. Auf einem echten Fedora-Rechner brauchen
+        diese Befehle Root-Rechte, du würdest sie also als `sudo dnf ...`
+        ausführen; die Simulation bildet Root nicht ab.
+
+examples:
+  - command: "dnf search firefox"
+    explanation:
+      en: "Searches names and descriptions in all enabled repositories."
+      de: "Durchsucht Namen und Beschreibungen in allen aktiven Repositories."
+    output: "Last metadata expiration check: 0:12:31 ago on Fri 12 Dec 2026.\nfirefox.x86_64 : Mozilla Firefox Web browser\nfirefox-langpacks.x86_64 : Firefox language packs"
+  - command: "dnf install -y firefox"
+    explanation:
+      en: "Installs firefox and its dependencies; `-y` answers the confirmation prompt."
+      de: "Installiert firefox und seine Abhängigkeiten; `-y` beantwortet die Bestätigungsfrage."
+  - command: "dnf info firefox"
+    explanation:
+      en: "Shows version, release, size and description of the package."
+      de: "Zeigt Version, Release, Größe und Beschreibung des Pakets."
+
+common_mistakes:
+  en:
+    - "Confusing `dnf search` (look for packages) with `dnf list installed` (show what is already there)."
+    - "Forgetting `-y` in scripts — dnf then waits for a confirmation that never comes."
+    - "Removing a package that other packages depend on; dnf aborts the transaction."
+    - "Calling `dnf upgrade` a partial upgrade — it is the normal full system update on Fedora."
+  de:
+    - "`dnf search` (Pakete suchen) mit `dnf list installed` (zeigen, was schon da ist) verwechseln."
+    - "`-y` in Skripten vergessen — dnf wartet dann auf eine Bestätigung, die nie kommt."
+    - "Ein Paket entfernen, das andere Pakete als Abhängigkeit brauchen; dnf bricht die Transaktion ab."
+    - "`dnf upgrade` für ein Teil-Update halten — es ist unter Fedora das normale Komplettupdate."
+
+simulation_note:
+  en: |
+    This lesson runs against a simulated dnf with a fixed package database
+    (repos: fedora, updates). No network access, no downloads, no changes to
+    your real system. On a real Fedora system the same commands are run with
+    sudo: `sudo dnf upgrade`, `dnf search <term>`.
+  de: |
+    Diese Lektion läuft gegen ein simuliertes dnf mit fester Paketdatenbank
+    (Repos: fedora, updates). Kein Netzwerkzugriff, keine Downloads, keine
+    Änderungen an deinem echten System. Auf einem echten Fedora-System laufen
+    dieselben Befehle mit sudo: `sudo dnf upgrade`, `dnf search <begriff>`.
+
+environment:
+  base: arch_minimal
+  cwd: /home/learner
+  entries:
+    - { path: /etc/os-release, kind: file, owner: root, mode: "0644", content: "NAME=\"Fedora Linux\"\nVERSION=\"41 (Workstation Edition)\"\nID=fedora\nVERSION_ID=41\nPRETTY_NAME=\"Fedora Linux 41 (Workstation Edition)\"\n" }
+    - { path: /etc/dnf, kind: dir, owner: root, mode: "0755" }
+    - { path: /etc/dnf/dnf.conf, kind: file, owner: root, mode: "0644", content: "[main]\ngpgcheck=True\ninstallonly_limit=3\nclean_requirements_on_remove=True\nbest=False\nskip_if_unavailable=True\n" }
+  packages:
+    manager: dnf
+    repos: [fedora, updates]
+    packages:
+      - { name: firefox, repo: updates, version: "133.0-1.fc41", description_en: "Mozilla Firefox Web browser", description_de: "Mozilla Firefox Webbrowser", size_mb: 240, depends: [mozilla-filesystem] }
+      - { name: firefox-langpacks, repo: updates, version: "133.0-1.fc41", description_en: "Firefox language packs", description_de: "Sprachpakete für Firefox", size_mb: 42 }
+      - { name: mozilla-filesystem, repo: fedora, version: "1.0-15.fc41", description_en: "Mozilla filesystem layout", description_de: "Dateisystem-Layout für Mozilla", size_mb: 1 }
+      - { name: vim-enhanced, repo: fedora, version: "9.1.0866-1.fc41", description_en: "A version of the VIM editor", description_de: "Eine Variante des VIM-Editors", size_mb: 5 }
+      - { name: htop, repo: fedora, version: "3.3.0-3.fc41", description_en: "Interactive process viewer", description_de: "Interaktiver Prozessbetrachter", size_mb: 1 }
+      - { name: git, repo: fedora, version: "2.47.1-1.fc41", description_en: "Fast distributed version control system", description_de: "Schnelles verteiltes Versionskontrollsystem", size_mb: 45 }
+    installed: [bash, coreutils, dnf, glibc]
+
+tasks:
+  - id: task_1
+    text:
+      en: "Search the repositories for the package 'firefox'."
+      de: "Durchsuche die Repositories nach dem Paket 'firefox'."
+    hint:
+      en: "dnf takes a subcommand: the verb comes before the search term."
+      de: "dnf nimmt ein Unterkommando: das Verb steht vor dem Suchbegriff."
+    solution:
+      commands: ["dnf search firefox"]
+      explanation:
+        en: "`dnf search` matches the term against package names and descriptions."
+        de: "`dnf search` gleicht den Begriff mit Paketnamen und Beschreibungen ab."
+    checks:
+      - type: command_executed
+        argv: ["dnf", "search", "firefox"]
+        fail_hint:
+          en: "Use `dnf search firefox` — `dnf install` would install instead of search."
+          de: "Nutze `dnf search firefox` — `dnf install` würde installieren statt suchen."
+      - type: output_matches
+        pattern: "firefox\\.x86_64"
+        scope: any
+        fail_hint:
+          en: "The result did not contain a firefox package. Check your search term."
+          de: "Das Ergebnis enthielt kein firefox-Paket. Prüfe deinen Suchbegriff."
+
+  - id: task_2
+    text:
+      en: "Install the package 'firefox' from the repositories."
+      de: "Installiere das Paket 'firefox' aus den Repositories."
+    hint:
+      en: "`dnf install <package>`; `-y` skips the confirmation question."
+      de: "`dnf install <paket>`; `-y` überspringt die Bestätigungsfrage."
+    solution:
+      commands: ["dnf install -y firefox"]
+      explanation:
+        en: "`install` pulls firefox and its dependency mozilla-filesystem from the repositories."
+        de: "`install` holt firefox und die Abhängigkeit mozilla-filesystem aus den Repositories."
+    checks:
+      - type: sim_state
+        area: dnf
+        field: installed
+        package: firefox
+        value: true
+        fail_hint:
+          en: "firefox is not installed yet. `dnf install firefox` installs it."
+          de: "firefox ist noch nicht installiert. `dnf install firefox` installiert es."
+      - type: command_executed
+        argv: ["dnf", "install", "firefox"]
+        match: contains
+        fail_hint:
+          en: "Install it explicitly with `dnf install firefox`."
+          de: "Installiere es explizit mit `dnf install firefox`."
+
+  - id: task_3
+    text:
+      en: "Show the details of firefox: version, release and size."
+      de: "Zeige die Details von firefox: Version, Release und Größe."
+    hint:
+      en: "The subcommand is `info`."
+      de: "Das Unterkommando heißt `info`."
+    solution:
+      commands: ["dnf info firefox"]
+      explanation:
+        en: "`dnf info` prints the metadata of a package, installed or available."
+        de: "`dnf info` gibt die Metadaten eines Pakets aus, installiert oder verfügbar."
+    checks:
+      - type: command_executed
+        argv: ["dnf", "info", "firefox"]
+        fail_hint:
+          en: "`dnf info firefox` shows the package details."
+          de: "`dnf info firefox` zeigt die Paketdetails."
+      - type: output_matches
+        pattern: "Version\\s*:\\s*133"
+        scope: last
+        fail_hint:
+          en: "The output should contain the version (133.x). Are you using `dnf info`?"
+          de: "Die Ausgabe sollte die Version (133.x) enthalten. Nutzt du `dnf info`?"
+
+  - id: task_4
+    text:
+      en: "Remove the package 'firefox' again."
+      de: "Entferne das Paket 'firefox' wieder."
+    hint:
+      en: "`dnf remove <package>`; the remaining dependency stays installed."
+      de: "`dnf remove <paket>`; die übrig gebliebene Abhängigkeit bleibt installiert."
+    solution:
+      commands: ["dnf remove -y firefox"]
+      explanation:
+        en: "`remove` deletes the package. mozilla-filesystem stays behind; on a real system `dnf autoremove` cleans such leftovers."
+        de: "`remove` löscht das Paket. mozilla-filesystem bleibt zurück; auf einem echten System räumt `dnf autoremove` solche Reste auf."
+    checks:
+      - type: sim_state
+        area: dnf
+        field: installed
+        package: firefox
+        value: false
+        fail_hint:
+          en: "firefox is still installed. `dnf remove firefox` removes it."
+          de: "firefox ist noch installiert. `dnf remove firefox` entfernt es."
+      - type: command_executed
+        argv: ["dnf", "remove", "firefox"]
+        match: contains
+        fail_hint:
+          en: "Remove it explicitly with `dnf remove firefox`."
+          de: "Entferne es explizit mit `dnf remove firefox`."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Which command installs firefox on Fedora?"
+      de: "Welches Kommando installiert firefox unter Fedora?"
+    options:
+      - text:
+          en: "dnf install firefox"
+          de: "dnf install firefox"
+        correct: true
+      - text:
+          en: "dnf search firefox"
+          de: "dnf search firefox"
+        correct: false
+      - text:
+          en: "pacman -S firefox"
+          de: "pacman -S firefox"
+        correct: false
+    explanation:
+      en: "`dnf install` adds a package; `search` only looks for it and `pacman` is Arch's package manager."
+      de: "`dnf install` installiert ein Paket; `search` sucht es nur und `pacman` ist die Paketverwaltung von Arch."
+
+  - id: quiz_2
+    question:
+      en: "What does `dnf upgrade` do?"
+      de: "Was macht `dnf upgrade`?"
+    options:
+      - text:
+          en: "Upgrade every installed package to the current repository state."
+          de: "Alle installierten Pakete auf den Stand der Repositories bringen."
+        correct: true
+      - text:
+          en: "Install the package named 'upgrade'."
+          de: "Das Paket namens 'upgrade' installieren."
+        correct: false
+      - text:
+          en: "Delete the metadata cache."
+          de: "Den Metadaten-Cache löschen."
+        correct: false
+    explanation:
+      en: "`upgrade` is the regular full system update on Fedora; `dnf clean` empties the cache."
+      de: "`upgrade` ist unter Fedora das reguläre Komplettupdate; `dnf clean` leert den Cache."
+
+related_commands: [dnf, apt, pacman]

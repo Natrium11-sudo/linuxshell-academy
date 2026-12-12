@@ -1,0 +1,55 @@
+name: rm
+short:
+  en: "Remove files and directories"
+  de: "Dateien und Verzeichnisse entfernen"
+description:
+  en: |
+    `rm` deletes files. There is no trash can: the entry is gone. Directories
+    need `-r`; `-f` suppresses errors and questions, which makes a typo in the
+    path much more expensive. Read the path twice before pressing Enter.
+  de: |
+    `rm` löscht Dateien. Es gibt keinen Papierkorb: Der Eintrag ist weg.
+    Verzeichnisse brauchen `-r`; `-f` unterdrückt Fehler und Rückfragen, was einen
+    Tippfehler im Pfad deutlich teurer macht. Lies den Pfad zweimal, bevor du
+    Enter drückst.
+syntax: "rm [OPTION]... FILE..."
+options:
+  - flag: "-r, -R"
+    description:
+      en: "Remove directories and their contents recursively."
+      de: "Verzeichnisse und ihren Inhalt rekursiv entfernen."
+  - flag: "-i"
+    description:
+      en: "Ask for every single file."
+      de: "Für jede einzelne Datei nachfragen."
+  - flag: "-I"
+    description:
+      en: "Ask once before removing more than three files or recursing."
+      de: "Einmal nachfragen, bevor mehr als drei Dateien oder rekursiv gelöscht werden."
+examples:
+  - command: "rm notes-old.txt"
+    explanation:
+      en: "Delete one file in the current directory."
+      de: "Eine Datei im aktuellen Verzeichnis löschen."
+  - command: "rm -ri ~/archive"
+    explanation:
+      en: "Delete a directory tree, confirming every entry."
+      de: "Einen Verzeichnisbaum löschen und jeden Eintrag bestätigen."
+mistakes:
+  en:
+    - "Running `rm -rf` with a path variable that turned out to be empty."
+    - "Deleting the wrong file because a glob expanded further than expected."
+    - "Expecting a confirmation prompt: `rm` asks only with `-i` or `-I`."
+  de:
+    - "`rm -rf` mit einer Pfadvariable ausführen, die leer war."
+    - "Die falsche Datei löschen, weil ein Glob weiter aufgegangen ist als erwartet."
+    - "Eine Rückfrage erwarten: `rm` fragt nur mit `-i` oder `-I`."
+risk:
+  en: "`rm -rf /`, `rm -rf ~` or a wrong glob can destroy the system or your data in one second. There is no undo."
+  de: "`rm -rf /`, `rm -rf ~` oder ein falsches Glob können System oder Daten in einer Sekunde zerstören. Es gibt kein Rückgängig."
+when:
+  en: "Only after `ls` confirmed exactly what will be removed."
+  de: "Erst nachdem `ls` bestätigt hat, was genau entfernt wird."
+related: [rmdir, mv, ls]
+man: rm
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

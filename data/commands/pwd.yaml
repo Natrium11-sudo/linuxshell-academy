@@ -1,0 +1,45 @@
+name: pwd
+short:
+  en: "Print the current working directory"
+  de: "Das aktuelle Arbeitsverzeichnis ausgeben"
+description:
+  en: |
+    Every shell works inside one directory. `pwd` prints its absolute path, which
+    is the starting point for every relative path you use. When a command tells
+    you a file does not exist, `pwd` is the first thing to check.
+  de: |
+    Jede Shell arbeitet in genau einem Verzeichnis. `pwd` gibt dessen absoluten
+    Pfad aus — den Ausgangspunkt für jeden relativen Pfad. Wenn ein Befehl
+    meldet, eine Datei existiere nicht, ist `pwd` der erste Blick.
+syntax: "pwd [-L | -P]"
+options:
+  - flag: "-L"
+    description:
+      en: "Show the logical path, including symlinked directories (default)."
+      de: "Logischen Pfad anzeigen, inklusive symbolisch verlinkter Verzeichnisse (Standard)."
+  - flag: "-P"
+    description:
+      en: "Show the physical path with all symlinks resolved."
+      de: "Physischen Pfad mit aufgelösten symbolischen Links anzeigen."
+examples:
+  - command: "pwd"
+    explanation:
+      en: "Prints something like /home/learner — an absolute path starting at /."
+      de: "Gibt etwa /home/learner aus — einen absoluten Pfad, der bei / beginnt."
+  - command: "cd /etc && pwd"
+    explanation:
+      en: "Change directory and immediately confirm where you ended up."
+      de: "Verzeichnis wechseln und sofort bestätigen, wo du gelandet bist."
+mistakes:
+  en:
+    - "Confusing `pwd` with the prompt: the prompt is a reminder, `pwd` is the truth."
+    - "Assuming `~` is a real directory name; it is expanded by the shell to $HOME."
+  de:
+    - "Den Prompt für die Wahrheit halten: Der Prompt erinnert nur, `pwd` zeigt sie."
+    - "Annehmen, `~` sei ein echter Verzeichnisname; die Shell ersetzt es durch $HOME."
+when:
+  en: "Before relative paths, after `cd`, and whenever a path-based command fails."
+  de: "Vor relativen Pfaden, nach `cd` und immer, wenn ein Pfadbefehl fehlschlägt."
+related: [cd, ls]
+man: pwd
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

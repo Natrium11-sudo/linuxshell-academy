@@ -1,0 +1,47 @@
+name: tail
+short:
+  en: "Show the last lines of a file"
+  de: "Die letzten Zeilen einer Datei anzeigen"
+description:
+  en: |
+    `tail` prints the last ten lines — exactly what you need for logs, where new
+    entries appear at the end. `-f` keeps the file open and prints new lines as
+    they arrive, which is the classic way to watch a service while you restart
+    it. Leave with Ctrl+C.
+  de: |
+    `tail` gibt die letzten zehn Zeilen aus — genau richtig für Logs, in denen
+    neue Einträge am Ende erscheinen. `-f` hält die Datei offen und zeigt neue
+    Zeilen, sobald sie kommen; so beobachtest du einen Dienst, während du ihn
+    neu startest. Beenden mit Strg+C.
+syntax: "tail [-n COUNT] [-f] [FILE]..."
+options:
+  - flag: "-n COUNT"
+    description:
+      en: "Print COUNT lines instead of 10."
+      de: "COUNT Zeilen statt 10 ausgeben."
+  - flag: "-f, --follow"
+    description:
+      en: "Keep reading and print appended lines."
+      de: "Weiterlesen und angehängte Zeilen ausgeben."
+examples:
+  - command: "tail /var/log/pacman.log"
+    explanation:
+      en: "The most recent package transactions."
+      de: "Die neuesten Paket-Transaktionen."
+  - command: "tail -n 50 -f /var/log/pacman.log"
+    explanation:
+      en: "Show the last 50 lines and keep following the file."
+      de: "Die letzten 50 Zeilen zeigen und der Datei weiter folgen."
+mistakes:
+  en:
+    - "Leaving `tail -f` running and wondering why the prompt does not come back — Ctrl+C."
+    - "Using `tail` for search: `grep` finds earlier lines."
+  de:
+    - "`tail -f` laufen lassen und sich wundern, warum der Prompt nicht zurückkommt — Strg+C."
+    - "`tail` zum Suchen nutzen: `grep` findet auch frühere Zeilen."
+when:
+  en: "Checking recent log entries or watching a file while a service restarts."
+  de: "Aktuelle Logeinträge prüfen oder eine Datei beobachten, während ein Dienst neu startet."
+related: [head, less, journalctl]
+man: tail
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

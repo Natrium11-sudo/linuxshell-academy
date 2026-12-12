@@ -1,0 +1,278 @@
+schema_version: 1
+id: shell_02
+module: 08_shell
+order: 2
+level: intermediate
+estimated_minutes: 12
+prerequisites: [shell_01]
+tags: [history, which, exit codes, pipe, productivity]
+
+title:
+  en: "History, exit codes and finding commands"
+  de: "History, Exit-Codes und Befehle finden"
+
+summary:
+  en: "Reuse what you typed, search your own history, check whether a command succeeded and find where a program lives."
+  de: "Wiederverwenden, was du getippt hast, die eigene History durchsuchen, Erfolg prüfen und finden, wo ein Programm liegt."
+
+goals:
+  en:
+    - "List your recent commands with history"
+    - "Search the history with a pipe into grep"
+    - "Read the exit code of the last command with $?"
+    - "Locate an executable with which"
+  de:
+    - "Die letzten Befehle mit history auflisten"
+    - "Die History mit einer Pipe in grep durchsuchen"
+    - "Den Exit-Code des letzten Befehls mit $? lesen"
+    - "Ein ausführbares Programm mit which finden"
+
+theory:
+  - heading:
+      en: "History is a file, not magic"
+      de: "History ist eine Datei, keine Magie"
+    body:
+      en: |
+        Bash stores every line you enter in a history list and, in an
+        interactive shell, in `~/.bash_history`. `history` prints it with
+        numbers; `!!` repeats the last command, `!42` repeats number 42, and
+        `Ctrl+R` searches backwards while you type. History is written when the
+        shell exits, so a crashed terminal can lose the last lines.
+      de: |
+        Bash speichert jede eingegebene Zeile in einer History-Liste und in einer
+        interaktiven Shell in `~/.bash_history`. `history` gibt sie mit Nummern
+        aus; `!!` wiederholt den letzten Befehl, `!42` Nummer 42, und `Ctrl+R`
+        sucht rückwärts, während du tippst. Die History wird beim Beenden
+        geschrieben, ein abgestürztes Terminal kann die letzten Zeilen verlieren.
+  - heading:
+      en: "Exit codes are the real result"
+      de: "Exit-Codes sind das echte Ergebnis"
+    body:
+      en: |
+        Every command returns a number: 0 means success, anything else means a
+        problem. The shell keeps it in the variable `$?`. That is how `&&` and
+        `||` work — `make && echo ok` only prints when make succeeded. Scripts
+        and checks in this app use the same signal.
+      de: |
+        Jeder Befehl liefert eine Zahl: 0 bedeutet Erfolg, alles andere ein
+        Problem. Die Shell hält sie in der Variable `$?`. So funktionieren `&&`
+        und `||` — `make && echo ok` gibt nur etwas aus, wenn make erfolgreich
+        war. Skripte und die Prüfungen in dieser App nutzen dasselbe Signal.
+  - heading:
+      en: "Which one is it?"
+      de: "Welches ist es?"
+    body:
+      en: |
+        `which bash` searches the directories in `$PATH` and prints the first
+        match, for example `/usr/bin/bash`. `whereis` also shows the manual page
+        and sources. If a command behaves differently than expected, check
+        *which* binary your shell actually calls.
+      de: |
+        `which bash` durchsucht die Verzeichnisse in `$PATH` und gibt den ersten
+        Treffer aus, zum Beispiel `/usr/bin/bash`. `whereis` zeigt zusätzlich
+        Manpage und Quellen. Wenn sich ein Befehl anders verhält als erwartet,
+        prüfe, *welche* Binärdatei deine Shell tatsächlich aufruft.
+
+examples:
+  - command: "history"
+    explanation:
+      en: "Numbered list of the commands of this session."
+      de: "Nummerierte Liste der Befehle dieser Sitzung."
+  - command: "history | grep pwd"
+    explanation:
+      en: "Only the history lines that contain pwd."
+      de: "Nur die History-Zeilen, die pwd enthalten."
+  - command: "echo $?"
+    explanation:
+      en: "Prints the exit code of the previous command: 0 means success."
+      de: "Gibt den Exit-Code des vorherigen Befehls aus: 0 bedeutet Erfolg."
+  - command: "which bash"
+    explanation:
+      en: "Shows the full path of the bash binary in your PATH."
+      de: "Zeigt den vollständigen Pfad der bash-Binärdatei in deinem PATH."
+
+common_mistakes:
+  en:
+    - "Looking at `$?` after another command and reading the wrong exit code."
+    - "Assuming `history` shows the commands of other terminals."
+    - "Using `which` for shell builtins such as cd and expecting a binary path."
+  de:
+    - "`$?` erst nach einem weiteren Befehl lesen und den falschen Exit-Code interpretieren."
+    - "Annehmen, `history` zeige die Befehle anderer Terminals."
+    - "`which` für Shell-Builtins wie cd nutzen und einen Binärpfad erwarten."
+
+simulation_note:
+  en: |
+    The practice shell keeps its own history while you work on a lesson. It is
+    saved with the exercise environment and never written to your real
+    ~/.bash_history.
+  de: |
+    Die Übungsshell führt ihre eigene History, während du an einer Lektion
+    arbeitest. Sie wird mit der Übungsumgebung gespeichert und nie in deine
+    echte ~/.bash_history geschrieben.
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Show where you are, then print the command history of this session."
+      de: "Zeige, wo du bist, und gib dann die Befehlshistory dieser Sitzung aus."
+    hint:
+      en: "Two commands, one after the other: `pwd` and `history`."
+      de: "Zwei Befehle nacheinander: `pwd` und `history`."
+    solution:
+      commands: ["pwd", "history"]
+      explanation:
+        en: "Each executed line is recorded, so history contains the pwd you just ran."
+        de: "Jede ausgeführte Zeile wird aufgezeichnet, die History enthält also das gerade ausgeführte pwd."
+    checks:
+      - type: command_executed
+        argv: ["pwd"]
+        fail_hint:
+          en: "First run `pwd`."
+          de: "Führe zuerst `pwd` aus."
+      - type: command_executed
+        argv: ["history"]
+        fail_hint:
+          en: "Then run `history`."
+          de: "Führe dann `history` aus."
+      - type: output_matches
+        pattern: "\\bpwd\\b"
+        scope: last
+        fail_hint:
+          en: "The history output should contain your earlier pwd command."
+          de: "Die History-Ausgabe sollte deinen vorherigen pwd-Befehl enthalten."
+
+  - id: task_2
+    text:
+      en: "Search the history for the pwd command using a pipe."
+      de: "Durchsuche die History mit einer Pipe nach dem Befehl pwd."
+    hint:
+      en: "`history | grep pwd`."
+      de: "`history | grep pwd`."
+    solution:
+      commands: ["history | grep pwd"]
+      explanation:
+        en: "grep filters the numbered history lines; only the matching ones remain."
+        de: "grep filtert die nummerierten History-Zeilen; nur die passenden bleiben."
+    checks:
+      - type: commands_in_order
+        sequence: [["history"], ["grep", "pwd"]]
+        fail_hint:
+          en: "Use a pipe: `history | grep pwd`."
+          de: "Nutze eine Pipe: `history | grep pwd`."
+      - type: output_matches
+        pattern: "pwd"
+        scope: last
+        fail_hint:
+          en: "The filtered output should still contain pwd."
+          de: "Die gefilterte Ausgabe sollte weiterhin pwd enthalten."
+
+  - id: task_3
+    text:
+      en: "Find out which bash binary your PATH resolves to."
+      de: "Finde heraus, auf welche bash-Binärdatei dein PATH zeigt."
+    hint:
+      en: "`which` takes the command name."
+      de: "`which` nimmt den Befehlsnamen."
+    solution:
+      commands: ["which bash"]
+      explanation:
+        en: "`which` walks through PATH and prints the first matching executable."
+        de: "`which` läuft durch den PATH und gibt die erste passende ausführbare Datei aus."
+    checks:
+      - type: command_executed
+        argv: ["which", "bash"]
+        fail_hint:
+          en: "Run `which bash`."
+          de: "Führe `which bash` aus."
+      - type: output_matches
+        pattern: "/usr/bin/bash"
+        scope: last
+        fail_hint:
+          en: "The output should be /usr/bin/bash."
+          de: "Die Ausgabe sollte /usr/bin/bash sein."
+
+  - id: task_4
+    text:
+      en: "Run a command that fails, then inspect its exit code with echo."
+      de: "Führe einen Befehl aus, der scheitert, und prüfe dann seinen Exit-Code mit echo."
+    hint:
+      en: "`cat /nope` fails; `echo $?` prints its exit code right after."
+      de: "`cat /nope` scheitert; `echo $?` gibt direkt danach den Exit-Code aus."
+    solution:
+      commands: ["cat /nope", "echo $?"]
+      explanation:
+        en: "The failed read sets $? to 1; echo prints the value before it is overwritten."
+        de: "Das fehlgeschlagene Lesen setzt $? auf 1; echo gibt den Wert aus, bevor er überschrieben wird."
+    checks:
+      - type: command_executed
+        argv: ["cat", "/nope"]
+        ignore_exit_code: true
+        fail_hint:
+          en: "First run a failing command such as `cat /nope`."
+          de: "Führe zuerst einen scheiternden Befehl wie `cat /nope` aus."
+      - type: output_matches
+        pattern: "^1$"
+        scope: last
+        fail_hint:
+          en: "The last output should be `1` — check $? directly after the failing command."
+          de: "Die letzte Ausgabe sollte `1` sein — prüfe $? direkt nach dem scheiternden Befehl."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "A command prints nothing and you are not sure it worked. What tells you for sure?"
+      de: "Ein Befehl gibt nichts aus und du bist unsicher, ob er funktioniert hat. Was zeigt es sicher?"
+    options:
+      - text:
+          en: "Its exit code in $?, where 0 means success."
+          de: "Sein Exit-Code in $?, wobei 0 Erfolg bedeutet."
+        correct: true
+      - text:
+          en: "The length of the command line."
+          de: "Die Länge der Befehlszeile."
+        correct: false
+      - text:
+          en: "Whether the prompt returns."
+          de: "Ob die Eingabeaufforderung zurückkommt."
+        correct: false
+    explanation:
+      en: "Successful commands can be silent. The exit code is the reliable signal."
+      de: "Erfolgreiche Befehle dürfen still sein. Der Exit-Code ist das verlässliche Signal."
+
+  - id: quiz_2
+    question:
+      en: "Which shortcut searches your history backwards while you type?"
+      de: "Welches Kürzel durchsucht die History rückwärts, während du tippst?"
+    options:
+      - text:
+          en: "Ctrl+R"
+          de: "Strg+R"
+        correct: true
+      - text:
+          en: "Ctrl+T"
+          de: "Strg+T"
+        correct: false
+      - text:
+          en: "Ctrl+C"
+          de: "Strg+C"
+        correct: false
+    explanation:
+      en: "Ctrl+R is reverse search. Ctrl+C aborts the current line, Ctrl+T is not a history feature."
+      de: "Strg+R ist die Rückwärtssuche. Strg+C bricht die aktuelle Zeile ab, Strg+T ist keine History-Funktion."
+
+related_commands: [history, which, echo, grep]
+
+archwiki:
+  - title:
+      en: "Bash"
+      de: "Bash"
+    url: "https://wiki.archlinux.org/title/Bash"
+  - title:
+      en: "Core utilities"
+      de: "Core utilities"
+    url: "https://wiki.archlinux.org/title/Core_utilities"

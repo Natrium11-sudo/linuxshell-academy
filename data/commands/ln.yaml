@@ -1,0 +1,50 @@
+name: ln
+short:
+  en: "Create hard links or symbolic links"
+  de: "Harte oder symbolische Links erzeugen"
+description:
+  en: |
+    A link is a second name for something. A hard link points at the same
+    inode as the original, so both names are equal and the data survives until
+    the last name is deleted. A symbolic link (`ln -s`) stores a path; it is a
+    small file that breaks if the target moves. Symlinks are the normal way to
+    point at a config file or a versioned program.
+  de: |
+    Ein Link ist ein zweiter Name für etwas. Ein harter Link zeigt auf
+    dieselbe Inode wie das Original, beide Namen sind gleichwertig und die
+    Daten überleben, bis der letzte Name gelöscht ist. Ein symbolischer Link
+    (`ln -s`) speichert einen Pfad; er bricht, wenn das Ziel wandert.
+    Symlinks sind der übliche Weg, auf eine Konfigurationsdatei oder ein
+    versioniertes Programm zu zeigen.
+syntax: "ln [OPTION]... TARGET LINK_NAME"
+options:
+  - flag: "-s"
+    description:
+      en: "Create a symbolic link instead of a hard link."
+      de: "Einen symbolischen statt eines harten Links erzeugen."
+  - flag: "-f"
+    description:
+      en: "Replace an existing link or file at the destination."
+      de: "Einen vorhandenen Link oder eine Datei am Ziel ersetzen."
+  - flag: "-n"
+    description:
+      en: "Do not follow a symlink that already exists at the destination."
+      de: "Einem bereits vorhandenen Symlink am Ziel nicht folgen."
+examples:
+  - command: "ln -s /etc/nginx/nginx.conf ~/nginx.conf"
+    explanation:
+      en: "A symlink in your home that always shows the live config."
+      de: "Ein Symlink in deinem Home, der immer die aktive Konfiguration zeigt."
+mistakes:
+  en:
+    - "Deleting the original and expecting a symlink to keep working."
+    - "Using a relative symlink target that is resolved from the link's directory."
+  de:
+    - "Das Original löschen und erwarten, dass ein Symlink weiter funktioniert."
+    - "Ein relatives Symlink-Ziel nutzen, das vom Verzeichnis des Links aus aufgelöst wird."
+when:
+  en: "When one file must be reachable under several paths."
+  de: "Wenn eine Datei unter mehreren Pfaden erreichbar sein muss."
+related: [ls, stat, cp]
+man: ln
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

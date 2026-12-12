@@ -1,0 +1,50 @@
+name: man
+short:
+  en: "Read the manual page of a command"
+  de: "Die Handbuchseite eines Befehls lesen"
+description:
+  en: |
+    `man` opens the documentation that ships with a program, section by section:
+    NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXAMPLES, SEE ALSO. It works offline and
+    is always more accurate than a blog post. `man 5 pacman.conf` reads section 5
+    (file formats); `whatis` and `apropos` help you find the right page.
+  de: |
+    `man` öffnet die mitgelieferte Dokumentation eines Programms, Abschnitt für
+    Abschnitt: NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXAMPLES, SEE ALSO. Es
+    funktioniert offline und ist immer genauer als ein Blogbeitrag.
+    `man 5 pacman.conf` liest Abschnitt 5 (Dateiformate); `whatis` und `apropos`
+    helfen beim Finden der richtigen Seite.
+syntax: "man [SECTION] PAGE"
+options:
+  - flag: "-k KEYWORD"
+    description:
+      en: "Search the short descriptions, like `apropos`."
+      de: "Die Kurzbeschreibungen durchsuchen, wie `apropos`."
+  - flag: "SECTION"
+    description:
+      en: "1 commands, 5 file formats, 8 system administration."
+      de: "1 Befehle, 5 Dateiformate, 8 Systemadministration."
+examples:
+  - command: "man ls"
+    explanation:
+      en: "Every option of ls, including the ones you rarely need."
+      de: "Alle Optionen von ls, auch die selten gebrauchten."
+  - command: "man 5 pacman.conf"
+    explanation:
+      en: "The configuration file format, not the pacman command."
+      de: "Das Format der Konfigurationsdatei, nicht der pacman-Befehl."
+mistakes:
+  en:
+    - "Staying inside the pager: press `q` to return to the shell."
+    - "Searching the wrong section and concluding the page is missing."
+    - "Pasting instructions from the internet instead of checking `man` first."
+  de:
+    - "Im Pager hängen bleiben: `q` führt zurück zur Shell."
+    - "Im falschen Abschnitt suchen und annehmen, die Seite fehle."
+    - "Anleitungen aus dem Internet einfügen, statt zuerst `man` zu prüfen."
+when:
+  en: "Before using an unfamiliar option, and whenever a command behaves unexpectedly."
+  de: "Bevor du eine unbekannte Option nutzt und immer, wenn ein Befehl sich unerwartet verhält."
+related: [whatis, apropos, help]
+man: man
+archwiki: "https://wiki.archlinux.org/title/Man_page"

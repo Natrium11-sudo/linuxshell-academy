@@ -1,0 +1,47 @@
+name: free
+short:
+  en: "Show memory and swap usage"
+  de: "Speicher- und Swap-Nutzung anzeigen"
+description:
+  en: |
+    `free` shows how much RAM is total, used, free, shared, cached and
+    available. The important column is `available`: Linux uses unused RAM as
+    cache, so `free` alone looks small even on a healthy system. `free -h`
+    prints readable units.
+  de: |
+    `free` zeigt, wie viel RAM insgesamt vorhanden, belegt, frei, geteilt,
+    zwischengespeichert und verfügbar ist. Die wichtige Spalte ist `available`:
+    Linux nutzt freien RAM als Cache, daher sieht `free` allein auch auf einem
+    gesunden System klein aus. `free -h` gibt lesbare Einheiten aus.
+syntax: "free [OPTION]"
+options:
+  - flag: "-h"
+    description:
+      en: "Human-readable sizes."
+      de: "Lesbare Größen."
+  - flag: "-m"
+    description:
+      en: "Show values in MiB."
+      de: "Werte in MiB anzeigen."
+  - flag: "-s SECONDS"
+    description:
+      en: "Repeat the output every SECONDS."
+      de: "Die Ausgabe alle SECONDS wiederholen."
+examples:
+  - command: "free -h"
+    explanation:
+      en: "The quick overview after a program ate all memory."
+      de: "Die schnelle Übersicht, wenn ein Programm den Speicher gefressen hat."
+mistakes:
+  en:
+    - "Reading only the 'free' column and thinking the system is out of memory."
+    - "Ignoring swap usage on a machine that feels slow."
+  de:
+    - "Nur die Spalte „free“ lesen und denken, der Speicher sei erschöpft."
+    - "Swap-Nutzung auf einer trägen Maschine ignorieren."
+when:
+  en: "When a program is killed unexpectedly or the system becomes sluggish."
+  de: "Wenn ein Programm unerwartet beendet wird oder das System träge wird."
+related: [ps, uptime]
+man: free
+archwiki: "https://wiki.archlinux.org/title/Improving_performance"

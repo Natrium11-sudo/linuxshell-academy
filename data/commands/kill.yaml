@@ -1,0 +1,55 @@
+name: kill
+short:
+  en: "Send a signal to a process"
+  de: "Ein Signal an einen Prozess senden"
+description:
+  en: |
+    `kill` does not destroy a process, it sends a signal. With no flag it
+    sends SIGTERM (15), which asks the program to shut down cleanly and lets it
+    save its data. `kill -9` sends SIGKILL, which the process cannot ignore and
+    which gives it no chance to clean up. You can only signal your own
+    processes; foreign processes need root.
+  de: |
+    `kill` zerstört keinen Prozess, sondern sendet ein Signal. Ohne Flag sendet
+    es SIGTERM (15), das Programm wird zum sauberen Beenden aufgefordert und darf
+    speichern. `kill -9` sendet SIGKILL, das der Prozess nicht ignorieren kann
+    und das ihm keine Chance zum Aufräumen lässt. Du kannst nur deine eigenen
+    Prozesse signalisieren; fremde brauchen root.
+syntax: "kill [-SIGNAL] PID..."
+options:
+  - flag: "-15"
+    description:
+      en: "SIGTERM, the default: polite termination request."
+      de: "SIGTERM, der Standard: höfliche Aufforderung zu beenden."
+  - flag: "-9"
+    description:
+      en: "SIGKILL: unconditional, no cleanup. The last resort."
+      de: "SIGKILL: bedingungslos, kein Aufräumen. Das letzte Mittel."
+  - flag: "-l"
+    description:
+      en: "List the signal names."
+      de: "Die Signalnamen auflisten."
+examples:
+  - command: "kill 902"
+    explanation:
+      en: "Ask PID 902 to stop; it may finish its current work first."
+      de: "PID 902 bitten zu stoppen; sie darf ihre aktuelle Arbeit erst beenden."
+  - command: "kill -9 902"
+    explanation:
+      en: "Force the end if SIGTERM was ignored — unsaved data is lost."
+      de: "Das Ende erzwingen, wenn SIGTERM ignoriert wurde — ungespeicherte Daten sind verloren."
+mistakes:
+  en:
+    - "Sending SIGKILL first instead of trying SIGTERM."
+    - "Targeting PID 1, which the kernel protects."
+    - "Killing the symptom instead of finding out why the process hangs."
+  de:
+    - "Sofort SIGKILL senden, statt SIGTERM zu versuchen."
+    - "PID 1 anvisieren, die der Kernel schützt."
+    - "Das Symptom beenden, statt die Ursache für das Hängen zu suchen."
+risk:
+  en: "SIGKILL can lose unsaved work. Killing the wrong PID can stop a service you still need. Check the command column of `ps` before you send a signal."
+  de: "SIGKILL kann ungespeicherte Arbeit vernichten. Die falsche PID zu beenden kann einen Dienst stoppen, den du noch brauchst. Prüfe die Befehlsspalte von `ps`, bevor du ein Signal sendest."
+related: [ps, systemctl]
+man: kill
+archwiki: "https://wiki.archlinux.org/title/Processes"

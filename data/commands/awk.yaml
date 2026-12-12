@@ -1,0 +1,49 @@
+name: awk
+short:
+  en: "Process text field by field"
+  de: "Text Feld für Feld verarbeiten"
+description:
+  en: |
+    `awk` is a small programming language for records and fields. By default a
+    record is a line and fields are separated by whitespace, so
+    `awk '{print $1}'` prints the first column. Patterns select lines
+    (`awk '$3 > 100'`), `-F` changes the separator and `NR` counts records.
+    It is the step after grep when you need a column, not the whole line.
+  de: |
+    `awk` ist eine kleine Programmiersprache für Datensätze und Felder.
+    Standardmäßig ist ein Datensatz eine Zeile und Felder sind durch Leerraum
+    getrennt, `awk '{print $1}'` gibt also die erste Spalte aus. Muster wählen
+    Zeilen (`awk '$3 > 100'`), `-F` ändert das Trennzeichen und `NR` zählt
+    Datensätze. Es ist der Schritt nach grep, wenn du eine Spalte brauchst.
+syntax: "awk [OPTION]... 'PROGRAM' [FILE]..."
+options:
+  - flag: "-F SEP"
+    description:
+      en: "Use SEP as the field separator, e.g. `-F:` for /etc/passwd."
+      de: "SEP als Feldtrenner nutzen, z. B. `-F:` für /etc/passwd."
+  - flag: "-v VAR=VALUE"
+    description:
+      en: "Pass a variable into the program."
+      de: "Eine Variable ins Programm übergeben."
+examples:
+  - command: "awk -F: '{print $1}' /etc/passwd"
+    explanation:
+      en: "Every user name, one per line."
+      de: "Alle Benutzernamen, einer pro Zeile."
+  - command: "df -h | awk 'NR>1 {print $5, $6}'"
+    explanation:
+      en: "Usage percentage and mount point, skipping the header."
+      de: "Belegung in Prozent und Einhängepunkt, ohne Kopfzeile."
+mistakes:
+  en:
+    - "Forgetting to quote the program; the shell expands `$1` first."
+    - "Using awk where `cut -d: -f1` is enough."
+  de:
+    - "Das Programm nicht quoten; die Shell expandiert zuerst `$1`."
+    - "awk nutzen, wo `cut -d: -f1` reicht."
+when:
+  en: "When grep gives you whole lines but you need one field."
+  de: "Wenn grep ganze Zeilen liefert, du aber ein Feld brauchst."
+related: [grep, sort, wc]
+man: awk
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

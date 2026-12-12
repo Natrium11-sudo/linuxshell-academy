@@ -1,0 +1,52 @@
+name: less
+short:
+  en: "View files page by page"
+  de: "Dateien seitenweise ansehen"
+description:
+  en: |
+    `less` opens a file in a pager: you can scroll, search and leave without
+    printing the whole file. Inside `less`, `/text` searches forward, `n` jumps to
+    the next match, `g` goes to the start, `G` to the end, `q` quits. It also
+    reads from pipes, which is why `journalctl | less` is a standard pattern.
+  de: |
+    `less` öffnet eine Datei in einem Pager: Du kannst scrollen, suchen und
+    wieder herausgehen, ohne die ganze Datei auszugeben. In `less` sucht `/text`
+    vorwärts, `n` springt zum nächsten Treffer, `g` an den Anfang, `G` ans Ende,
+    `q` beendet. Es liest auch aus Pipes — deshalb ist `journalctl | less` ein
+    Standardmuster.
+syntax: "less [OPTION]... FILE"
+options:
+  - flag: "-N"
+    description:
+      en: "Show line numbers."
+      de: "Zeilennummern anzeigen."
+  - flag: "-S"
+    description:
+      en: "Do not wrap long lines; scroll horizontally instead."
+      de: "Lange Zeilen nicht umbrechen; stattdessen horizontal scrollen."
+  - flag: "+F"
+    description:
+      en: "Follow the file as it grows, like `tail -f`."
+      de: "Der Datei folgen, während sie wächst, wie `tail -f`."
+examples:
+  - command: "less /var/log/pacman.log"
+    explanation:
+      en: "Read a log file page by page; `q` returns to the shell."
+      de: "Eine Logdatei seitenweise lesen; `q` führt zurück zur Shell."
+  - command: "journalctl -n 100 | less"
+    explanation:
+      en: "Page through the last 100 journal entries."
+      de: "Durch die letzten 100 Journal-Einträge blättern."
+mistakes:
+  en:
+    - "Pressing Ctrl+C instead of `q` — Ctrl+C aborts, `q` quits the pager cleanly."
+    - "Using `less` inside a script; scripts should use `cat` or read files directly."
+  de:
+    - "Strg+C statt `q` drücken — Strg+C bricht ab, `q` beendet den Pager sauber."
+    - "`less` in einem Skript verwenden; Skripte sollten `cat` nutzen oder Dateien direkt lesen."
+when:
+  en: "Logs, long configuration files and anything that does not fit on one screen."
+  de: "Logs, lange Konfigurationsdateien und alles, was nicht auf einen Bildschirm passt."
+related: [cat, head, tail, journalctl]
+man: less
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

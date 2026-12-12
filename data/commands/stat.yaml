@@ -1,0 +1,47 @@
+name: stat
+short:
+  en: "Show all metadata of a file"
+  de: "Alle Metadaten einer Datei anzeigen"
+description:
+  en: |
+    `stat` prints everything the filesystem knows about a path: size, inode,
+    links, owner, group, the octal and symbolic permissions, and the access,
+    modify and change timestamps. Where `ls -l` gives a summary, `stat` gives
+    the exact numbers — including the octal mode you use with `chmod`.
+  de: |
+    `stat` gibt alles aus, was das Dateisystem über einen Pfad weiß: Größe,
+    Inode, Links, Besitzer, Gruppe, die oktalen und symbolischen Rechte sowie
+    Access-, Modify- und Change-Zeit. Wo `ls -l` eine Übersicht liefert,
+    liefert `stat` die exakten Zahlen — inklusive des Oktalmodus für `chmod`.
+syntax: "stat [OPTION]... FILE..."
+options:
+  - flag: "-c FORMAT"
+    description:
+      en: "Print only the given format, e.g. `%a` for the octal mode."
+      de: "Nur das angegebene Format ausgeben, z. B. `%a` für den Oktalmodus."
+  - flag: "-f"
+    description:
+      en: "Describe the filesystem instead of the file."
+      de: "Das Dateisystem statt der Datei beschreiben."
+examples:
+  - command: "stat notes.txt"
+    explanation:
+      en: "Shows `Access: (0644/-rw-r--r--)` — the mode in both notations."
+      de: "Zeigt `Access: (0644/-rw-r--r--)` — den Modus in beiden Schreibweisen."
+  - command: "stat -c '%a %n' *.txt"
+    explanation:
+      en: "Only mode and name, one file per line — handy in scripts."
+      de: "Nur Modus und Name, eine Datei pro Zeile — praktisch in Skripten."
+mistakes:
+  en:
+    - "Reading the three timestamps as one; access, modify and change differ."
+    - "Confusing the symbolic mode in the parentheses with the octal number."
+  de:
+    - "Die drei Zeitstempel als einen lesen; Access, Modify und Change unterscheiden sich."
+    - "Den symbolischen Modus in Klammern mit der Oktalzahl verwechseln."
+when:
+  en: "When `ls -l` is not precise enough about mode or timestamps."
+  de: "Wenn `ls -l` bei Modus oder Zeitstempeln nicht genau genug ist."
+related: [ls, chmod, file]
+man: stat
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

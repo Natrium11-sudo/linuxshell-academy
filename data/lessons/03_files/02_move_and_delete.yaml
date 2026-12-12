@@ -1,0 +1,186 @@
+schema_version: 1
+id: files_02
+module: 03_files
+order: 2
+level: beginner
+estimated_minutes: 12
+prerequisites: [files_01]
+tags: [mv, rm, rmdir, delete, rename]
+
+title:
+  en: "Moving, renaming and deleting"
+  de: "Verschieben, umbenennen und löschen"
+
+summary:
+  en: "mv renames and moves, rm deletes without a trash can — so look first."
+  de: "mv benennt um und verschiebt, rm löscht ohne Papierkorb — also erst hinsehen."
+
+goals:
+  en:
+    - "Rename a file or directory with mv"
+    - "Delete a file with rm"
+    - "Remove an empty directory with rmdir and know why it refuses non-empty ones"
+  de:
+    - "Eine Datei oder ein Verzeichnis mit mv umbenennen"
+    - "Eine Datei mit rm löschen"
+    - "Ein leeres Verzeichnis mit rmdir entfernen und wissen, warum es nicht-leere ablehnt"
+
+theory:
+  - heading:
+      en: "Rename and move are the same operation"
+      de: "Umbenennen und Verschieben sind dasselbe"
+    body:
+      en: |
+        A filename is a path. `mv notes.txt archive/notes.txt` changes that path;
+        whether we call it "rename" or "move" depends only on the directories
+        involved. Within one filesystem nothing is copied, so the operation is
+        instant even for large files.
+      de: |
+        Ein Dateiname ist ein Pfad. `mv notes.txt archive/notes.txt` ändert diesen
+        Pfad; ob wir es "umbenennen" oder "verschieben" nennen, hängt nur von den
+        beteiligten Verzeichnissen ab. Innerhalb eines Dateisystems wird nichts
+        kopiert, die Operation ist also auch bei großen Dateien sofort fertig.
+  - heading:
+      en: "There is no trash can"
+      de: "Es gibt keinen Papierkorb"
+    body:
+      en: |
+        `rm` unlinks a name. The data is gone. That is why the safe pattern is:
+        `ls` the path, then delete it. `rmdir` only removes empty directories and
+        therefore protects you once; `rm -r` does not ask at all.
+      de: |
+        `rm` entfernt einen Namen. Die Daten sind weg. Deshalb gilt: erst `ls`
+        auf den Pfad, dann löschen. `rmdir` entfernt nur leere Verzeichnisse und
+        schützt dich damit einmal; `rm -r` fragt überhaupt nicht.
+
+examples:
+  - command: "mv notes.txt archive/notes.txt"
+    explanation:
+      en: "Move the file into archive/ and keep its name."
+      de: "Die Datei nach archive/ verschieben und den Namen behalten."
+  - command: "mv pictures photos"
+    explanation:
+      en: "Rename the directory in place."
+      de: "Das Verzeichnis an Ort und Stelle umbenennen."
+  - command: "rm archive/old-notes.txt"
+    explanation:
+      en: "Delete one file. No confirmation, no trash."
+      de: "Eine Datei löschen. Keine Rückfrage, kein Papierkorb."
+
+common_mistakes:
+  en:
+    - "Deleting with a glob that matches more than expected (`rm *.txt`)."
+    - "Trying `rmdir` on a non-empty directory — it refuses, and that is a feature."
+    - "Moving a file onto an existing file without `-i`."
+  de:
+    - "Mit einem Glob löschen, der mehr trifft als erwartet (`rm *.txt`)."
+    - "`rmdir` auf ein nicht-leeres Verzeichnis anwenden — es verweigert, und das ist gut so."
+    - "Eine Datei ohne `-i` auf eine vorhandene Datei verschieben."
+
+simulation_note:
+  en: "Deleting here only affects the simulated filesystem. Get used to the habit anyway: list first, then delete."
+  de: "Löschen betrifft hier nur das simulierte Dateisystem. Gewöhne dir die Reihenfolge trotzdem an: erst auflisten, dann löschen."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Move notes.txt into the archive directory, keeping the name notes.txt."
+      de: "Verschiebe notes.txt in das archive-Verzeichnis und behalte den Namen notes.txt."
+    hint:
+      en: "`mv SOURCE DEST`; the destination can be a directory."
+      de: "`mv QUELLE ZIEL`; das Ziel darf ein Verzeichnis sein."
+    solution:
+      commands: ["mv notes.txt archive/notes.txt"]
+      explanation:
+        en: "Afterwards the file exists only at archive/notes.txt."
+        de: "Danach existiert die Datei nur noch unter archive/notes.txt."
+    checks:
+      - type: path_exists
+        path: "/home/learner/archive/notes.txt"
+        kind: file
+        fail_hint:
+          en: "archive/notes.txt is missing. Move the file there."
+          de: "archive/notes.txt fehlt. Verschiebe die Datei dorthin."
+      - type: path_absent
+        path: "/home/learner/notes.txt"
+        fail_hint:
+          en: "notes.txt still exists in the home directory — move it, do not copy it."
+          de: "notes.txt existiert noch im Home-Verzeichnis — verschiebe statt kopieren."
+
+  - id: task_2
+    text:
+      en: "Rename the empty directory 'pictures' to 'photos'."
+      de: "Benenne das leere Verzeichnis 'pictures' in 'photos' um."
+    hint:
+      en: "Renaming is moving to a new name."
+      de: "Umbenennen ist Verschieben auf einen neuen Namen."
+    solution:
+      commands: ["mv pictures photos"]
+      explanation:
+        en: "`mv` with a new name in the same directory renames the entry."
+        de: "`mv` mit neuem Namen im selben Verzeichnis benennt den Eintrag um."
+    checks:
+      - type: path_exists
+        path: "/home/learner/photos"
+        kind: dir
+        fail_hint:
+          en: "photos does not exist. `mv pictures photos` renames the directory."
+          de: "photos existiert nicht. `mv pictures photos` benennt das Verzeichnis um."
+      - type: path_absent
+        path: "/home/learner/pictures"
+        fail_hint:
+          en: "pictures still exists. A rename removes the old name."
+          de: "pictures existiert noch. Beim Umbenennen verschwindet der alte Name."
+
+  - id: task_3
+    text:
+      en: "Delete the file archive/old-notes.txt."
+      de: "Lösche die Datei archive/old-notes.txt."
+    hint:
+      en: "One file, no directory: the simple form of rm is enough."
+      de: "Eine Datei, kein Verzeichnis: Die einfache Form von rm genügt."
+    solution:
+      commands: ["rm archive/old-notes.txt"]
+      explanation:
+        en: "`rm` on a file needs no flags; `-r` would be for directories."
+        de: "`rm` auf eine Datei braucht keine Flags; `-r` wäre für Verzeichnisse."
+    checks:
+      - type: path_absent
+        path: "/home/learner/archive/old-notes.txt"
+        fail_hint:
+          en: "The file still exists. `rm archive/old-notes.txt` removes it."
+          de: "Die Datei existiert noch. `rm archive/old-notes.txt` entfernt sie."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Why does `rmdir somedir` fail with 'Directory not empty'?"
+      de: "Warum scheitert `rmdir irgendeinverzeichnis` mit 'Directory not empty'?"
+    options:
+      - text:
+          en: "rmdir only removes empty directories; that is a safety feature."
+          de: "rmdir entfernt nur leere Verzeichnisse; das ist eine Sicherheitsfunktion."
+        correct: true
+      - text:
+          en: "rmdir needs sudo for every directory."
+          de: "rmdir braucht für jedes Verzeichnis sudo."
+        correct: false
+      - text:
+          en: "The directory is read-only."
+          de: "Das Verzeichnis ist schreibgeschützt."
+        correct: false
+    explanation:
+      en: "Use `rm -r` for non-empty directories — and list the contents first."
+      de: "Nutze `rm -r` für nicht-leere Verzeichnisse — und liste den Inhalt vorher auf."
+
+related_commands: [mv, rm, rmdir, ls]
+
+archwiki:
+  - title:
+      en: "Core utilities"
+      de: "Core utilities"
+    url: "https://wiki.archlinux.org/title/Core_utilities"

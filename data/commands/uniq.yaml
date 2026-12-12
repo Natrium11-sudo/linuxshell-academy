@@ -1,0 +1,47 @@
+name: uniq
+short:
+  en: "Remove adjacent duplicate lines"
+  de: "Benachbarte doppelte Zeilen entfernen"
+description:
+  en: |
+    `uniq` drops a line when it equals the line directly before it. Because it
+    only compares neighbours, the input normally has to be sorted first:
+    `sort file | uniq`. `-c` prefixes each line with its count, `-d` shows only
+    duplicated lines and `-u` only unique ones.
+  de: |
+    `uniq` verwirft eine Zeile, wenn sie der Zeile direkt davor entspricht.
+    Weil es nur Nachbarn vergleicht, muss die Eingabe normalerweise vorher
+    sortiert werden: `sort datei | uniq`. `-c` stellt jeder Zeile ihre Anzahl
+    voran, `-d` zeigt nur doppelte und `-u` nur eindeutige Zeilen.
+syntax: "uniq [OPTION]... [INPUT [OUTPUT]]"
+options:
+  - flag: "-c"
+    description:
+      en: "Prefix lines with the number of occurrences."
+      de: "Zeilen die Anzahl der Vorkommen voranstellen."
+  - flag: "-d"
+    description:
+      en: "Print only lines that occur more than once."
+      de: "Nur Zeilen ausgeben, die mehr als einmal vorkommen."
+  - flag: "-u"
+    description:
+      en: "Print only lines that occur exactly once."
+      de: "Nur Zeilen ausgeben, die genau einmal vorkommen."
+examples:
+  - command: "sort access.log | uniq -c | sort -n"
+    explanation:
+      en: "Count identical lines, then show the rarest first."
+      de: "Identische Zeilen zählen und die seltensten zuerst zeigen."
+mistakes:
+  en:
+    - "Running uniq on unsorted input and keeping most duplicates."
+    - "Expecting uniq -c to sort by count; pipe it into `sort -n`."
+  de:
+    - "uniq auf unsortierte Eingabe anwenden und die meisten Duplikate behalten."
+    - "Erwarten, dass uniq -c nach Anzahl sortiert; pipe es in `sort -n`."
+when:
+  en: "After sorting, when you need counts or unique values."
+  de: "Nach dem Sortieren, wenn du Anzahlen oder eindeutige Werte brauchst."
+related: [sort, wc, grep]
+man: uniq
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

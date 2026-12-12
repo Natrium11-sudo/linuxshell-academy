@@ -1,0 +1,316 @@
+schema_version: 1
+id: apt_01
+module: 07_pacman
+order: 3
+level: beginner
+estimated_minutes: 15
+prerequisites: [basics_02, filesystem_02]
+tags: [apt, packages, repositories, ubuntu, simulation]
+systems: [ubuntu]
+
+title:
+  en: "Searching and installing packages with apt (Ubuntu)"
+  de: "Pakete mit apt suchen und installieren (Ubuntu)"
+
+summary:
+  en: "The Ubuntu counterpart to pacman: refresh the package lists with apt update, search with apt search, install and inspect a package — in a simulated environment."
+  de: "Das Ubuntu-Gegenstück zu pacman: Paketlisten mit apt update auffrischen, mit apt search suchen, ein Paket installieren und prüfen — in einer simulierten Umgebung."
+
+goals:
+  en:
+    - "Explain what apt, a repository and a .deb package are on Ubuntu"
+    - "Refresh the package lists with apt update"
+    - "Search for packages with apt search"
+    - "Install a package with apt install"
+    - "Inspect a package with apt show and remove it with apt remove"
+  de:
+    - "Erklären, was apt, ein Repository und ein .deb-Paket unter Ubuntu sind"
+    - "Die Paketlisten mit apt update auffrischen"
+    - "Mit apt search nach Paketen suchen"
+    - "Ein Paket mit apt install installieren"
+    - "Ein Paket mit apt show prüfen und mit apt remove entfernen"
+
+theory:
+  - heading:
+      en: "apt and Ubuntu repositories"
+      de: "apt und Ubuntu-Repositories"
+    body:
+      en: |
+        Ubuntu ships software as .deb packages. `apt` is the package manager
+        on top of dpkg: it reads package lists from repositories such as
+        `noble` (the 24.04 release), `noble-updates` and `noble-security`,
+        resolves dependencies and runs the installation. Unlike pacman, apt
+        keeps a local copy of the package lists and only refreshes them when
+        you ask for it.
+      de: |
+        Ubuntu liefert Software als .deb-Pakete. `apt` ist die Paketverwaltung
+        über dpkg: Sie liest Paketlisten aus Repositories wie `noble` (das
+        24.04-Release), `noble-updates` und `noble-security`, löst
+        Abhängigkeiten auf und führt die Installation aus. Anders als pacman
+        hält apt eine lokale Kopie der Paketlisten und frischt sie nur auf,
+        wenn man es verlangt.
+  - heading:
+      en: "update, upgrade, install: three different things"
+      de: "update, upgrade, install: drei verschiedene Dinge"
+    body:
+      en: |
+        `apt update` only downloads the current package lists — it changes no
+        installed software. `apt upgrade` installs the newer versions of what
+        is already installed. `apt install <package>` adds something new. This
+        split is the most common source of confusion for newcomers: running
+        `apt update` does not update anything by itself, and installing with
+        stale lists can fail with "Unable to locate package".
+      de: |
+        `apt update` lädt nur die aktuellen Paketlisten — es ändert keine
+        installierte Software. `apt upgrade` installiert die neueren Versionen
+        des bereits Installierten. `apt install <paket>` fügt Neues hinzu.
+        Diese Aufteilung verwirrt Einsteiger am häufigsten: `apt update`
+        aktualisiert für sich genommen nichts, und Installieren mit veralteten
+        Listen kann mit "Unable to locate package" scheitern.
+  - heading:
+      en: "Search, install, inspect, remove"
+      de: "Suchen, installieren, prüfen, entfernen"
+    body:
+      en: |
+        `apt search <term>` looks in package names and descriptions.
+        `apt install <package>` installs a package and its dependencies.
+        `apt show <package>` prints version, dependencies, download size and
+        description. `apt list --installed` lists what is on the system, and
+        `apt remove <package>` deletes a package while `apt purge` also removes
+        its configuration files.
+      de: |
+        `apt search <begriff>` durchsucht Namen und Beschreibungen.
+        `apt install <paket>` installiert ein Paket samt Abhängigkeiten.
+        `apt show <paket>` zeigt Version, Abhängigkeiten, Download-Größe und
+        Beschreibung. `apt list --installed` listet, was auf dem System ist,
+        und `apt remove <paket>` löscht ein Paket, während `apt purge`
+        zusätzlich seine Konfigurationsdateien entfernt.
+  - heading:
+      en: "This lesson is simulated"
+      de: "Diese Lektion ist simuliert"
+    body:
+      en: |
+        The practice environment contains a fake apt with a fixed package
+        database. Nothing is downloaded and nothing touches your real system.
+        On a real Ubuntu machine these commands need root, so you would run
+        them as `sudo apt ...`; the simulation does not model root at all.
+      de: |
+        Die Übungsumgebung enthält ein simuliertes apt mit fester
+        Paketdatenbank. Es wird nichts heruntergeladen und nichts an deinem
+        echten System verändert. Auf einem echten Ubuntu-Rechner brauchen
+        diese Befehle Root-Rechte, du würdest sie also als `sudo apt ...`
+        ausführen; die Simulation bildet Root nicht ab.
+
+examples:
+  - command: "apt update"
+    explanation:
+      en: "Refreshes the package lists; it does not upgrade installed packages."
+      de: "Frischt die Paketlisten auf; installierte Pakete werden nicht aktualisiert."
+    output: "Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nGet:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]\nReading package lists... Done\nAll packages are up to date."
+  - command: "apt search firefox"
+    explanation:
+      en: "Searches names and descriptions in the known package lists."
+      de: "Durchsucht Namen und Beschreibungen in den bekannten Paketlisten."
+    output: "Sorting... Done\nFull Text Search... Done\nfirefox/noble-updates 133.0+build1-0ubuntu1 amd64\n  Safe and easy web browser from Mozilla"
+  - command: "apt install -y firefox"
+    explanation:
+      en: "Installs firefox and its dependency; `-y` answers the confirmation prompt."
+      de: "Installiert firefox und seine Abhängigkeit; `-y` beantwortet die Bestätigungsfrage."
+  - command: "apt show firefox"
+    explanation:
+      en: "Shows version, dependencies, size and description of the package."
+      de: "Zeigt Version, Abhängigkeiten, Größe und Beschreibung des Pakets."
+
+common_mistakes:
+  en:
+    - "Expecting `apt update` to upgrade software — it only refreshes the lists."
+    - "Installing with stale lists and getting 'Unable to locate package'."
+    - "Using `apt remove` when the configuration files should go too; that is `apt purge`."
+    - "Forgetting `-y` in scripts — apt then waits for a confirmation that never comes."
+  de:
+    - "Erwarten, dass `apt update` Software aktualisiert — es frischt nur die Listen auf."
+    - "Mit veralteten Listen installieren und 'Unable to locate package' bekommen."
+    - "`apt remove` nutzen, obwohl auch die Konfigurationsdateien weg sollen; dafür gibt es `apt purge`."
+    - "`-y` in Skripten vergessen — apt wartet dann auf eine Bestätigung, die nie kommt."
+
+simulation_note:
+  en: |
+    This lesson runs against a simulated apt with a fixed package database
+    (repos: noble, noble-updates, noble-security). No network access, no
+    downloads, no changes to your real system. On a real Ubuntu system the
+    same commands are run with sudo: `sudo apt update`, `apt search <term>`.
+  de: |
+    Diese Lektion läuft gegen ein simuliertes apt mit fester Paketdatenbank
+    (Repos: noble, noble-updates, noble-security). Kein Netzwerkzugriff, keine
+    Downloads, keine Änderungen an deinem echten System. Auf einem echten
+    Ubuntu-System laufen dieselben Befehle mit sudo: `sudo apt update`,
+    `apt search <begriff>`.
+
+environment:
+  base: arch_minimal
+  cwd: /home/learner
+  entries:
+    - { path: /etc/os-release, kind: file, owner: root, mode: "0644", content: "NAME=\"Ubuntu\"\nVERSION=\"24.04.1 LTS (Noble Numbat)\"\nID=ubuntu\nID_LIKE=debian\nVERSION_ID=\"24.04\"\nPRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\n" }
+    - { path: /etc/apt, kind: dir, owner: root, mode: "0755" }
+    - { path: /etc/apt/sources.list.d, kind: dir, owner: root, mode: "0755" }
+    - { path: /etc/apt/sources.list.d/ubuntu.sources, kind: file, owner: root, mode: "0644", content: "Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: noble noble-updates noble-security\nComponents: main restricted universe multiverse\n" }
+  packages:
+    manager: apt
+    repos: [noble, noble-updates, noble-security]
+    packages:
+      - { name: firefox, repo: noble-updates, version: "133.0+build1-0ubuntu1", description_en: "Safe and easy web browser from Mozilla", description_de: "Sicherer und einfacher Webbrowser von Mozilla", size_mb: 240, depends: [libgtk-3-0] }
+      - { name: libgtk-3-0, repo: noble, version: "3.24.41-4ubuntu1", description_en: "GTK graphical user interface library", description_de: "GTK-Bibliothek für grafische Oberflächen", size_mb: 25 }
+      - { name: thunderbird, repo: noble-updates, version: "128.5.0+build1-0ubuntu1", description_en: "Email, RSS and newsgroup client", description_de: "E-Mail-, RSS- und Newsgroup-Client", size_mb: 220 }
+      - { name: vim, repo: noble, version: "2:9.1.0016-1ubuntu7.5", description_en: "Vi IMproved - enhanced vi editor", description_de: "Vi IMproved - erweiterter vi-Editor", size_mb: 4 }
+      - { name: htop, repo: noble, version: "3.3.0-4build1", description_en: "Interactive process viewer", description_de: "Interaktiver Prozessbetrachter", size_mb: 1 }
+      - { name: git, repo: noble, version: "1:2.43.0-1ubuntu7.2", description_en: "Fast, scalable, distributed revision control system", description_de: "Schnelles, skalierbares, verteiltes Versionskontrollsystem", size_mb: 45 }
+    installed: [bash, coreutils, apt, dpkg, libc6]
+
+tasks:
+  - id: task_1
+    text:
+      en: "Refresh the package lists on this Ubuntu system."
+      de: "Frische die Paketlisten auf diesem Ubuntu-System auf."
+    hint:
+      en: "Refreshing the lists is `update`, not `upgrade`."
+      de: "Die Listen auffrischen ist `update`, nicht `upgrade`."
+    solution:
+      commands: ["apt update"]
+      explanation:
+        en: "`apt update` downloads the current package lists; nothing installed changes."
+        de: "`apt update` lädt die aktuellen Paketlisten; am Installierten ändert sich nichts."
+    checks:
+      - type: command_executed
+        argv: ["apt", "update"]
+        fail_hint:
+          en: "Use `apt update` — `apt upgrade` would change installed packages."
+          de: "Nutze `apt update` — `apt upgrade` würde installierte Pakete verändern."
+      - type: output_matches
+        pattern: "All packages are up to date"
+        scope: last
+        fail_hint:
+          en: "The output should end with the state of the lists. Did you run `apt update`?"
+          de: "Die Ausgabe sollte mit dem Stand der Listen enden. Hast du `apt update` ausgeführt?"
+
+  - id: task_2
+    text:
+      en: "Search the package lists for 'firefox'."
+      de: "Durchsuche die Paketlisten nach 'firefox'."
+    hint:
+      en: "apt takes a subcommand: the verb comes before the search term."
+      de: "apt nimmt ein Unterkommando: das Verb steht vor dem Suchbegriff."
+    solution:
+      commands: ["apt search firefox"]
+      explanation:
+        en: "`apt search` matches the term against package names and descriptions."
+        de: "`apt search` gleicht den Begriff mit Paketnamen und Beschreibungen ab."
+    checks:
+      - type: command_executed
+        argv: ["apt", "search", "firefox"]
+        fail_hint:
+          en: "Use `apt search firefox` — `apt install` would install instead of search."
+          de: "Nutze `apt search firefox` — `apt install` würde installieren statt suchen."
+      - type: output_matches
+        pattern: "firefox/noble-updates"
+        scope: any
+        fail_hint:
+          en: "The result did not list firefox from noble-updates. Check your search term."
+          de: "Das Ergebnis listete firefox nicht aus noble-updates. Prüfe deinen Suchbegriff."
+
+  - id: task_3
+    text:
+      en: "Install the package 'firefox'."
+      de: "Installiere das Paket 'firefox'."
+    hint:
+      en: "`apt install <package>`; `-y` skips the confirmation question."
+      de: "`apt install <paket>`; `-y` überspringt die Bestätigungsfrage."
+    solution:
+      commands: ["apt install -y firefox"]
+      explanation:
+        en: "`install` pulls firefox and its dependency libgtk-3-0 from the repositories."
+        de: "`install` holt firefox und die Abhängigkeit libgtk-3-0 aus den Repositories."
+    checks:
+      - type: sim_state
+        area: apt
+        field: installed
+        package: firefox
+        value: true
+        fail_hint:
+          en: "firefox is not installed yet. `apt install firefox` installs it."
+          de: "firefox ist noch nicht installiert. `apt install firefox` installiert es."
+      - type: command_executed
+        argv: ["apt", "install", "firefox"]
+        match: contains
+        fail_hint:
+          en: "Install it explicitly with `apt install firefox`."
+          de: "Installiere es explizit mit `apt install firefox`."
+
+  - id: task_4
+    text:
+      en: "Show the details of the installed firefox package."
+      de: "Zeige die Details des installierten firefox-Pakets."
+    hint:
+      en: "The subcommand is `show`."
+      de: "Das Unterkommando heißt `show`."
+    solution:
+      commands: ["apt show firefox"]
+      explanation:
+        en: "`apt show` prints version, dependencies, download size and description."
+        de: "`apt show` gibt Version, Abhängigkeiten, Download-Größe und Beschreibung aus."
+    checks:
+      - type: command_executed
+        argv: ["apt", "show", "firefox"]
+        fail_hint:
+          en: "`apt show firefox` shows the package details."
+          de: "`apt show firefox` zeigt die Paketdetails."
+      - type: output_matches
+        pattern: "^Version:\\s*133"
+        scope: last
+        fail_hint:
+          en: "The output should contain the version (133.x). Are you using `apt show`?"
+          de: "Die Ausgabe sollte die Version (133.x) enthalten. Nutzt du `apt show`?"
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What does `apt update` do?"
+      de: "Was macht `apt update`?"
+    options:
+      - text:
+          en: "Refresh the package lists without upgrading installed packages."
+          de: "Die Paketlisten auffrischen, ohne installierte Pakete zu aktualisieren."
+        correct: true
+      - text:
+          en: "Upgrade every installed package."
+          de: "Alle installierten Pakete aktualisieren."
+        correct: false
+      - text:
+          en: "Remove the package cache."
+          de: "Den Paket-Cache löschen."
+        correct: false
+    explanation:
+      en: "`apt update` refreshes the lists; `apt upgrade` installs the newer versions."
+      de: "`apt update` frischt die Listen auf; `apt upgrade` installiert die neueren Versionen."
+
+  - id: quiz_2
+    question:
+      en: "Which command removes a package including its configuration files?"
+      de: "Welches Kommando entfernt ein Paket samt seiner Konfigurationsdateien?"
+    options:
+      - text:
+          en: "apt purge <package>"
+          de: "apt purge <paket>"
+        correct: true
+      - text:
+          en: "apt remove <package>"
+          de: "apt remove <paket>"
+        correct: false
+      - text:
+          en: "apt clean <package>"
+          de: "apt clean <paket>"
+        correct: false
+    explanation:
+      en: "`remove` keeps configuration files, `purge` deletes them too, and `clean` only empties the download cache."
+      de: "`remove` behält Konfigurationsdateien, `purge` löscht sie mit, und `clean` leert nur den Download-Cache."
+
+related_commands: [apt, dnf, pacman]

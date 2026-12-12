@@ -1,0 +1,58 @@
+name: grep
+short:
+  en: "Search text for patterns"
+  de: "Text nach Mustern durchsuchen"
+description:
+  en: |
+    `grep` prints the lines that match a pattern. By default the pattern is a
+    basic regular expression. It reads files or standard input, which makes it
+    the workhorse of every pipeline: `command | grep error`. `-i` ignores case,
+    `-n` adds line numbers, `-v` inverts the match.
+  de: |
+    `grep` gibt die Zeilen aus, die auf ein Muster passen. Standardmäßig ist das
+    Muster ein regulärer Ausdruck. Es liest Dateien oder die Standardeingabe und
+    ist damit das Arbeitstier jeder Pipeline: `befehl | grep error`. `-i`
+    ignoriert Groß-/Kleinschreibung, `-n` zeigt Zeilennummern, `-v` kehrt die
+    Suche um.
+syntax: "grep [OPTION]... PATTERN [FILE]..."
+options:
+  - flag: "-i"
+    description:
+      en: "Ignore case."
+      de: "Groß-/Kleinschreibung ignorieren."
+  - flag: "-n"
+    description:
+      en: "Prefix each match with its line number."
+      de: "Jedem Treffer die Zeilennummer voranstellen."
+  - flag: "-v"
+    description:
+      en: "Show lines that do NOT match."
+      de: "Zeilen zeigen, die NICHT passen."
+  - flag: "-c"
+    description:
+      en: "Print only the number of matching lines."
+      de: "Nur die Anzahl passender Zeilen ausgeben."
+examples:
+  - command: "grep -i error /var/log/pacman.log"
+    explanation:
+      en: "Find error lines regardless of capitalisation."
+      de: "Fehlerzeilen unabhängig von der Schreibweise finden."
+  - command: "ls -l | grep '^-rw'"
+    explanation:
+      en: "Filter a listing for regular files the owner can write."
+      de: "Eine Auflistung auf reguläre Dateien filtern, die der Besitzer schreiben darf."
+mistakes:
+  en:
+    - "Forgetting quotes around patterns with spaces or `|`."
+    - "Using `grep` to find filenames — `find -name` is the right tool."
+    - "Assuming exit code 0 means 'found something' in a script without checking: grep returns 1 when nothing matches."
+  de:
+    - "Anführungszeichen um Muster mit Leerzeichen oder `|` vergessen."
+    - "`grep` zum Finden von Dateinamen nutzen — dafür ist `find -name` da."
+    - "Im Skript annehmen, Exit-Code 0 heiße 'etwas gefunden': grep liefert 1, wenn nichts passt."
+when:
+  en: "Filtering logs, command output or configuration files."
+  de: "Logs, Befehlsausgaben oder Konfigurationsdateien filtern."
+related: [find, sed, awk]
+man: grep
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

@@ -1,0 +1,208 @@
+schema_version: 1
+id: basics_02
+module: 01_basics
+order: 2
+level: beginner
+estimated_minutes: 10
+prerequisites: [basics_01]
+tags: [man, whatis, apropos, help, documentation]
+
+title:
+  en: "Getting help without the internet"
+  de: "Hilfe holen ohne Internet"
+
+summary:
+  en: "man, whatis and apropos answer most questions faster than a search engine."
+  de: "man, whatis und apropos beantworten die meisten Fragen schneller als eine Suchmaschine."
+
+goals:
+  en:
+    - "Open a manual page with man"
+    - "Get a one-line description with whatis"
+    - "Find a command by topic with apropos"
+    - "Know the sections of a man page"
+  de:
+    - "Eine Handbuchseite mit man öffnen"
+    - "Eine Ein-Satz-Beschreibung mit whatis bekommen"
+    - "Einen Befehl nach Thema mit apropos finden"
+    - "Die Abschnitte einer Manpage kennen"
+
+theory:
+  - heading:
+      en: "The manual is part of the system"
+      de: "Das Handbuch gehört zum System"
+    body:
+      en: |
+        Every installed program ships a manual page. `man ls` opens it in a
+        pager; `q` returns to the shell. The page has a fixed structure: NAME,
+        SYNOPSIS, DESCRIPTION, OPTIONS, EXAMPLES, SEE ALSO. When you are unsure
+        about a flag, the OPTIONS section is the answer.
+      de: |
+        Zu jedem installierten Programm gehört eine Handbuchseite. `man ls`
+        öffnet sie in einem Pager; `q` führt zurück zur Shell. Die Seite ist
+        immer gleich aufgebaut: NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXAMPLES,
+        SEE ALSO. Wenn du bei einer Option unsicher bist, steht die Antwort unter
+        OPTIONS.
+  - heading:
+      en: "Finding the right page"
+      de: "Die richtige Seite finden"
+    body:
+      en: |
+        `whatis` gives you one line about a command you already know.
+        `apropos` works the other way round: you describe the task and it lists
+        matching commands. Both read the local manual index — no network needed.
+      de: |
+        `whatis` liefert eine Zeile zu einem Befehl, den du schon kennst.
+        `apropos` funktioniert andersherum: Du beschreibst die Aufgabe und
+        bekommst passende Befehle. Beide lesen den lokalen Handbuchindex — ohne
+        Netzwerk.
+
+examples:
+  - command: "man ls"
+    explanation:
+      en: "The full manual for ls. Press `q` to leave, `/pattern` to search."
+      de: "Das vollständige Handbuch zu ls. `q` beendet, `/muster` sucht."
+  - command: "whatis pwd"
+    explanation:
+      en: "One line: what the command is for."
+      de: "Eine Zeile: wofür der Befehl da ist."
+  - command: "apropos directory"
+    explanation:
+      en: "Lists commands whose description mentions directories."
+      de: "Listet Befehle, deren Beschreibung Verzeichnisse erwähnt."
+
+common_mistakes:
+  en:
+    - "Stuck in the pager: press `q`, not Ctrl+C."
+    - "Searching for `--help` when the option does not exist; `man` always works."
+    - "Assuming a blog post is current — the manual matches the installed version."
+  de:
+    - "Im Pager festhängen: `q` drücken, nicht Strg+C."
+    - "Nach `--help` suchen, obwohl die Option fehlt; `man` funktioniert immer."
+    - "Annehmen, ein Blogbeitrag sei aktuell — das Handbuch passt zur installierten Version."
+
+simulation_note:
+  en: "This app ships short manual pages for the commands in the reference. They follow the structure of real man pages; real manuals are available in a terminal."
+  de: "Diese App enthält kurze Handbuchseiten zu den Befehlen des Lexikons. Sie folgen dem Aufbau echter Manpages; die vollständigen findest du in einem echten Terminal."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Ask what the command pwd is for, in one line."
+      de: "Frage in einer Zeile, wofür der Befehl pwd da ist."
+    hint:
+      en: "`whatis` plus the command name."
+      de: "`whatis` plus der Befehlsname."
+    solution:
+      commands: ["whatis pwd"]
+      explanation:
+        en: "`whatis` prints the NAME line of the manual: `pwd (1) - Print the current working directory`."
+        de: "`whatis` gibt die NAME-Zeile des Handbuchs aus: `pwd (1) - Print the current working directory`."
+    checks:
+      - type: command_executed
+        argv: ["whatis", "pwd"]
+      - type: output_matches
+        pattern: "pwd \\(1\\)"
+        scope: last
+        fail_hint:
+          en: "Expected a line like `pwd (1) - …`. Did you pass `pwd` to whatis?"
+          de: "Erwartet wird eine Zeile wie `pwd (1) - …`. Hast du `pwd` an whatis übergeben?"
+
+  - id: task_2
+    text:
+      en: "Open the manual page of ls."
+      de: "Öffne die Handbuchseite von ls."
+    hint:
+      en: "`man` plus the command."
+      de: "`man` plus der Befehl."
+    solution:
+      commands: ["man ls"]
+      explanation:
+        en: "Read the SYNOPSIS and OPTIONS sections; `q` leaves the pager."
+        de: "Lies SYNOPSIS und OPTIONS; `q` beendet den Pager."
+    checks:
+      - type: command_executed
+        argv: ["man", "ls"]
+      - type: output_matches
+        pattern: "SYNOPSIS"
+        scope: last
+        fail_hint:
+          en: "A manual page contains a SYNOPSIS section. Did you open `man ls`?"
+          de: "Eine Handbuchseite enthält einen SYNOPSIS-Abschnitt. Hast du `man ls` geöffnet?"
+
+  - id: task_3
+    text:
+      en: "Search the manual descriptions for commands related to directories."
+      de: "Durchsuche die Handbuchbeschreibungen nach Befehlen rund um Verzeichnisse."
+    hint:
+      en: "You describe the topic, not the command name."
+      de: "Du beschreibst das Thema, nicht den Befehlsnamen."
+    solution:
+      commands: ["apropos directory"]
+      explanation:
+        en: "`apropos` searches the short descriptions; it returns pwd, cd, ls and friends."
+        de: "`apropos` durchsucht die Kurzbeschreibungen; es findet pwd, cd, ls und Verwandte."
+    checks:
+      - type: command_executed
+        argv: ["apropos", "directory"]
+      - type: output_matches
+        pattern: "pwd \\(1\\)"
+        scope: last
+        fail_hint:
+          en: "The result should include `pwd (1)`. Try `apropos directory`."
+          de: "Das Ergebnis sollte `pwd (1)` enthalten. Versuche `apropos directory`."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "You are inside a man page and want to go back to the prompt. What do you press?"
+      de: "Du bist in einer Manpage und willst zurück zum Prompt. Was drückst du?"
+    options:
+      - text:
+          en: "q"
+          de: "q"
+        correct: true
+      - text:
+          en: "Ctrl+C"
+          de: "Strg+C"
+        correct: false
+      - text:
+          en: "Esc"
+          de: "Esc"
+        correct: false
+    explanation:
+      en: "`q` quits the pager cleanly. Ctrl+C also ends it, but can interrupt more than intended."
+      de: "`q` beendet den Pager sauber. Strg+C beendet ihn auch, kann aber mehr abbrechen als gewollt."
+
+  - id: quiz_2
+    question:
+      en: "Which command finds a tool when you only know what you want to do?"
+      de: "Welcher Befehl findet ein Werkzeug, wenn du nur weißt, was du tun willst?"
+    options:
+      - text:
+          en: "apropos"
+          de: "apropos"
+        correct: true
+      - text:
+          en: "whatis"
+          de: "whatis"
+        correct: false
+      - text:
+          en: "pwd"
+          de: "pwd"
+        correct: false
+    explanation:
+      en: "`apropos <topic>` searches descriptions; `whatis <command>` needs the name already."
+      de: "`apropos <thema>` durchsucht Beschreibungen; `whatis <befehl>` braucht den Namen bereits."
+
+related_commands: [man, whatis, apropos]
+
+archwiki:
+  - title:
+      en: "Man page"
+      de: "Manpage"
+    url: "https://wiki.archlinux.org/title/Man_page"

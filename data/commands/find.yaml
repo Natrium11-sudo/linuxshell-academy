@@ -1,0 +1,53 @@
+name: find
+short:
+  en: "Search for files in a directory tree"
+  de: "Dateien in einem Verzeichnisbaum suchen"
+description:
+  en: |
+    `find` walks a directory tree and prints paths that match your tests. It
+    searches the real filesystem, so it finds files by name, type, size or age —
+    something `ls` cannot do. Start with the directory, then add tests:
+    `find . -name "*.txt"`, `find /var/log -type f -mtime -1`.
+  de: |
+    `find` durchläuft einen Verzeichnisbaum und gibt passende Pfade aus. Es
+    arbeitet auf dem echten Dateisystem und findet Dateien nach Name, Typ, Größe
+    oder Alter — was `ls` nicht kann. Erst das Verzeichnis, dann die Tests:
+    `find . -name "*.txt"`, `find /var/log -type f -mtime -1`.
+syntax: "find [PATH...] [EXPRESSION]"
+options:
+  - flag: "-name PATTERN"
+    description:
+      en: "Match the file name (use quotes so the shell does not expand the glob)."
+      de: "Auf den Dateinamen matchen (in Anführungszeichen, damit die Shell das Glob nicht auflöst)."
+  - flag: "-type f|d"
+    description:
+      en: "Only files (f) or only directories (d)."
+      de: "Nur Dateien (f) oder nur Verzeichnisse (d)."
+  - flag: "-mtime -N"
+    description:
+      en: "Modified in the last N days."
+      de: "In den letzten N Tagen geändert."
+examples:
+  - command: "find . -name \"*.txt\""
+    explanation:
+      en: "All text files below the current directory."
+      de: "Alle Textdateien unterhalb des aktuellen Verzeichnisses."
+  - command: "find /var/log -type f -name \"*.log\""
+    explanation:
+      en: "Only regular .log files in the log directory."
+      de: "Nur reguläre .log-Dateien im Log-Verzeichnis."
+mistakes:
+  en:
+    - "Leaving out the quotes: the shell expands `*.txt` before `find` sees it."
+    - "Searching `/` without limits — slow, and it hits permission errors everywhere."
+    - "Confusing `find` with `locate`: `locate` uses a database and may be stale."
+  de:
+    - "Anführungszeichen weglassen: Die Shell löst `*.txt` auf, bevor `find` es sieht."
+    - "`/` ohne Einschränkung durchsuchen — langsam und voller Berechtigungsfehler."
+    - "`find` mit `locate` verwechseln: `locate` nutzt eine Datenbank und kann veraltet sein."
+when:
+  en: "When you know a name or property but not the directory."
+  de: "Wenn du einen Namen oder eine Eigenschaft kennst, aber nicht das Verzeichnis."
+related: [grep, locate, ls]
+man: find
+archwiki: "https://wiki.archlinux.org/title/Find"

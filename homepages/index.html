@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinuxShell Academy — learn the Linux command line by doing</title>
+  <meta name="description" content="An offline terminal learning app for Arch Linux, Fedora and Ubuntu. Practice real commands in a safe simulated shell. No account, no telemetry.">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">LinuxShell Academy</span>
+      </div>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#about" data-en="About" data-de="Über">About</a>
+          <a href="#screenshots" data-en="Screenshots" data-de="Bilder">Screenshots</a>
+          <a href="#install" data-en="Install" data-de="Installation">Install</a>
+          <a href="https://github.com/Natrium11-sudo/linuxshell-academy" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language">
+          <button class="lang-btn is-active" data-set-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button class="lang-btn" data-set-lang="de" aria-pressed="false">DE</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-text">
+          <p class="eyebrow">
+            <span data-en="Offline terminal learning app" data-de="Offline-Lern-App fürs Terminal">Offline terminal learning app</span>
+          </p>
+          <h1>
+            <span data-en="Learn the Linux command line" data-de="Lerne die Linux-Kommandozeile">Learn the Linux command line</span>
+            <span class="hero-line2" data-en="by actually using it." data-de="indem du sie wirklich benutzt.">by actually using it.</span>
+          </h1>
+          <p class="lede" data-en="LinuxShell Academy teaches the shell through short, bilingual lessons and practice tasks that run in a simulated shell. Every command operates on a virtual filesystem — so you can experiment freely without touching your real system." data-de="LinuxShell Academy vermittelt die Shell mit kurzen, zweisprachigen Lektionen und Übungen, die in einer simulierten Shell laufen. Jeder Befehl arbeitet auf einem virtuellen Dateisystem — du kannst frei ausprobieren, ohne dein echtes System anzufassen.">LinuxShell Academy teaches the shell through short, bilingual lessons and practice tasks that run in a simulated shell. Every command operates on a virtual filesystem — so you can experiment freely without touching your real system.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install" data-en="Get started" data-de="Loslegen">Get started</a>
+            <a class="btn btn-secondary" href="https://github.com/Natrium11-sudo/linuxshell-academy" target="_blank" rel="noopener">
+              <span data-en="View on GitHub" data-de="Auf GitHub ansehen">View on GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li><span class="fact-key">19</span> <span data-en="lessons" data-de="Lektionen">lessons</span></li>
+            <li><span class="fact-key">48</span> <span data-en="command references" data-de="Befehlsreferenzen">command references</span></li>
+            <li><span class="fact-key">3</span> <span data-en="distros: Arch, Fedora, Ubuntu" data-de="Distros: Arch, Fedora, Ubuntu">distros: Arch, Fedora, Ubuntu</span></li>
+            <li><span class="fact-key">0</span> <span data-en="network required" data-de="Netzwerk nötig">network required</span></li>
+          </ul>
+        </div>
+        <figure class="hero-shot">
+          <div class="terminal-frame">
+            <div class="terminal-bar">
+              <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+              <span class="terminal-title">linuxshell-academy</span>
+            </div>
+            <img src="assets/home.png" alt="LinuxShell Academy home screen showing the learning dashboard and main menu" width="1400" height="868" loading="eager" data-en-alt="LinuxShell Academy home screen showing the learning dashboard and main menu" data-de-alt="LinuxShell Academy Startbildschirm mit Lernübersicht und Hauptmenü">
+          </div>
+          <figcaption data-en="The home screen: pick up where you left off, or jump into a lesson." data-de="Der Startbildschirm: weitermachen, wo du aufgehört hast, oder direkt in eine Lektion.">The home screen: pick up where you left off, or jump into a lesson.</figcaption>
+        </figure>
+      </section>
+
+      <section class="principles" aria-label="Key principles">
+        <div class="principle">
+          <p class="principle-label" data-en="Safe by design" data-de="Sicher gebaut">Safe by design</p>
+          <p class="principle-text" data-en="Commands run inside a Python shell interpreter over an in-memory virtual filesystem. Destructive lines like <code>rm -rf /</code> or <code>curl … | sh</code> are blocked before they execute and explained in plain language." data-de="Befehle laufen in einem Python-Shell-Interpreter über ein virtuelles Dateisystem im Speicher. Gefährliche Zeilen wie <code>rm -rf /</code> oder <code>curl … | sh</code> werden vor der Ausführung blockiert und verständlich erklärt.">Commands run inside a Python shell interpreter over an in-memory virtual filesystem. Destructive lines like <code>rm -rf /</code> or <code>curl … | sh</code> are blocked before they execute and explained in plain language.</p>
+        </div>
+        <div class="principle">
+          <p class="principle-label" data-en="Offline, no account" data-de="Offline, kein Konto">Offline, no account</p>
+          <p class="principle-text" data-en="No login, no telemetry, no network required. The bundled lessons, command reference and manual pages work entirely on your machine." data-de="Kein Login, keine Telemetrie, kein Netzwerk nötig. Die mitgelieferten Lektionen, die Befehlsreferenz und die Handbuchseiten funktionieren komplett auf deinem Rechner.">No login, no telemetry, no network required. The bundled lessons, command reference and manual pages work entirely on your machine.</p>
+        </div>
+        <div class="principle">
+          <p class="principle-label" data-en="Checks the result" data-de="Prüft das Ergebnis">Checks the result</p>
+          <p class="principle-text" data-en="Practice tasks are graded against the state of the virtual filesystem, command history or the simulated package database — so alternative correct solutions count." data-de="Übungen werden gegen den Zustand des virtuellen Dateisystems, die Befehlshistorie oder die simulierte Paketdatenbank geprüft — alternative richtige Lösungen zählen also.">Practice tasks are graded against the state of the virtual filesystem, command history or the simulated package database — so alternative correct solutions count.</p>
+        </div>
+      </section>
+      <section class="detail-section" id="learn">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <div>
+            <h2 data-en="A real curriculum, not a cheat sheet" data-de="Ein echter Lernpfad, kein Spickzettel">A real curriculum, not a cheat sheet</h2>
+            <p class="section-lede" data-en="Nine modules take you from the prompt to safe system administration. Each lesson mixes a short explanation, worked examples, hands-on tasks and a small quiz." data-de="Neun Module führen dich vom Prompt bis zur sicheren Systemverwaltung. Jede Lektion verbindet eine kurze Erklärung, Beispiele, praktische Aufgaben und ein kleines Quiz.">Nine modules take you from the prompt to safe system administration. Each lesson mixes a short explanation, worked examples, hands-on tasks and a small quiz.</p>
+          </div>
+        </div>
+        <div class="curriculum">
+          <div class="curriculum-col">
+            <ol class="module-list">
+              <li><span class="mod-num">01</span><span class="mod-name" data-en="Basics" data-de="Grundlagen">Basics</span><span class="mod-desc" data-en="shell, prompt, getting help" data-de="Shell, Prompt, Hilfe finden">shell, prompt, getting help</span></li>
+              <li><span class="mod-num">02</span><span class="mod-name" data-en="Filesystem &amp; paths" data-de="Dateisystem &amp; Pfade">Filesystem &amp; paths</span><span class="mod-desc" data-en="navigate, absolute &amp; relative" data-de="navigieren, absolut &amp; relativ">navigate, absolute &amp; relative</span></li>
+              <li><span class="mod-num">03</span><span class="mod-name" data-en="Files" data-de="Dateien">Files</span><span class="mod-desc" data-en="create, copy, move, find" data-de="erstellen, kopieren, verschieben, finden">create, copy, move, find</span></li>
+              <li><span class="mod-num">04</span><span class="mod-name" data-en="Permissions" data-de="Rechte">Permissions</span><span class="mod-desc" data-en="modes, ownership, sudo" data-de="Modi, Besitzer, sudo">modes, ownership, sudo</span></li>
+              <li><span class="mod-num">05</span><span class="mod-name" data-en="Text &amp; pipes" data-de="Text &amp; Pipes">Text &amp; pipes</span><span class="mod-desc" data-en="redirection, grep" data-de="Umleitung, grep">redirection, grep</span></li>
+            </ol>
+          </div>
+          <div class="curriculum-col">
+            <ol class="module-list" start="6">
+              <li><span class="mod-num">06</span><span class="mod-name" data-en="Processes" data-de="Prozesse">Processes</span><span class="mod-desc" data-en="jobs, services, logs" data-de="Jobs, Dienste, Logs">jobs, services, logs</span></li>
+              <li><span class="mod-num">07</span><span class="mod-name" data-en="Packages" data-de="Pakete">Packages</span><span class="mod-desc" data-en="pacman / dnf / apt" data-de="pacman / dnf / apt">pacman / dnf / apt</span></li>
+              <li><span class="mod-num">08</span><span class="mod-name" data-en="Shell" data-de="Shell">Shell</span><span class="mod-desc" data-en="aliases, variables, history" data-de="Aliase, Variablen, Verlauf">aliases, variables, history</span></li>
+              <li><span class="mod-num">09</span><span class="mod-name" data-en="Safe admin" data-de="Sichere Admin">Safe admin</span><span class="mod-desc" data-en="careful system habits" data-de="vorsichtige Systemgewohnheiten">careful system habits</span></li>
+            </ol>
+            <p class="curriculum-note" data-en="Pick <strong>Arch Linux</strong>, <strong>Fedora</strong> or <strong>Ubuntu</strong> in the settings. The learning path adapts to your distribution’s package manager." data-de="Wähle in den Einstellungen <strong>Arch Linux</strong>, <strong>Fedora</strong> oder <strong>Ubuntu</strong>. Der Lernpfad passt sich dem Paketmanager deiner Distribution an.">Pick <strong>Arch Linux</strong>, <strong>Fedora</strong> or <strong>Ubuntu</strong> in the settings. The learning path adapts to your distribution’s package manager.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section" id="screenshots">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <div>
+            <h2 data-en="Inside the app" data-de="In der App">Inside the app</h2>
+            <p class="section-lede" data-en="A keyboard-driven terminal interface built with Textual. Every screen shows its key hints, and the practice shell feels like the real thing — except it can’t break anything." data-de="Eine tastaturgesteuerte Terminal-Oberfläche, gebaut mit Textual. Jeder Bildschirm zeigt seine Tastenkürzel, und die Übungs-Shell fühlt sich echt an — nur dass sie nichts kaputt machen kann.">A keyboard-driven terminal interface built with Textual. Every screen shows its key hints, and the practice shell feels like the real thing — except it can’t break anything.</p>
+          </div>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot">
+            <div class="terminal-frame">
+              <div class="terminal-bar">
+                <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+                <span class="terminal-title" data-en="learning path" data-de="Lernpfad">learning path</span>
+              </div>
+              <img src="assets/lessons.png" alt="Learning path screen listing modules and lessons" loading="lazy" width="1400" height="868" data-en-alt="Learning path screen listing modules and lessons" data-de-alt="Lernpfad-Bildschirm mit Modulen und Lektionen">
+            </div>
+            <figcaption><span class="fig-label" data-en="Learning path" data-de="Lernpfad">Learning path</span> <span class="fig-desc" data-en="Modules, progress and the next lesson at a glance." data-de="Module, Fortschritt und die nächste Lektion auf einen Blick.">Modules, progress and the next lesson at a glance.</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="terminal-frame">
+              <div class="terminal-bar">
+                <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+                <span class="terminal-title" data-en="lesson" data-de="Lektion">lesson</span>
+              </div>
+              <img src="assets/lesson.png" alt="A lesson screen with theory, goals and examples" loading="lazy" width="1400" height="868" data-en-alt="A lesson screen with theory, goals and examples" data-de-alt="Ein Lektionsbildschirm mit Theorie, Zielen und Beispielen">
+            </div>
+            <figcaption><span class="fig-label" data-en="Lessons" data-de="Lektionen">Lessons</span> <span class="fig-desc" data-en="Short theory, clear goals, real examples." data-de="Kurze Theorie, klare Ziele, echte Beispiele.">Short theory, clear goals, real examples.</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="terminal-frame">
+              <div class="terminal-bar">
+                <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+                <span class="terminal-title" data-en="practice" data-de="Übung">practice</span>
+              </div>
+              <img src="assets/practice.png" alt="Practice screen with a simulated shell and task checks" loading="lazy" width="1400" height="868" data-en-alt="Practice screen with a simulated shell and task checks" data-de-alt="Übungsbildschirm mit simulierter Shell und Aufgabenprüfung">
+            </div>
+            <figcaption><span class="fig-label" data-en="Practice shell" data-de="Übungs-Shell">Practice shell</span> <span class="fig-desc" data-en="Run commands, get checked against the real outcome." data-de="Befehle ausführen, am echten Ergebnis geprüft werden.">Run commands, get checked against the real outcome.</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="terminal-frame">
+              <div class="terminal-bar">
+                <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+                <span class="terminal-title" data-en="reference" data-de="Referenz">reference</span>
+              </div>
+              <img src="assets/reference.png" alt="Command reference screen with syntax and examples" loading="lazy" width="1400" height="868" data-en-alt="Command reference screen with syntax and examples" data-de-alt="Befehlsreferenz mit Syntax und Beispielen">
+            </div>
+            <figcaption><span class="fig-label" data-en="Command reference" data-de="Befehlsreferenz">Command reference</span> <span class="fig-desc" data-en="Syntax, options, examples and common mistakes." data-de="Syntax, Optionen, Beispiele und typische Fehler.">Syntax, options, examples and common mistakes.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="detail-section" id="install">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <div>
+            <h2 data-en="Install" data-de="Installation">Install</h2>
+            <p class="section-lede" data-en="Runs anywhere Python 3.11+ runs. On Arch Linux you can also build the included package." data-de="Läuft überall, wo Python 3.11+ läuft. Unter Arch Linux kannst du auch das mitgelieferte Paket bauen.">Runs anywhere Python 3.11+ runs. On Arch Linux you can also build the included package.</p>
+          </div>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <p class="install-label" data-en="From source" data-de="Aus dem Quellcode">From source</p>
+            <pre class="code-block"><code><span class="prompt">$</span> git clone https://github.com/Natrium11-sudo/linuxshell-academy.git
+<span class="prompt">$</span> cd linuxshell-academy
+<span class="prompt">$</span> python -m venv .venv
+<span class="prompt">$</span> .venv/bin/pip install -e .
+<span class="prompt">$</span> .venv/bin/linuxshell-academy</code></pre>
+          </div>
+          <div class="install-card">
+            <p class="install-label" data-en="Arch Linux package" data-de="Arch-Linux-Paket">Arch Linux package</p>
+            <pre class="code-block"><code><span class="prompt">$</span> git clone https://github.com/Natrium11-sudo/linuxshell-academy.git
+<span class="prompt">$</span> cd linuxshell-academy
+<span class="prompt">$</span> makepkg -si
+<span class="prompt">$</span> linuxshell-academy</code></pre>
+            <p class="install-note" data-en="The package installs the app and its bundled content. Nothing is downloaded at runtime." data-de="Das Paket installiert die App und die mitgelieferten Inhalte. Zur Laufzeit wird nichts heruntergeladen.">The package installs the app and its bundled content. Nothing is downloaded at runtime.</p>
+          </div>
+        </div>
+
+        <div class="requirements">
+          <p class="req-label" data-en="Requirements" data-de="Voraussetzungen">Requirements</p>
+          <ul class="req-list">
+            <li data-en="Linux (any distribution with Python works)" data-de="Linux (jede Distribution mit Python funktioniert)">Linux (any distribution with Python works)</li>
+            <li data-en="Python 3.11 or newer" data-de="Python 3.11 oder neuer">Python 3.11 or newer</li>
+            <li data-en="A terminal at least 80×24 (100×30 recommended)" data-de="Ein Terminal mit mindestens 80×24 (100×30 empfohlen)">A terminal at least 80×24 (100×30 recommended)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section closing">
+        <div class="closing-inner">
+          <div>
+            <h2 data-en="Built to be read, used and trusted." data-de="Gebaut, um gelesen, benutzt und vertraut zu werden.">Built to be read, used and trusted.</h2>
+            <p class="closing-text" data-en="LinuxShell Academy is free, open source (MIT) and made for people who want to understand the command line instead of memorizing it. The whole thing runs locally — including the practice environment." data-de="LinuxShell Academy ist frei, quelloffen (MIT) und für Menschen gemacht, die die Kommandozeile verstehen wollen statt sie auswendig zu lernen. Alles läuft lokal — einschließlich der Übungsumgebung.">LinuxShell Academy is free, open source (MIT) and made for people who want to understand the command line instead of memorizing it. The whole thing runs locally — including the practice environment.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/Natrium11-sudo/linuxshell-academy" target="_blank" rel="noopener">
+            <span data-en="Open the repository" data-de="Zum Repository">Open the repository</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-left">
+        <span class="brand-mark small" aria-hidden="true">&gt;_</span>
+        <span>LinuxShell Academy</span>
+      </p>
+      <p class="footer-right">
+        <span data-en="MIT License" data-de="MIT-Lizenz">MIT License</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span data-en="Made by" data-de="Von">Made by</span>
+        <a href="https://github.com/Natrium11-sudo" target="_blank" rel="noopener">Natrium11-sudo</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('[data-set-lang]');
+      var translatable = document.querySelectorAll('[data-en]');
+      var altNodes = document.querySelectorAll('[data-en-alt]');
+
+      function apply(lang) {
+        root.lang = lang;
+        translatable.forEach(function (el) {
+          var value = el.getAttribute('data-' + lang);
+          if (value === null) return;
+          // allow simple inline markup in values
+          if (value.indexOf('<') !== -1) { el.innerHTML = value; }
+          else { el.textContent = value; }
+        });
+        altNodes.forEach(function (el) {
+          var value = el.getAttribute('data-' + lang + '-alt');
+          if (value) el.setAttribute('alt', value);
+        });
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-set-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try { localStorage.setItem('lsa-lang', lang); } catch (e) {}
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          apply(btn.getAttribute('data-set-lang'));
+        });
+      });
+
+      var saved = null;
+      try { saved = localStorage.getItem('lsa-lang'); } catch (e) {}
+      var initial = (saved === 'de' || saved === 'en')
+        ? saved
+        : ((navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+      apply(initial);
+    })();
+  </script>
+</body>
+</html>

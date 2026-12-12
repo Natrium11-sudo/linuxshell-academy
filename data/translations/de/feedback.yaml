@@ -1,0 +1,51 @@
+feedback:
+  task:
+    solved: "Gelöst. Gut gemacht."
+    not_solved: "Noch nicht gelöst — lies das Feedback und versuche es erneut."
+    hint: "Hinweis"
+    solution_revealed: "Lösung angezeigt. Die Aufgabe bleibt offen, bis du die Befehle selbst ausführst."
+  check:
+    ok:
+      command_executed: "Befehl ausgeführt."
+      commands_in_order: "Befehle in der richtigen Reihenfolge ausgeführt."
+      current_directory_is: "Du bist im richtigen Verzeichnis."
+      path_exists: "Der Pfad existiert."
+      path_absent: "Der Pfad ist verschwunden."
+      permissions_are: "Die Berechtigungen stimmen."
+      file_contents: "Der Dateiinhalt stimmt."
+      listing_equals: "Der Verzeichnisinhalt stimmt."
+      output_matches: "Die Ausgabe stimmt."
+      exit_code_is: "Der Rückgabewert stimmt."
+      sim_state: "Der simulierte Zustand stimmt."
+    command_executed:
+      not_found: "`{expected}` wurde noch nicht erfolgreich ausgeführt."
+    commands_in_order:
+      incomplete: "{done} von {total} Befehlen wurden in der erwarteten Reihenfolge ausgeführt."
+    current_directory_is:
+      mismatch: "Du bist in {found}, erwartet wird {expected}. `pwd` zeigt deine Position."
+    path_exists:
+      missing: "{path} existiert noch nicht."
+      wrong_kind: "{path} existiert, ist aber {found} und nicht {expected}."
+    path_absent:
+      still_exists: "{path} existiert noch."
+    permissions_are:
+      missing: "{path} existiert nicht."
+      mode_mismatch: "{path} hat den Modus {found}, erwartet wird {expected}. Prüfe mit `ls -l {path}`."
+      owner_mismatch: "{path} gehört {found}, erwartet wird {expected}."
+      group_mismatch: "{path} gehört zur Gruppe {found}, erwartet wird {expected}."
+    file_contents:
+      missing: "{path} existiert nicht."
+      content_mismatch: "Der Inhalt von {path} entspricht nicht dem erwarteten Text."
+      content_missing: "{path} enthält nicht den erwarteten Text: {expected}"
+    listing_equals:
+      missing: "{path} existiert nicht."
+      mismatch: "Der Inhalt von {path} weicht ab. Fehlt: {missing}. Unerwartet: {extra}."
+    output_matches:
+      no_match: "Die Ausgabe enthält nicht das Erwartete: {expected}"
+      no_output: "Noch keine Ausgabe zum Prüfen — führe zuerst einen Befehl aus."
+    exit_code_is:
+      mismatch: "Der Rückgabewert war {found}, erwartet {expected}."
+    sim_state:
+      mismatch: "Der simulierte Zustand für {package} entspricht nicht dem Erwarteten ({expected})."
+    unknown: "Dieser Prüftyp wird nicht unterstützt."
+    error: "Die Prüfung konnte nicht ausgewertet werden."

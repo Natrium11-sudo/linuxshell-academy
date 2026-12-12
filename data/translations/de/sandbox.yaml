@@ -1,0 +1,64 @@
+sandbox:
+  errors:
+    command_not_found: "{name}: Befehl nicht gefunden"
+    generic: "{cmd}: {path}: Fehler"
+    no_such_file: "{cmd}: {path}: Datei oder Verzeichnis nicht gefunden"
+    not_a_directory: "{cmd}: {path}: Kein Verzeichnis"
+    is_a_directory: "{cmd}: {path}: Ist ein Verzeichnis"
+    permission_denied: "{cmd}: {path}: Zugriff verweigert"
+    read_only: "{cmd}: {path}: Dateisystem ist schreibgeschützt"
+    exists: "{cmd}: '{path}' kann nicht erstellt werden: Datei existiert bereits"
+    not_empty: "{cmd}: '{path}' kann nicht entfernt werden: Verzeichnis nicht leer"
+    invalid_option: "{cmd}: ungültige Option -- '{option}'"
+    missing_operand: "{cmd}: Operand fehlt"
+    target_is_not_directory: "{cmd}: Ziel '{path}' ist kein Verzeichnis"
+    same_file: "{cmd}: '{path}' und '{target}' sind dieselbe Datei"
+    omitting_directory: "{cmd}: -r nicht angegeben; Verzeichnis '{path}' wird übersprungen"
+    invalid_mode: "{cmd}: ungültiger Modus '{mode}'"
+    invalid_user: "{cmd}: unbekannter Benutzer '{user}'"
+    operation_not_permitted: "{cmd}: Rechte von '{path}' ändern: Operation nicht erlaubt"
+    hardlinks_not_simulated: "ln: harte Links werden hier nicht simuliert — nutze `ln -s` für einen symbolischen Link"
+  ai:
+    disabled: "man: der KI-Assistent ist aus — aktiviere ihn in den Einstellungen (F4)"
+    missing_argument: "man {flag}: Frage oder Thema fehlt"
+    failed: "man: KI-Anfrage fehlgeschlagen: {error}"
+    created: "man: Lektion '{title}' ({id}) gespeichert in {path} — F2 öffnet sie."
+    status: "KI-Assistent: an · Modell {model} · {endpoint}\nLektionsordner: {path}"
+  syntax:
+    unterminated_single_quote: "bash: unerwartetes Dateiende, `'' fehlt"
+    unterminated_double_quote: "bash: unerwartetes Dateiende, `\"' fehlt"
+    trailing_backslash: "bash: Syntaxfehler: unerwartetes Zeilenende"
+    empty_pipeline: "bash: Syntaxfehler beim Token `|'"
+    empty_command: "bash: Syntaxfehler: leerer Befehl"
+    missing_redirect_target: "bash: Syntaxfehler beim Token `newline'"
+    background_not_supported: "bash: Hintergrundprozesse werden in dieser Übungsumgebung nicht simuliert"
+    unexpected_operator: "bash: Syntaxfehler beim Token `{op}'"
+    command_substitution_not_supported: "bash: Befehlssubstitution $(...) wird hier nicht simuliert"
+  unavailable:
+    command: "{name}: in der Übungsumgebung nicht verfügbar. {hint}"
+    generic: "Führe ihn später in einem echten Terminal aus — diese Übungsumgebung simuliert nur die Befehle aus den Lektionen."
+    htop: "htop ist ein interaktiver Prozessbetrachter; die Lektionen zeigen eine simulierte Ansicht."
+    top: "top ist interaktiv; die Lektionen zeigen eine simulierte Ansicht."
+    vim: "vim ist ein Vollbild-Editor. Die Lektionen simulieren ihn; übe ihn danach in einem echten Terminal."
+    nano: "nano ist ein Vollbild-Editor. Die Lektionen simulieren ihn; übe ihn danach in einem echten Terminal."
+    ssh: "ssh braucht eine Netzwerkverbindung; diese App ist vollständig offline."
+    git: "git gehört nicht zur Übungsumgebung."
+    ping: "ping braucht Netzwerkzugriff; diese App ist vollständig offline."
+    curl: "curl braucht Netzwerkzugriff; diese App ist vollständig offline."
+    wget: "wget braucht Netzwerkzugriff; diese App ist vollständig offline."
+  sudo:
+    refused: "sudo: keine Root-Rechte in der Übungsumgebung"
+    explanation: "Diese Umgebung hat bewusst keinen Root-Zugriff. Lies die Lektion zu sudo, um zu verstehen, was er tut und wo das Risiko liegt."
+  pacman:
+    simulated: "(simuliertes pacman)"
+  less:
+    hint: "(simulierter Pager — scrolle in der Ausgabe oder nutze `less` in einem echten Terminal)"
+  clear:
+    unsupported: "clear: wird vom Übungsbereich übernommen"
+  blocked:
+    title: "Blockiert: {title}"
+    safer: "Sicherer: {advice}"
+safety:
+  blocked:
+    title: "Blockiert: {title}"
+    safer: "Sicherer: {advice}"

@@ -1,0 +1,53 @@
+name: cd
+short:
+  en: "Change the current directory"
+  de: "Das aktuelle Verzeichnis wechseln"
+description:
+  en: |
+    `cd` changes the shell's working directory. Without an argument it goes to
+    your home directory, `cd -` returns to the previous one, `cd ..` goes one
+    level up. Relative paths are resolved from the current directory; paths that
+    start with `/` are absolute.
+  de: |
+    `cd` wechselt das Arbeitsverzeichnis der Shell. Ohne Argument geht es ins
+    Home-Verzeichnis, `cd -` zurück ins vorherige, `cd ..` eine Ebene nach oben.
+    Relative Pfade werden vom aktuellen Verzeichnis aus aufgelöst, Pfade mit `/`
+    am Anfang sind absolut.
+syntax: "cd [PATH]"
+options:
+  - flag: "-"
+    description:
+      en: "Jump back to the previous directory (and print it)."
+      de: "Zurück ins vorherige Verzeichnis springen (und es ausgeben)."
+  - flag: ".."
+    description:
+      en: "The parent directory. `../..` goes up two levels."
+      de: "Das übergeordnete Verzeichnis. `../..` geht zwei Ebenen nach oben."
+  - flag: "~"
+    description:
+      en: "Your home directory; `~/projects` is a directory inside it."
+      de: "Dein Home-Verzeichnis; `~/projects` ist ein Verzeichnis darin."
+examples:
+  - command: "cd /var/log"
+    explanation:
+      en: "Absolute path: independent of where you are right now."
+      de: "Absoluter Pfad: unabhängig davon, wo du gerade bist."
+  - command: "cd ../.."
+    explanation:
+      en: "Two levels up, relative to the current directory."
+      de: "Zwei Ebenen nach oben, relativ zum aktuellen Verzeichnis."
+mistakes:
+  en:
+    - "Using a relative path from the wrong directory — check `pwd` first."
+    - "Forgetting that `cd` needs execute permission on the target directory."
+    - "Typing `cd..` without a space: the shell looks for a command named `cd..`."
+  de:
+    - "Einen relativen Pfad aus dem falschen Verzeichnis nutzen — prüfe zuerst `pwd`."
+    - "Vergessen, dass `cd` Ausführrechte auf dem Zielverzeichnis braucht."
+    - "`cd..` ohne Leerzeichen tippen: Die Shell sucht dann einen Befehl namens `cd..`."
+when:
+  en: "Whenever you work with files in another directory."
+  de: "Immer wenn du mit Dateien in einem anderen Verzeichnis arbeitest."
+related: [pwd, ls]
+man: cd
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

@@ -1,0 +1,58 @@
+name: journalctl
+short:
+  en: "Read the systemd journal"
+  de: "Das systemd-Journal lesen"
+description:
+  en: |
+    `journalctl` reads the binary log that systemd-journald collects from the
+    kernel, from services and from your session. Without options it shows the
+    whole journal, oldest first. `-u` limits the output to one unit, `-n`
+    prints only the last N lines and `-b` only the current boot. Reading the
+    system journal may need membership in the `systemd-journal` group or root.
+  de: |
+    `journalctl` liest das binäre Log, das systemd-journald vom Kernel, von
+    Diensten und aus deiner Sitzung sammelt. Ohne Optionen zeigt es das ganze
+    Journal, älteste zuerst. `-u` beschränkt die Ausgabe auf eine Unit, `-n`
+    gibt nur die letzten N Zeilen aus und `-b` nur den aktuellen Boot. Das
+    System-Journal zu lesen kann Mitgliedschaft in der Gruppe
+    `systemd-journal` oder root erfordern.
+syntax: "journalctl [OPTION]..."
+options:
+  - flag: "-u UNIT"
+    description:
+      en: "Only entries that belong to this unit."
+      de: "Nur Einträge, die zu dieser Unit gehören."
+  - flag: "-n COUNT"
+    description:
+      en: "Only the last COUNT lines."
+      de: "Nur die letzten COUNT Zeilen."
+  - flag: "-b"
+    description:
+      en: "Only entries since the current boot."
+      de: "Nur Einträge seit dem aktuellen Boot."
+  - flag: "-f"
+    description:
+      en: "Follow new entries as they appear."
+      de: "Neuen Einträgen folgen, während sie erscheinen."
+examples:
+  - command: "journalctl -u sshd -n 20"
+    explanation:
+      en: "The last 20 lines of the SSH daemon."
+      de: "Die letzten 20 Zeilen des SSH-Daemons."
+  - command: "journalctl -b"
+    explanation:
+      en: "Everything that happened since the last boot."
+      de: "Alles, was seit dem letzten Boot passiert ist."
+mistakes:
+  en:
+    - "Reading the complete journal without `-u` or `-n` and losing the overview."
+    - "Looking in /var/log for a service that logs to the journal."
+  de:
+    - "Das komplette Journal ohne `-u` oder `-n` lesen und die Übersicht verlieren."
+    - "In /var/log nach einem Dienst suchen, der ins Journal schreibt."
+when:
+  en: "First stop whenever a service fails, a boot is slow or something unexpected happened."
+  de: "Erste Anlaufstelle, wenn ein Dienst scheitert, ein Boot langsam ist oder etwas Unerwartetes passiert."
+related: [systemctl, less, grep]
+man: journalctl
+archwiki: "https://wiki.archlinux.org/title/Systemd/Journal"

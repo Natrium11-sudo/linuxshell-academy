@@ -1,0 +1,52 @@
+name: rsync
+short:
+  en: "Copy and synchronize files efficiently"
+  de: "Dateien effizient kopieren und synchronisieren"
+description:
+  en: |
+    `rsync` copies only what changed. A trailing slash on the source means
+    "the contents of this directory"; without it the directory itself is
+    copied into the target. `-a` preserves permissions, links and timestamps,
+    `-n` is a dry run, `--delete` removes files in the target that are gone
+    from the source. That last flag makes rsync both powerful and dangerous.
+  de: |
+    `rsync` kopiert nur, was sich geändert hat. Ein Schrägstrich am Ende der
+    Quelle bedeutet „der Inhalt dieses Verzeichnisses“; ohne ihn wird das
+    Verzeichnis selbst ins Ziel kopiert. `-a` erhält Rechte, Links und Zeiten,
+    `-n` ist ein Probelauf, `--delete` entfernt Dateien im Ziel, die in der
+    Quelle fehlen. Genau dieser Schalter macht rsync mächtig und gefährlich.
+syntax: "rsync [OPTION]... SOURCE... DESTINATION"
+options:
+  - flag: "-a"
+    description:
+      en: "Archive mode: recurse and preserve almost everything."
+      de: "Archivmodus: rekursiv und fast alles erhaltend."
+  - flag: "-n"
+    description:
+      en: "Dry run: show what would happen, change nothing."
+      de: "Probelauf: zeigen, was passieren würde, nichts ändern."
+  - flag: "--delete"
+    description:
+      en: "Delete files in the destination that no longer exist in the source."
+      de: "Dateien im Ziel löschen, die in der Quelle nicht mehr existieren."
+examples:
+  - command: "rsync -an ~/projects/ /backup/projects/"
+    explanation:
+      en: "Dry run first: read the list before you trust it."
+      de: "Erst der Probelauf: Lies die Liste, bevor du ihr vertraust."
+mistakes:
+  en:
+    - "Mixing up `src/` and `src`, which nest a directory unexpectedly."
+    - "Using `--delete` without `-n` first."
+  de:
+    - "`src/` und `src` verwechseln, wodurch ein Verzeichnis unerwartet verschachtelt wird."
+    - "`--delete` ohne vorheriges `-n` nutzen."
+when:
+  en: "For backups and mirrors where copying everything again is too slow."
+  de: "Für Backups und Spiegel, bei denen komplettes Neukopieren zu langsam ist."
+related: [cp, mv, find]
+risk:
+  en: "`--delete` removes data in the destination. Always dry-run it first."
+  de: "`--delete` löscht Daten im Ziel. Immer erst den Probelauf machen."
+man: rsync
+archwiki: "https://wiki.archlinux.org/title/Rsync"

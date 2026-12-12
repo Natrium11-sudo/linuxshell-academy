@@ -1,0 +1,145 @@
+# Patterns are checked against every entered line, before anything runs.
+# severity: critical -> the command is blocked entirely, warning -> it runs but
+# the UI shows the explanation.
+- id: rm_root
+  pattern: '(?i)^\s*(sudo\s+)?rm\s+.*\s/\*?\s*$'
+  severity: critical
+  title:
+    en: "Deleting the root filesystem"
+    de: "Löschen des Wurzeldateisystems"
+  why:
+    en: "`rm -rf /` deletes every file the system can reach: your home directory, /etc, /usr, the bootloader files. There is no undo and the system will not boot afterwards."
+    de: "`rm -rf /` löscht jede erreichbare Datei: dein Home-Verzeichnis, /etc, /usr, die Bootloader-Dateien. Es gibt kein Rückgängig, und das System startet danach nicht mehr."
+  safer:
+    en: "Delete a specific directory instead, and look at it first: `ls -la /path/to/dir` then `rm -ri /path/to/dir`."
+    de: "Lösche ein bestimmtes Verzeichnis und sieh es dir vorher an: `ls -la /pfad/zum/verzeichnis`, dann `rm -ri /pfad/zum/verzeichnis`."
+
+- id: mkfs_device
+  pattern: '(?i)\bmkfs(\.\w+)?\s+[^\n]*/dev/'
+  severity: critical
+  title:
+    en: "Formatting a device"
+    de: "Formatieren eines Geräts"
+  why:
+    en: "`mkfs` writes a fresh filesystem over a partition. Every file on it is gone, including the ones you meant to keep. It also needs root, so it can target any disk in the machine."
+    de: "`mkfs` schreibt ein neues Dateisystem über eine Partition. Alle Dateien darauf sind weg, auch die, die du behalten wolltest. Es braucht Root-Rechte und kann daher jede Festplatte im Rechner treffen."
+  safer:
+    en: "Check the device with `lsblk -f` and mount it read-only if you only want to look at it."
+    de: "Prüfe das Gerät mit `lsblk -f` und mounte es read-only, wenn du nur hineinschauen willst."
+
+- id: dd_device
+  pattern: '(?i)\bdd\b[^\n]*\bof=/dev/'
+  severity: critical
+  title:
+    en: "Writing raw data to a device"
+    de: "Rohdaten auf ein Gerät schreiben"
+  why:
+    en: "`dd` writes bytes exactly where you point it. A wrong `of=` overwrites a partition table or a whole disk, and the damage is immediate."
+    de: "`dd` schreibt Bytes genau dorthin, wohin du zeigst. Ein falsches `of=` überschreibt eine Partitionstabelle oder eine ganze Festplatte — sofort und ohne Rückfrage."
+  safer:
+    en: "Write to a file in your home directory first, verify it with `ls -l` and `file`, then copy it deliberately."
+    de: "Schreibe zuerst in eine Datei in deinem Home-Verzeichnis, prüfe sie mit `ls -l` und `file` und kopiere sie dann bewusst."
+
+- id: redirect_device
+  pattern: '>\s*/dev/(sd|nvme|hd|vd)'
+  severity: critical
+  title:
+    en: "Redirecting output into a disk device"
+    de: "Ausgabe in ein Festplattengerät umleiten"
+  why:
+    en: "A single `>` to /dev/sda overwrites the first sectors of the disk — the partition table and bootloader."
+    de: "Ein einzelnes `>` auf /dev/sda überschreibt die ersten Sektoren der Festplatte — Partitionstabelle und Bootloader."
+  safer:
+    en: "Redirect into a normal file, e.g. `command > ~/output.txt`."
+    de: "Leite in eine normale Datei um, z. B. `befehl > ~/ausgabe.txt`."
+
+- id: chmod_root
+  pattern: '(?i)\bchmod\s+(-[^\s]+\s+)*0?777\s+(-[^\s]+\s+)*/\s*$'
+  severity: critical
+  title:
+    en: "Making the whole system world-writable"
+    de: "Das gesamte System für alle beschreibbar machen"
+  why:
+    en: "`chmod -R 777 /` removes the permission model: every user and every program may modify system files. Services break and local privilege escalation becomes trivial."
+    de: "`chmod -R 777 /` hebt das Rechte-Modell auf: Jeder Benutzer und jedes Programm darf Systemdateien ändern. Dienste brechen, und lokale Rechteausweitung wird trivial."
+  safer:
+    en: "Grant only the bit that is missing, for one path: `chmod u+x script.sh` or `chmod 640 notes.txt`."
+    de: "Vergib nur das fehlende Bit für einen Pfad: `chmod u+x script.sh` oder `chmod 640 notes.txt`."
+
+- id: fork_bomb
+  pattern: ':\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:'
+  severity: critical
+  title:
+    en: "Fork bomb"
+    de: "Fork-Bombe"
+  why:
+    en: "This function calls itself twice per run. It exhausts the process table within seconds and freezes the machine until a reboot."
+    de: "Diese Funktion ruft sich selbst zweimal pro Lauf auf. Sie erschöpft die Prozesstabelle innerhalb von Sekunden und friert den Rechner bis zum Neustart ein."
+  safer:
+    en: "There is no safe variant. Never paste commands you do not understand."
+    de: "Es gibt keine sichere Variante. Füge niemals Befehle ein, die du nicht verstehst."
+
+- id: curl_pipe_sh
+  pattern: '(?i)\b(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b'
+  severity: critical
+  title:
+    en: "Piping a download straight into a shell"
+    de: "Einen Download direkt in eine Shell leiten"
+  why:
+    en: "The script runs with your rights before you can read it. A compromised server, a wrong URL or a changed file is enough to take over the machine."
+    de: "Das Skript läuft mit deinen Rechten, bevor du es lesen kannst. Ein kompromittierter Server, eine falsche URL oder eine geänderte Datei genügt, um den Rechner zu übernehmen."
+  safer:
+    en: "Download first, read it, then run it: `curl -O URL`, `less script.sh`, `bash script.sh`."
+    de: "Erst herunterladen, lesen, dann ausführen: `curl -O URL`, `less script.sh`, `bash script.sh`."
+
+- id: pacman_rdd
+  pattern: '(?i)\bpacman\b[^\n]*\s-Rdd\b'
+  severity: warning
+  title:
+    en: "Removing a package and ignoring dependencies"
+    de: "Paket entfernen und Abhängigkeiten ignorieren"
+  why:
+    en: "`-Rdd` skips dependency checks. Other packages keep running against libraries that are no longer installed, which breaks them silently."
+    de: "`-Rdd` überspringt die Abhängigkeitsprüfung. Andere Pakete greifen dann auf Bibliotheken zu, die nicht mehr installiert sind, und brechen still."
+  safer:
+    en: "Use `pacman -Rns <package>` and read which dependencies would be removed."
+    de: "Nutze `pacman -Rns <paket>` und lies, welche Abhängigkeiten entfernt würden."
+
+- id: rm_rf_home
+  pattern: '(?i)\brm\s+(-[^\s]+\s+)*-[^\s]*r[^\s]*f[^\s]*\s+(~|/home/\w+)\s*$'
+  severity: warning
+  title:
+    en: "Deleting an entire home directory"
+    de: "Ein komplettes Home-Verzeichnis löschen"
+  why:
+    en: "That removes documents, configuration, SSH keys and browser profiles in one step. There is no trash can in the terminal."
+    de: "Das entfernt Dokumente, Konfiguration, SSH-Schlüssel und Browser-Profile in einem Schritt. Im Terminal gibt es keinen Papierkorb."
+  safer:
+    en: "List before deleting: `ls -la ~`, then remove single entries or use `rm -ri` to confirm each one."
+    de: "Erst auflisten, dann löschen: `ls -la ~`, dann einzelne Einträge entfernen oder `rm -ri` nutzen, um jedes zu bestätigen."
+
+- id: chmod_777
+  pattern: '(?i)\bchmod\s+(-R\s+)?0?777\b'
+  severity: warning
+  title:
+    en: "World-writable permissions"
+    de: "Rechte für alle zum Schreiben"
+  why:
+    en: "777 lets every user write and execute the file. It hides the real problem instead of fixing ownership or a missing bit."
+    de: "777 lässt jeden Benutzer die Datei schreiben und ausführen. Es verdeckt das eigentliche Problem, statt Besitz oder ein fehlendes Bit zu korrigieren."
+  safer:
+    en: "Set the minimum: 644 for files, 755 for directories, 600 for private files."
+    de: "Setze das Minimum: 644 für Dateien, 755 für Verzeichnisse, 600 für private Dateien."
+
+- id: systemctl_disable
+  pattern: '(?i)\bsystemctl\s+(disable|mask)\b'
+  severity: warning
+  title:
+    en: "Disabling a system service"
+    de: "Einen Systemdienst deaktivieren"
+  why:
+    en: "Disabling the wrong unit can leave you without networking, sound or a login prompt after the next boot."
+    de: "Der falsche Dienst kann dich nach dem nächsten Start ohne Netzwerk, Ton oder Login-Prompt zurücklassen."
+  safer:
+    en: "Inspect first: `systemctl status <unit>` and `systemctl list-units --failed`."
+    de: "Erst prüfen: `systemctl status <unit>` und `systemctl list-units --failed`."

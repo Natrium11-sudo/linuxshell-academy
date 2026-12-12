@@ -1,0 +1,233 @@
+schema_version: 1
+id: text_01
+module: 05_text
+order: 1
+level: intermediate
+estimated_minutes: 15
+prerequisites: [files_03]
+tags: [pipes, redirection, grep, wc, sort]
+
+title:
+  en: "Pipes and redirection"
+  de: "Pipes und Umleitung"
+
+summary:
+  en: "Connect commands with | and send output into files with > and >>."
+  de: "Befehle mit | verbinden und Ausgaben mit > und >> in Dateien schreiben."
+
+goals:
+  en:
+    - "Filter command output with a pipe into grep"
+    - "Count lines with wc -l"
+    - "Write output to a file with >"
+    - "Append to a file with >>"
+  de:
+    - "Befehlsausgaben mit einer Pipe in grep filtern"
+    - "Zeilen mit wc -l zählen"
+    - "Ausgaben mit > in eine Datei schreiben"
+    - "Mit >> an eine Datei anhängen"
+
+theory:
+  - heading:
+      en: "Three streams"
+      de: "Drei Ströme"
+    body:
+      en: |
+        Every program has standard input (0), standard output (1) and standard
+        error (2). A pipe connects the output of the left command to the input of
+        the right one: `ls | wc -l` counts entries. `>` writes stdout to a file and
+        overwrites it; `>>` appends. `2>` redirects only errors.
+      de: |
+        Jedes Programm hat eine Standardeingabe (0), eine Standardausgabe (1) und
+        eine Standardfehlerausgabe (2). Eine Pipe verbindet die Ausgabe des linken
+        Befehls mit der Eingabe des rechten: `ls | wc -l` zählt Einträge. `>`
+        schreibt stdout in eine Datei und überschreibt sie; `>>` hängt an. `2>`
+        leitet nur Fehler um.
+  - heading:
+      en: "Why the order matters"
+      de: "Warum die Reihenfolge zählt"
+    body:
+      en: |
+        `command > file` truncates the file *before* the command runs. If the
+        command is `cat file > file`, the input is already empty. Pipes avoid that
+        because they never touch the file until the command finishes.
+      de: |
+        `befehl > datei` leert die Datei, *bevor* der Befehl läuft. Ist der Befehl
+        `cat datei > datei`, ist die Eingabe bereits leer. Pipes vermeiden das,
+        weil sie die Datei erst anfassen, wenn der Befehl fertig ist.
+
+examples:
+  - command: "cat /etc/os-release | grep NAME"
+    explanation:
+      en: "Only the lines that contain NAME reach the terminal."
+      de: "Nur die Zeilen mit NAME erreichen das Terminal."
+  - command: "ls /usr/bin | wc -l"
+    explanation:
+      en: "Counts how many entries the directory has."
+      de: "Zählt, wie viele Einträge das Verzeichnis hat."
+  - command: "echo \"note\" >> notes.txt"
+    explanation:
+      en: "Appends instead of overwriting."
+      de: "Hängt an, statt zu überschreiben."
+
+common_mistakes:
+  en:
+    - "Using `>` when `>>` was meant and losing the file content."
+    - "Writing `cat file | grep x` when `grep x file` is enough."
+    - "Forgetting that `>` truncates before the command reads the same file."
+  de:
+    - "`>` nutzen, obwohl `>>` gemeint war, und den Dateiinhalt verlieren."
+    - "`cat datei | grep x` schreiben, obwohl `grep x datei` reicht."
+    - "Vergessen, dass `>` die Datei leert, bevor der Befehl sie liest."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Show only the NAME lines of /etc/os-release by piping it into grep."
+      de: "Zeige nur die NAME-Zeilen von /etc/os-release, indem du sie in grep pipest."
+    hint:
+      en: "`cat FILE | grep PATTERN`."
+      de: "`cat DATEI | grep MUSTER`."
+    solution:
+      commands: ["cat /etc/os-release | grep NAME"]
+      explanation:
+        en: "The pipe sends the file content to grep, which keeps matching lines."
+        de: "Die Pipe schickt den Dateiinhalt an grep, das passende Zeilen behält."
+    checks:
+      - type: commands_in_order
+        sequence: [["cat", "/etc/os-release"], ["grep", "NAME"]]
+        fail_hint:
+          en: "Use a pipe: `cat /etc/os-release | grep NAME`."
+          de: "Nutze eine Pipe: `cat /etc/os-release | grep NAME`."
+      - type: output_matches
+        pattern: 'NAME="Arch Linux"'
+        scope: last
+        fail_hint:
+          en: "The output should contain NAME=\"Arch Linux\"."
+          de: "Die Ausgabe sollte NAME=\"Arch Linux\" enthalten."
+
+  - id: task_2
+    text:
+      en: "Count how many entries /usr/bin has, using a pipe."
+      de: "Zähle mit einer Pipe, wie viele Einträge /usr/bin hat."
+    hint:
+      en: "`wc -l` counts lines; connect it with `|`."
+      de: "`wc -l` zählt Zeilen; verbinde es mit `|`."
+    solution:
+      commands: ["ls /usr/bin | wc -l"]
+      explanation:
+        en: "Each entry is one line for wc, so the count equals the number of entries."
+        de: "Jeder Eintrag ist eine Zeile für wc, die Zahl entspricht also der Anzahl der Einträge."
+    checks:
+      - type: commands_in_order
+        sequence: [["ls", "/usr/bin"], ["wc", "-l"]]
+        fail_hint:
+          en: "Pipe the listing into wc: `ls /usr/bin | wc -l`."
+          de: "Pipe die Auflistung in wc: `ls /usr/bin | wc -l`."
+      - type: output_matches
+        pattern: '^\s*\d+\s*$'
+        scope: last
+        fail_hint:
+          en: "The last output should be a single number."
+          de: "Die letzte Ausgabe sollte eine einzelne Zahl sein."
+
+  - id: task_3
+    text:
+      en: "Write the text 'line one' into a new file greeting.txt using redirection."
+      de: "Schreibe den Text 'line one' mit Umleitung in die neue Datei greeting.txt."
+    hint:
+      en: "`echo TEXT > FILE`."
+      de: "`echo TEXT > DATEI`."
+    solution:
+      commands: ["echo \"line one\" > greeting.txt"]
+      explanation:
+        en: "`>` creates the file and writes stdout into it, including the trailing newline."
+        de: "`>` erstellt die Datei und schreibt stdout hinein, inklusive des abschließenden Newlines."
+    checks:
+      - type: file_contents
+        path: "/home/learner/greeting.txt"
+        equals: "line one\n"
+        fail_hint:
+          en: "greeting.txt should contain exactly 'line one'. Check with `cat greeting.txt`."
+          de: "greeting.txt sollte genau 'line one' enthalten. Prüfe mit `cat greeting.txt`."
+
+  - id: task_4
+    text:
+      en: "Append the text 'line two' to greeting.txt without losing 'line one'."
+      de: "Hänge den Text 'line two' an greeting.txt an, ohne 'line one' zu verlieren."
+    hint:
+      en: "Two angle brackets append."
+      de: "Zwei spitze Klammern hängen an."
+    solution:
+      commands: ["echo \"line two\" >> greeting.txt"]
+      explanation:
+        en: "`>>` appends; `>` would have replaced the whole file."
+        de: "`>>` hängt an; `>` hätte die ganze Datei ersetzt."
+    checks:
+      - type: file_contents
+        path: "/home/learner/greeting.txt"
+        contains: "line one"
+        fail_hint:
+          en: "greeting.txt must still contain 'line one' — use `>>`, not `>`."
+          de: "greeting.txt muss weiterhin 'line one' enthalten — nutze `>>`, nicht `>`."
+      - type: file_contents
+        path: "/home/learner/greeting.txt"
+        contains: "line two"
+        fail_hint:
+          en: "greeting.txt should also contain 'line two'."
+          de: "greeting.txt sollte außerdem 'line two' enthalten."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What is the difference between `>` and `>>`?"
+      de: "Was ist der Unterschied zwischen `>` und `>>`?"
+    options:
+      - text:
+          en: "`>` replaces the file content, `>>` appends to it."
+          de: "`>` ersetzt den Dateiinhalt, `>>` hängt an."
+        correct: true
+      - text:
+          en: "`>` writes errors, `>>` writes normal output."
+          de: "`>` schreibt Fehler, `>>` schreibt normale Ausgabe."
+        correct: false
+      - text:
+          en: "There is no difference."
+          de: "Es gibt keinen Unterschied."
+        correct: false
+    explanation:
+      en: "Both redirect stdout; the only difference is truncate vs. append. Errors need `2>`."
+      de: "Beide leiten stdout um; der Unterschied ist Abschneiden gegen Anhängen. Fehler brauchen `2>`."
+
+  - id: quiz_2
+    question:
+      en: "Which command counts the entries of the current directory?"
+      de: "Welcher Befehl zählt die Einträge des aktuellen Verzeichnisses?"
+    options:
+      - text:
+          en: "ls | wc -l"
+          de: "ls | wc -l"
+        correct: true
+      - text:
+          en: "ls > wc -l"
+          de: "ls > wc -l"
+        correct: false
+      - text:
+          en: "wc -l ls"
+          de: "wc -l ls"
+        correct: false
+    explanation:
+      en: "A pipe connects output to input. `>` would write the listing into a file named `wc`."
+      de: "Eine Pipe verbindet Ausgabe mit Eingabe. `>` würde die Auflistung in eine Datei namens `wc` schreiben."
+
+related_commands: [grep, wc, cat, sort, tee]
+
+archwiki:
+  - title:
+      en: "Core utilities"
+      de: "Core utilities"
+    url: "https://wiki.archlinux.org/title/Core_utilities"

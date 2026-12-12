@@ -1,0 +1,64 @@
+sandbox:
+  errors:
+    command_not_found: "{name}: command not found"
+    generic: "{cmd}: {path}: error"
+    no_such_file: "{cmd}: {path}: No such file or directory"
+    not_a_directory: "{cmd}: {path}: Not a directory"
+    is_a_directory: "{cmd}: {path}: Is a directory"
+    permission_denied: "{cmd}: {path}: Permission denied"
+    read_only: "{cmd}: {path}: Read-only file system"
+    exists: "{cmd}: cannot create '{path}': File exists"
+    not_empty: "{cmd}: failed to remove '{path}': Directory not empty"
+    invalid_option: "{cmd}: invalid option -- '{option}'"
+    missing_operand: "{cmd}: missing operand"
+    target_is_not_directory: "{cmd}: target '{path}' is not a directory"
+    same_file: "{cmd}: '{path}' and '{target}' are the same file"
+    omitting_directory: "{cmd}: -r not specified; omitting directory '{path}'"
+    invalid_mode: "{cmd}: invalid mode '{mode}'"
+    invalid_user: "{cmd}: invalid user '{user}'"
+    operation_not_permitted: "{cmd}: changing permissions of '{path}': Operation not permitted"
+    hardlinks_not_simulated: "ln: hard links are not simulated here — use `ln -s` for a symbolic link"
+  ai:
+    disabled: "man: the AI assistant is off — enable it in F4 Settings"
+    missing_argument: "man {flag}: missing question or topic"
+    failed: "man: AI request failed: {error}"
+    created: "man: wrote the lesson '{title}' ({id}) to {path} — open it with F2."
+    status: "AI assistant: on · model {model} · {endpoint}\nLesson directory: {path}"
+  syntax:
+    unterminated_single_quote: "bash: unexpected EOF while looking for matching `''"
+    unterminated_double_quote: "bash: unexpected EOF while looking for matching `\"'"
+    trailing_backslash: "bash: syntax error: unexpected end of line"
+    empty_pipeline: "bash: syntax error near unexpected token `|'"
+    empty_command: "bash: syntax error: empty command"
+    missing_redirect_target: "bash: syntax error near unexpected token `newline'"
+    background_not_supported: "bash: background jobs are not simulated in this practice environment"
+    unexpected_operator: "bash: syntax error near unexpected token `{op}'"
+    command_substitution_not_supported: "bash: command substitution $(...) is not simulated here"
+  unavailable:
+    command: "{name}: not available in the practice environment. {hint}"
+    generic: "Run it later in a real terminal — this practice environment only simulates the commands used in the lessons."
+    htop: "htop is an interactive process viewer; the lessons show a simulated snapshot."
+    top: "top is interactive; the lessons show a simulated snapshot."
+    vim: "vim is a full-screen editor. The lessons simulate it; practise it in a real terminal afterwards."
+    nano: "nano is a full-screen editor. The lessons simulate it; practise it in a real terminal afterwards."
+    ssh: "ssh needs a network connection; this app is fully offline."
+    git: "git is not part of the practice environment."
+    ping: "ping needs network access; this app is fully offline."
+    curl: "curl needs network access; this app is fully offline."
+    wget: "wget needs network access; this app is fully offline."
+  sudo:
+    refused: "sudo: no root privileges in the practice environment"
+    explanation: "This environment deliberately has no root access. Read the lesson about sudo to learn what it does and where the risk is."
+  pacman:
+    simulated: "(simulated pacman)"
+  less:
+    hint: "(simulated pager — scroll the output, or run `less` in a real terminal)"
+  clear:
+    unsupported: "clear: handled by the practice panel"
+  blocked:
+    title: "Blocked: {title}"
+    safer: "Safer: {advice}"
+safety:
+  blocked:
+    title: "Blocked: {title}"
+    safer: "Safer: {advice}"

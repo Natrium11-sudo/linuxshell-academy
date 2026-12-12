@@ -1,0 +1,111 @@
+# A small, realistic Arch-like tree. Read-only system paths are owned by root;
+# the learner's home is writable. Used as the base of every lesson fixture.
+cwd: /home/learner
+readonly_roots:
+  - /usr
+  - /etc
+  - /var
+  - /boot
+  - /proc
+  - /sys
+
+entries:
+  - { path: /bin, kind: dir, owner: root, mode: "0755" }
+  - { path: /boot, kind: dir, owner: root, mode: "0755" }
+  - { path: /dev, kind: dir, owner: root, mode: "0755" }
+  - { path: /etc, kind: dir, owner: root, mode: "0755" }
+  - { path: /etc/os-release, kind: file, owner: root, mode: "0644", content: "NAME=\"Arch Linux\"\nID=arch\nPRETTY_NAME=\"Arch Linux\"\n" }
+  - { path: /etc/hostname, kind: file, owner: root, mode: "0644", content: "linuxshell\n" }
+  - { path: /etc/hosts, kind: file, owner: root, mode: "0644", content: "127.0.0.1\tlocalhost\n::1\t\tlocalhost\n" }
+  - { path: /etc/passwd, kind: file, owner: root, mode: "0644", content: "root:x:0:0::/root:/bin/bash\nlearner:x:1000:1000::/home/learner:/bin/bash\n" }
+  - { path: /etc/pacman.conf, kind: file, owner: root, mode: "0644", content: "[options]\nHoldPkg     = pacman glibc\nArchitecture = auto\n\n[core]\nInclude = /etc/pacman.d/mirrorlist\n\n[extra]\nInclude = /etc/pacman.d/mirrorlist\n" }
+  - { path: /etc/pacman.d, kind: dir, owner: root, mode: "0755" }
+  - { path: /etc/pacman.d/mirrorlist, kind: file, owner: root, mode: "0644", content: "Server = https://mirror.example.org/archlinux/$repo/os/$arch\n" }
+  - { path: /home, kind: dir, owner: root, mode: "0755" }
+  - { path: /home/learner, kind: dir, owner: learner, mode: "0755" }
+  - { path: /home/learner/.bashrc, kind: file, owner: learner, mode: "0644", content: "# ~/.bashrc\nalias ll='ls -l'\nexport EDITOR=nano\n" }
+  - { path: /home/learner/readme.txt, kind: file, owner: learner, mode: "0644", content: "Practice environment for LinuxShell Academy.\nNothing here touches your real system.\n" }
+  - { path: /opt, kind: dir, owner: root, mode: "0755" }
+  - { path: /proc, kind: dir, owner: root, mode: "0555" }
+  - { path: /root, kind: dir, owner: root, mode: "0700" }
+  - { path: /tmp, kind: dir, owner: root, mode: "1777" }
+  - { path: /usr, kind: dir, owner: root, mode: "0755" }
+  - { path: /usr/bin, kind: dir, owner: root, mode: "0755" }
+  - { path: /usr/bin/bash, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/cat, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/cd, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/curl, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/git, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/grep, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/htop, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/journalctl, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/less, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/ls, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/man, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/mkdir, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/nano, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/pacman, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/pwd, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/rm, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/sed, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/ssh, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/systemctl, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/top, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/vim, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/wc, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/bin/wget, kind: file, owner: root, mode: "0755", content: "ELF 64-bit LSB executable" }
+  - { path: /usr/share, kind: dir, owner: root, mode: "0755" }
+  - { path: /usr/share/man, kind: dir, owner: root, mode: "0755" }
+  - { path: /var, kind: dir, owner: root, mode: "0755" }
+  - { path: /var/cache, kind: dir, owner: root, mode: "0755" }
+  - { path: /var/cache/pacman, kind: dir, owner: root, mode: "0755" }
+  - { path: /var/cache/pacman/pkg, kind: dir, owner: root, mode: "0755" }
+  - { path: /var/log, kind: dir, owner: root, mode: "0755" }
+  - { path: /var/log/pacman.log, kind: file, owner: root, mode: "0644", content: "[2026-11-02T09:12:44+0100] [PACMAN] Running 'pacman -Syu'\n[2026-11-02T09:13:02+0100] [PACMAN] synchronizing package lists\n[2026-11-02T09:13:20+0100] [ALPM] transaction started\n[2026-11-02T09:13:24+0100] [ALPM] upgraded bash (5.2.037-1 -> 5.2.037-2)\n[2026-11-02T09:13:24+0100] [ALPM] transaction completed\n[2026-11-09T18:04:11+0100] [PACMAN] Running 'pacman -S htop'\n[2026-11-09T18:04:15+0100] [ALPM] installed htop (3.3.0-1)\n" }
+  - { path: /var/log/journal, kind: dir, owner: root, mode: "0755" }
+  - { path: /var/log/Xorg.0.log, kind: file, owner: root, mode: "0644", content: "[  12.114] (II) Using input driver 'libinput' for 'Power Button'\n[  12.302] (II) modeset(0): Initializing kms color properties\n" }
+
+system:
+  kernel: "6.12.4-arch1-1"
+  hostname: "linuxshell"
+  uptime_seconds: 7392
+  memory:
+    total_mb: 7936
+    used_mb: 2140
+    free_mb: 4100
+    available_mb: 5200
+  disks:
+    - { filesystem: "/dev/sda2", size: "120G", used: "38G", avail: "76G", use: "34%", mount: "/" }
+    - { filesystem: "tmpfs", size: "3.9G", used: "1.2M", avail: "3.9G", use: "1%", mount: "/tmp" }
+  processes:
+    - { pid: 1, tty: "?", time: "00:00:02", cmd: "/sbin/init" }
+    - { pid: 412, tty: "?", time: "00:00:00", cmd: "/usr/bin/NetworkManager" }
+    - { pid: 731, tty: "tty1", time: "00:00:00", cmd: "-bash" }
+    - { pid: 902, tty: "?", time: "00:00:00", cmd: "/usr/bin/pacman -Syu" }
+  services:
+    - name: NetworkManager.service
+      load: loaded
+      active: active
+      sub: running
+      description:
+        en: "Network connection manager"
+        de: "Netzwerkverbindungsmanager"
+    - name: systemd-journald.service
+      load: loaded
+      active: active
+      sub: running
+      description:
+        en: "Journal Service"
+        de: "Journal-Dienst"
+    - name: sshd.service
+      load: loaded
+      active: inactive
+      sub: dead
+      description:
+        en: "OpenSSH Daemon"
+        de: "OpenSSH-Daemon"
+  journal:
+    - { unit: "systemd[1]", message: "Startup finished in 1.240s (userspace)." }
+    - { unit: "NetworkManager[412]", message: "device (eth0): state change: activated -> activated" }
+    - { unit: "sshd[731]", message: "Server listening on 0.0.0.0 port 22." }
+    - { unit: "systemd[1]", message: "Reached target Multi-User System." }

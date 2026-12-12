@@ -1,0 +1,261 @@
+schema_version: 1
+id: pacman_01
+module: 07_pacman
+order: 1
+level: beginner
+estimated_minutes: 15
+prerequisites: [basics_02, filesystem_02]
+tags: [pacman, packages, repositories, simulation, arch]
+
+title:
+  en: "Searching and installing packages with pacman"
+  de: "Pakete mit pacman suchen und installieren"
+
+summary:
+  en: "Use pacman to search repositories, install a package and inspect what is installed — in a simulated environment."
+  de: "Mit pacman Repositories durchsuchen, ein Paket installieren und Installiertes prüfen — in einer simulierten Umgebung."
+
+goals:
+  en:
+    - "Explain what a package, a repository and a sync database are"
+    - "Search for packages with pacman -Ss"
+    - "Install a package with pacman -S"
+    - "Inspect an installed package with pacman -Q and pacman -Qi"
+    - "Know why a partial upgrade (pacman -Sy <pkg>) is dangerous"
+  de:
+    - "Erklären, was ein Paket, ein Repository und eine Sync-Datenbank sind"
+    - "Mit pacman -Ss nach Paketen suchen"
+    - "Ein Paket mit pacman -S installieren"
+    - "Ein installiertes Paket mit pacman -Q und pacman -Qi prüfen"
+    - "Wissen, warum ein Teil-Update (pacman -Sy <paket>) gefährlich ist"
+
+theory:
+  - heading:
+      en: "Packages and repositories"
+      de: "Pakete und Repositories"
+    body:
+      en: |
+        Arch ships software as packages: archives with files plus metadata
+        (name, version, dependencies, maintainer). Packages live in
+        repositories such as core, extra and multilib. `pacman -Sy` downloads
+        the current package lists, `pacman -S <name>` installs a package and
+        `pacman -Syu` upgrades the whole system.
+      de: |
+        Arch liefert Software als Pakete: Archive mit Dateien plus Metadaten
+        (Name, Version, Abhängigkeiten, Maintainer). Pakete liegen in
+        Repositories wie core, extra und multilib. `pacman -Sy` lädt die
+        aktuellen Paketlisten, `pacman -S <name>` installiert ein Paket und
+        `pacman -Syu` aktualisiert das gesamte System.
+  - heading:
+      en: "Why partial upgrades break systems"
+      de: "Warum Teil-Updates Systeme kaputt machen"
+    body:
+      en: |
+        Arch expects the system to be upgraded as a whole. Installing a single
+        package after refreshing the databases (`pacman -Sy firefox` without
+        `u`) can mix libraries of different versions. Always run
+        `pacman -Syu` first, then install.
+      de: |
+        Arch erwartet, dass das System als Ganzes aktualisiert wird. Ein
+        einzelnes Paket nach dem Aktualisieren der Datenbanken zu installieren
+        (`pacman -Sy firefox` ohne `u`) kann Bibliotheken verschiedener
+        Versionen mischen. Immer erst `pacman -Syu`, dann installieren.
+  - heading:
+      en: "This lesson is simulated"
+      de: "Diese Lektion ist simuliert"
+    body:
+      en: |
+        The practice environment contains a fake package database with a few
+        repositories. Nothing is downloaded and nothing touches your real
+        system. On your machine these commands need root, which is why pacman
+        exercises never run for real inside this app.
+      de: |
+        Die Übungsumgebung enthält eine simulierte Paketdatenbank mit einigen
+        Repositories. Es wird nichts heruntergeladen und nichts an deinem echten
+        System verändert. Auf deinem Rechner brauchen diese Befehle Root-Rechte,
+        deshalb laufen pacman-Übungen in dieser App nie wirklich.
+
+examples:
+  - command: "pacman -Ss firefox"
+    explanation:
+      en: "Searches the sync databases for the string 'firefox' in name and description."
+      de: "Durchsucht die Sync-Datenbanken nach 'firefox' in Name und Beschreibung."
+    output: "extra/firefox 133.0-1\n    Standalone web browser from Mozilla"
+  - command: "pacman -S firefox"
+    explanation:
+      en: "Installs firefox and its dependencies after asking for confirmation."
+      de: "Installiert firefox und seine Abhängigkeiten, nachdem es nachgefragt hat."
+  - command: "pacman -Qi firefox"
+    explanation:
+      en: "Shows details of the installed package: version, size, dependencies, packager."
+      de: "Zeigt Details des installierten Pakets: Version, Größe, Abhängigkeiten, Packager."
+
+common_mistakes:
+  en:
+    - "Confusing `-Ss` (search remote repositories) with `-Qs` (search installed packages)."
+    - "Running `pacman -Sy <package>` and creating a partial upgrade."
+    - "Using `sudo` inside this practice environment — it is not needed and not simulated as privilege escalation."
+    - "Removing a package with `-R` when dependencies of other packages need it."
+  de:
+    - "`-Ss` (entfernte Repositories durchsuchen) mit `-Qs` (installierte Pakete durchsuchen) verwechseln."
+    - "`pacman -Sy <paket>` ausführen und damit ein Teil-Update erzeugen."
+    - "`sudo` in dieser Übungsumgebung verwenden — es ist nicht nötig und wird nicht als Rechteausweitung simuliert."
+    - "Ein Paket mit `-R` entfernen, obwohl andere Pakete es als Abhängigkeit brauchen."
+
+simulation_note:
+  en: |
+    This lesson runs against a simulated pacman with a fixed package database
+    (repos: core, extra). No network access, no downloads, no changes to your
+    real system. On a real Arch system the same commands are run with sudo:
+    `sudo pacman -Syu`, `pacman -Ss <term>`.
+  de: |
+    Diese Lektion läuft gegen ein simuliertes pacman mit fester Paketdatenbank
+    (Repos: core, extra). Kein Netzwerkzugriff, keine Downloads, keine
+    Änderungen an deinem echten System. Auf einem echten Arch-System laufen
+    dieselben Befehle mit sudo: `sudo pacman -Syu`, `pacman -Ss <begriff>`.
+
+environment:
+  base: arch_minimal
+  cwd: /home/learner
+  pacman:
+    repos: [core, extra]
+    packages:
+      - {name: firefox, repo: extra, version: "133.0-1", description_en: "Standalone web browser from Mozilla", description_de: "Eigenständiger Webbrowser von Mozilla", size_mb: 240}
+      - {name: firefox-i18n-de, repo: extra, version: "133.0-1", description_en: "German language pack for Firefox", description_de: "Deutsches Sprachpaket für Firefox", size_mb: 1}
+      - {name: vim, repo: extra, version: "9.1.0866-1", description_en: "Vi Improved, a programmer's text editor", description_de: "Vi Improved, ein Texteditor für Programmierer", size_mb: 4}
+      - {name: htop, repo: extra, version: "3.3.0-1", description_en: "Interactive process viewer", description_de: "Interaktiver Prozessbetrachter", size_mb: 1}
+      - {name: git, repo: extra, version: "2.47.1-1", description_en: "The fast distributed version control system", description_de: "Schnelles verteiltes Versionskontrollsystem", size_mb: 45}
+    installed: [base, bash, coreutils, pacman]
+
+tasks:
+  - id: task_1
+    text:
+      en: "Search the repositories for the package 'firefox'."
+      de: "Durchsuche die Repositories nach dem Paket 'firefox'."
+    hint:
+      en: "Two lowercase s: one for sync, one for search."
+      de: "Zwei kleine s: eines für Sync, eines für Suche."
+    solution:
+      commands: ["pacman -Ss firefox"]
+      explanation:
+        en: "`-Ss` searches name and description of all packages in the sync databases."
+        de: "`-Ss` durchsucht Name und Beschreibung aller Pakete in den Sync-Datenbanken."
+    checks:
+      - type: command_executed
+        argv: ["pacman", "-Ss", "firefox"]
+        fail_hint:
+          en: "Use `pacman -Ss firefox` — uppercase `-S` alone installs instead of searching."
+          de: "Nutze `pacman -Ss firefox` — ein großes `-S` allein installiert, statt zu suchen."
+      - type: output_matches
+        pattern: "extra/firefox"
+        scope: any
+        fail_hint:
+          en: "The result did not contain 'extra/firefox'. Check your search term."
+          de: "Das Ergebnis enthielt nicht 'extra/firefox'. Prüfe deinen Suchbegriff."
+
+  - id: task_2
+    text:
+      en: "Install the package 'firefox' from the repositories."
+      de: "Installiere das Paket 'firefox' aus den Repositories."
+    hint:
+      en: "Sync and install in one step, or install directly — in this simulation no confirmation is required."
+      de: "Sync und Installation in einem Schritt, oder direkt installieren — in dieser Simulation ist keine Bestätigung nötig."
+    solution:
+      commands: ["pacman -S firefox"]
+      explanation:
+        en: "`-S` installs from a repository. Real pacman asks for confirmation and needs root."
+        de: "`-S` installiert aus einem Repository. Echtes pacman fragt nach einer Bestätigung und braucht Root-Rechte."
+    checks:
+      - type: sim_state
+        area: pacman
+        field: installed
+        package: firefox
+        value: true
+        fail_hint:
+          en: "firefox is not installed yet. `pacman -S firefox` installs it."
+          de: "firefox ist noch nicht installiert. `pacman -S firefox` installiert es."
+      - type: command_executed
+        argv: ["pacman", "-S", "firefox"]
+        fail_hint:
+          en: "Install it explicitly with `pacman -S firefox`."
+          de: "Installiere es explizit mit `pacman -S firefox`."
+
+  - id: task_3
+    text:
+      en: "Check that firefox is installed and show its details (version, size, description)."
+      de: "Prüfe, dass firefox installiert ist, und zeige seine Details (Version, Größe, Beschreibung)."
+    hint:
+      en: "`-Q` queries installed packages; adding `i` shows information."
+      de: "`-Q` fragt installierte Pakete ab; mit `i` werden Informationen angezeigt."
+    solution:
+      commands: ["pacman -Qi firefox"]
+      explanation:
+        en: "`-Qi` prints metadata of an installed package, including version and installed size."
+        de: "`-Qi` gibt Metadaten eines installierten Pakets aus, inklusive Version und installierter Größe."
+    checks:
+      - type: command_executed
+        argv: ["pacman", "-Qi", "firefox"]
+        fail_hint:
+          en: "`pacman -Qi firefox` shows the details of the installed package."
+          de: "`pacman -Qi firefox` zeigt die Details des installierten Pakets."
+      - type: output_matches
+        pattern: "Version\\s*:\\s*133"
+        scope: last
+        fail_hint:
+          en: "The output should contain the installed version (133.x). Are you using -Qi?"
+          de: "Die Ausgabe sollte die installierte Version (133.x) enthalten. Nutzt du -Qi?"
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What does `pacman -Syu` do?"
+      de: "Was macht `pacman -Syu`?"
+    options:
+      - text:
+          en: "Refresh the package databases and upgrade all installed packages."
+          de: "Die Paketdatenbanken aktualisieren und alle installierten Pakete upgraden."
+        correct: true
+      - text:
+          en: "Install the package named 'yu'."
+          de: "Das Paket namens 'yu' installieren."
+        correct: false
+      - text:
+          en: "Remove all orphaned packages."
+          de: "Alle verwaisten Pakete entfernen."
+        correct: false
+    explanation:
+      en: "`-S` sync, `-y` refresh databases, `-u` upgrade. It is the standard full system update."
+      de: "`-S` sync, `-y` Datenbanken aktualisieren, `-u` upgraden. Das ist das Standard-Komplettupdate."
+
+  - id: quiz_2
+    question:
+      en: "Why is `pacman -Sy firefox` (without u) risky?"
+      de: "Warum ist `pacman -Sy firefox` (ohne u) riskant?"
+    options:
+      - text:
+          en: "It refreshes the databases but upgrades nothing, which can create a partial upgrade."
+          de: "Es aktualisiert die Datenbanken, aber nichts anderes, was ein Teil-Update erzeugen kann."
+        correct: true
+      - text:
+          en: "It deletes the package cache."
+          de: "Es löscht den Paket-Cache."
+        correct: false
+      - text:
+          en: "It uninstalls the package before installing it."
+          de: "Es deinstalliert das Paket, bevor es installiert wird."
+        correct: false
+    explanation:
+      en: "Mixing a fresh database with old installed packages is unsupported. Run a full `-Syu` instead."
+      de: "Eine frische Datenbank mit alten installierten Paketen zu mischen, wird nicht unterstützt. Führe stattdessen ein vollständiges `-Syu` aus."
+
+related_commands: [pacman, yay, paru, makepkg]
+
+archwiki:
+  - title:
+      en: "pacman"
+      de: "pacman"
+    url: "https://wiki.archlinux.org/title/Pacman"
+  - title:
+      en: "System maintenance"
+      de: "Systemwartung"
+    url: "https://wiki.archlinux.org/title/System_maintenance"

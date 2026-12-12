@@ -1,0 +1,53 @@
+name: du
+short:
+  en: "Show how much space a directory uses"
+  de: "Anzeigen, wie viel Platz ein Verzeichnis belegt"
+description:
+  en: |
+    `du` walks a directory tree and adds up the size of every file. `du -s`
+    prints one total per argument, `-h` makes units readable. Without `-s` it
+    lists every subdirectory, which is exactly what you want while searching
+    for the largest consumer: `du -sh *` inside a directory, then descend into
+    the biggest entry.
+  de: |
+    `du` läuft einen Verzeichnisbaum ab und summiert die Größe jeder Datei.
+    `du -s` gibt pro Argument eine Summe aus, `-h` macht die Einheiten lesbar.
+    Ohne `-s` listet es jedes Unterverzeichnis, was genau richtig ist, wenn du
+    den größten Verbraucher suchst: `du -sh *` in einem Verzeichnis, dann in
+    den größten Eintrag absteigen.
+syntax: "du [OPTION]... [FILE]..."
+options:
+  - flag: "-s"
+    description:
+      en: "Only the total per argument instead of every subdirectory."
+      de: "Nur die Summe pro Argument statt jedes Unterverzeichnis."
+  - flag: "-h"
+    description:
+      en: "Human-readable sizes."
+      de: "Lesbare Größen."
+  - flag: "-a"
+    description:
+      en: "Include files, not only directories."
+      de: "Dateien mit einschließen, nicht nur Verzeichnisse."
+examples:
+  - command: "du -sh /home/learner"
+    explanation:
+      en: "Total size of the home directory."
+      de: "Gesamtgröße des Home-Verzeichnisses."
+  - command: "du -sh /var/cache/pacman"
+    explanation:
+      en: "How much space the package cache currently uses."
+      de: "Wie viel Platz der Paket-Cache gerade belegt."
+mistakes:
+  en:
+    - "Running `du /` without `-s` and drowning in output."
+    - "Forgetting that du needs read permission for every directory it walks."
+  de:
+    - "`du /` ohne `-s` laufen lassen und in der Ausgabe untergehen."
+    - "Vergessen, dass du für jedes abgelaufene Verzeichnis Leserechte braucht."
+when:
+  en: "When df says a filesystem is full and you need to know what fills it."
+  de: "Wenn df meldet, dass ein Dateisystem voll ist, und du wissen willst, was es füllt."
+related: [df, find, sort]
+man: du
+archwiki: "https://wiki.archlinux.org/title/Disk_usage"

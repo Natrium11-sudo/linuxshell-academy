@@ -1,0 +1,45 @@
+name: touch
+short:
+  en: "Create empty files or update timestamps"
+  de: "Leere Dateien erstellen oder Zeitstempel aktualisieren"
+description:
+  en: |
+    `touch` creates an empty file if the path does not exist, and updates the
+    modification time if it does. It does not write content — for that you use a
+    redirection (`echo text > file`) or an editor.
+  de: |
+    `touch` erstellt eine leere Datei, wenn der Pfad nicht existiert, und
+    aktualisiert sonst die Änderungszeit. Inhalt schreibt es nicht — dafür nutzt
+    du eine Umleitung (`echo text > datei`) oder einen Editor.
+syntax: "touch FILE..."
+options:
+  - flag: "-a"
+    description:
+      en: "Change only the access time."
+      de: "Nur die Zugriffszeit ändern."
+  - flag: "-c, --no-create"
+    description:
+      en: "Do not create a file that does not exist."
+      de: "Keine Datei erstellen, wenn sie nicht existiert."
+examples:
+  - command: "touch todo.txt"
+    explanation:
+      en: "Create an empty todo.txt in the current directory."
+      de: "Eine leere todo.txt im aktuellen Verzeichnis erstellen."
+  - command: "touch ~/notes/idea.md"
+    explanation:
+      en: "Create the file in another directory — the parent must exist."
+      de: "Die Datei in einem anderen Verzeichnis erstellen — der Elternordner muss existieren."
+mistakes:
+  en:
+    - "Expecting `touch` to open an editor; it only creates or updates the file."
+    - "Touching a path whose parent directory does not exist."
+  de:
+    - "Erwarten, dass `touch` einen Editor öffnet; es legt die Datei nur an oder aktualisiert sie."
+    - "Einen Pfad anlegen wollen, dessen Elternverzeichnis nicht existiert."
+when:
+  en: "To reserve a filename or to trigger rebuild tools that watch timestamps."
+  de: "Um einen Dateinamen zu reservieren oder Build-Tools auszulösen, die Zeitstempel beobachten."
+related: [mkdir, echo, cat]
+man: touch
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

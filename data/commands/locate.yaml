@@ -1,0 +1,48 @@
+name: locate
+short:
+  en: "Find files by name using a prepared database"
+  de: "Dateien über eine vorbereitete Datenbank nach Namen finden"
+description:
+  en: |
+    `locate` searches a database of paths instead of walking the filesystem,
+    so it answers in milliseconds. The trade-off: the database is only as
+    fresh as the last `updatedb` run, so files created a minute ago may be
+    missing. On Arch the database comes from `plocate` (or `mlocate`).
+  de: |
+    `locate` durchsucht eine Datenbank mit Pfaden, statt das Dateisystem
+    abzulaufen, und antwortet daher in Millisekunden. Der Preis: Die Datenbank
+    ist nur so frisch wie der letzte `updatedb`-Lauf, gerade erstellte Dateien
+    fehlen also eventuell. Unter Arch kommt die Datenbank von `plocate`
+    (oder `mlocate`).
+syntax: "locate [OPTION]... PATTERN..."
+options:
+  - flag: "-i"
+    description:
+      en: "Ignore case."
+      de: "Groß-/Kleinschreibung ignorieren."
+  - flag: "-b"
+    description:
+      en: "Match only the basename, not the whole path."
+      de: "Nur den Dateinamen treffen, nicht den ganzen Pfad."
+  - flag: "-c"
+    description:
+      en: "Print only the number of matches."
+      de: "Nur die Anzahl der Treffer ausgeben."
+examples:
+  - command: "locate -b '*.conf' | head"
+    explanation:
+      en: "Configuration files known to the database."
+      de: "Der Datenbank bekannte Konfigurationsdateien."
+mistakes:
+  en:
+    - "Trusting locate for files created since the last updatedb."
+    - "Forgetting that the database may not be installed by default."
+  de:
+    - "locate für Dateien vertrauen, die seit dem letzten updatedb entstanden sind."
+    - "Vergessen, dass die Datenbank nicht standardmäßig installiert sein muss."
+when:
+  en: "For a fast name search across the whole system."
+  de: "Für eine schnelle Namenssuche im ganzen System."
+related: [find, ls, stat]
+man: locate
+archwiki: "https://wiki.archlinux.org/title/Locate"

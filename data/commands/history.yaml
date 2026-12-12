@@ -1,0 +1,49 @@
+name: history
+short:
+  en: "Show or repeat the commands of this session"
+  de: "Befehle dieser Sitzung anzeigen oder wiederholen"
+description:
+  en: |
+    The shell remembers the lines you typed. `history` prints them with a
+    number, newest last. `!42` runs line 42 again, `!!` repeats the last
+    command and `!$` inserts the last argument of the previous line. The
+    history lives in memory; it is written to `~/.bash_history` when the
+    shell exits.
+  de: |
+    Die Shell merkt sich deine Eingaben. `history` gibt sie nummeriert aus,
+    die neueste zuletzt. `!42` führt Zeile 42 erneut aus, `!!` wiederholt den
+    letzten Befehl und `!$` setzt das letzte Argument der vorigen Zeile ein.
+    Die History liegt im Speicher und wird beim Beenden in `~/.bash_history`
+    geschrieben.
+syntax: "history [N]"
+options:
+  - flag: "N"
+    description:
+      en: "Print only the last N entries."
+      de: "Nur die letzten N Einträge ausgeben."
+  - flag: "-c"
+    description:
+      en: "Clear the in-memory history."
+      de: "Die History im Speicher leeren."
+examples:
+  - command: "history 10"
+    explanation:
+      en: "The ten most recent commands — useful before repeating a long one."
+      de: "Die zehn letzten Befehle — nützlich, bevor du einen langen wiederholst."
+  - command: "!!"
+    explanation:
+      en: "Repeat the previous command, for example after a typo in sudo."
+      de: "Wiederholt den vorigen Befehl, etwa nach einem Tippfehler bei sudo."
+mistakes:
+  en:
+    - "Assuming history survives a reboot before the shell exits cleanly."
+    - "Running `!n` without checking what line n contains."
+  de:
+    - "Annehmen, die History überlebe einen Neustart ohne sauberes Beenden der Shell."
+    - "`!n` ausführen, ohne zu prüfen, was in Zeile n steht."
+when:
+  en: "When you want to repeat, inspect or document what you did."
+  de: "Wenn du wiederholen, nachsehen oder dokumentieren willst, was du getan hast."
+related: [echo, man]
+man: history
+archwiki: "https://wiki.archlinux.org/title/Bash"

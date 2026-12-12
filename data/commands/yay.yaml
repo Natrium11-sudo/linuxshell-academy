@@ -1,0 +1,53 @@
+name: yay
+short:
+  en: "AUR helper built on top of pacman"
+  de: "AUR-Helfer auf Basis von pacman"
+description:
+  en: |
+    `yay` wraps pacman and adds the Arch User Repository. `yay -S name`
+    installs from the official repositories or builds from the AUR when the
+    package is only there. AUR packages are user-submitted build scripts, not
+    reviewed binaries — read the PKGBUILD before you build. In this academy
+    yay is simulated: nothing is downloaded or compiled.
+  de: |
+    `yay` umhüllt pacman und ergänzt das Arch User Repository. `yay -S name`
+    installiert aus den offiziellen Repositories oder baut aus dem AUR, wenn
+    das Paket nur dort liegt. AUR-Pakete sind von Nutzern eingereichte
+    Build-Skripte, keine geprüften Binaries — lies das PKGBUILD, bevor du
+    baust. In dieser Akademie ist yay simuliert: Es wird nichts geladen oder
+    kompiliert.
+syntax: "yay [OPTION]... [PACKAGE]..."
+options:
+  - flag: "-S"
+    description:
+      en: "Install a package from the repositories or the AUR."
+      de: "Ein Paket aus den Repositories oder dem AUR installieren."
+  - flag: "-Ss"
+    description:
+      en: "Search repositories and the AUR."
+      de: "Repositories und AUR durchsuchen."
+  - flag: "-Y"
+    description:
+      en: "yay-specific settings and cleanup."
+      de: "yay-eigene Einstellungen und Aufräumen."
+examples:
+  - command: "yay -Ss spotify"
+    explanation:
+      en: "See which Spotify packages exist and where they come from."
+      de: "Sehen, welche Spotify-Pakete es gibt und woher sie stammen."
+mistakes:
+  en:
+    - "Installing an AUR package without reading its PKGBUILD."
+    - "Assuming `-Syu` only touches official packages; it also rebuilds AUR packages."
+  de:
+    - "Ein AUR-Paket installieren, ohne sein PKGBUILD zu lesen."
+    - "Annehmen, `-Syu` betreffe nur offizielle Pakete; es baut auch AUR-Pakete neu."
+when:
+  en: "When a package is not in the official repositories."
+  de: "Wenn ein Paket nicht in den offiziellen Repositories liegt."
+related: [pacman, paru, makepkg]
+risk:
+  en: "AUR build scripts run with your user's rights. Read them; never pipe a stranger's script into a shell."
+  de: "AUR-Build-Skripte laufen mit den Rechten deines Nutzers. Lies sie; pipe nie ein fremdes Skript in eine Shell."
+man: yay
+archwiki: "https://wiki.archlinux.org/title/AUR_helpers"

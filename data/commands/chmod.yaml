@@ -1,0 +1,56 @@
+name: chmod
+short:
+  en: "Change file permissions"
+  de: "Dateiberechtigungen ändern"
+description:
+  en: |
+    Every file has three permission triplets: owner, group, others. Each triplet
+    is read (4), write (2), execute (1). Octal mode `640` means rw- for the owner,
+    r-- for the group, nothing for others. Symbolic mode changes one bit at a
+    time: `u+x`, `g-w`, `o=r`. The owner or root may run it.
+  de: |
+    Jede Datei hat drei Rechte-Tripel: Besitzer, Gruppe, Andere. Jedes Tripel ist
+    Lesen (4), Schreiben (2), Ausführen (1). Oktal `640` bedeutet rw- für den
+    Besitzer, r-- für die Gruppe, nichts für Andere. Symbolisch änderst du ein
+    Bit: `u+x`, `g-w`, `o=r`. Ausführen darf es der Besitzer oder root.
+syntax: "chmod [-R] MODE FILE..."
+options:
+  - flag: "-R"
+    description:
+      en: "Apply recursively to a directory tree."
+      de: "Rekursiv auf einen Verzeichnisbaum anwenden."
+  - flag: "u+x"
+    description:
+      en: "Symbolic: add execute for the owner only."
+      de: "Symbolisch: Ausführrecht nur für den Besitzer ergänzen."
+  - flag: "600"
+    description:
+      en: "Octal: read and write for the owner, nothing for anyone else."
+      de: "Oktal: Lesen und Schreiben für den Besitzer, sonst nichts."
+examples:
+  - command: "chmod 600 notes.txt"
+    explanation:
+      en: "Private file: only you can read and write it."
+      de: "Private Datei: nur du kannst sie lesen und schreiben."
+  - command: "chmod u+x deploy.sh"
+    explanation:
+      en: "Make a script executable without touching group or others."
+      de: "Ein Skript ausführbar machen, ohne Gruppe oder Andere zu ändern."
+mistakes:
+  en:
+    - "Using `chmod 777` to 'fix' access problems — it removes the protection model."
+    - "Applying `-R` to the wrong directory and changing thousands of files."
+    - "Thinking chmod changes ownership; that is `chown`."
+  de:
+    - "Mit `chmod 777` Zugriffsprobleme 'lösen' — das hebt das Schutzmodell auf."
+    - "`-R` auf das falsche Verzeichnis anwenden und tausende Dateien ändern."
+    - "Glauben, chmod ändere den Besitz; das macht `chown`."
+risk:
+  en: "`chmod -R 777 /` makes the whole system writable for every user and can break services and security."
+  de: "`chmod -R 777 /` macht das ganze System für jeden beschreibbar und kann Dienste und Sicherheit beschädigen."
+when:
+  en: "When a script is not executable, a key file is too open, or a directory needs group write."
+  de: "Wenn ein Skript nicht ausführbar ist, eine Schlüsseldatei zu offen ist oder ein Verzeichnis Gruppen-Schreibrecht braucht."
+related: [chown, ls, umask]
+man: chmod
+archwiki: "https://wiki.archlinux.org/title/File_permissions"

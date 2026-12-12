@@ -1,0 +1,51 @@
+name: wc
+short:
+  en: "Count lines, words and bytes"
+  de: "Zeilen, Wörter und Bytes zählen"
+description:
+  en: |
+    `wc` counts what a text stream contains. Plain `wc file` prints lines,
+    words and bytes in that order; `wc -l` gives only the line count, which is
+    what you want most of the time. Combined with a pipe it counts the output
+    of another command: `ls | wc -l` counts entries.
+  de: |
+    `wc` zählt, was ein Textstrom enthält. Ein einfaches `wc datei` gibt
+    Zeilen, Wörter und Bytes in dieser Reihenfolge aus; `wc -l` liefert nur
+    die Zeilenzahl, die du meistens brauchst. Mit einer Pipe zählt es die
+    Ausgabe eines anderen Befehls: `ls | wc -l` zählt Einträge.
+syntax: "wc [OPTION]... [FILE]..."
+options:
+  - flag: "-l"
+    description:
+      en: "Count newline characters, i.e. lines."
+      de: "Zeilenumbrüche zählen, also Zeilen."
+  - flag: "-w"
+    description:
+      en: "Count words separated by whitespace."
+      de: "Wörter zählen, getrennt durch Leerraum."
+  - flag: "-c"
+    description:
+      en: "Count bytes."
+      de: "Bytes zählen."
+examples:
+  - command: "wc -l /etc/hosts"
+    explanation:
+      en: "How many lines the hosts file has."
+      de: "Wie viele Zeilen die hosts-Datei hat."
+  - command: "ls | wc -l"
+    explanation:
+      en: "Count the entries in the current directory."
+      de: "Die Einträge im aktuellen Verzeichnis zählen."
+mistakes:
+  en:
+    - "Reading the three numbers in the wrong order: lines, words, bytes."
+    - "Expecting `wc -l` to count a last line without a trailing newline."
+  de:
+    - "Die drei Zahlen in falscher Reihenfolge lesen: Zeilen, Wörter, Bytes."
+    - "Erwarten, dass `wc -l` eine letzte Zeile ohne Zeilenumbruch mitzählt."
+when:
+  en: "When you need a count rather than the content."
+  de: "Wenn du eine Anzahl brauchst statt des Inhalts."
+related: [cat, grep, sort]
+man: wc
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

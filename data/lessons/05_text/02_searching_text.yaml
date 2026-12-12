@@ -1,0 +1,283 @@
+schema_version: 1
+id: text_02
+module: 05_text
+order: 2
+level: intermediate
+estimated_minutes: 12
+prerequisites: [text_01]
+tags: [grep, search, case insensitive, wc, redirect]
+
+title:
+  en: "Searching text with grep"
+  de: "Text mit grep durchsuchen"
+
+summary:
+  en: "Find the lines that matter, ignore case, count matches and save them to a file."
+  de: "Finde die relevanten Zeilen, ignoriere Groß-/Kleinschreibung, zähle Treffer und speichere sie in einer Datei."
+
+goals:
+  en:
+    - "Search a file for a pattern with grep"
+    - "Ignore case with grep -i"
+    - "Count matches by piping grep into wc -l"
+    - "Save search results with a redirection"
+  de:
+    - "Eine Datei mit grep nach einem Muster durchsuchen"
+    - "Groß-/Kleinschreibung mit grep -i ignorieren"
+    - "Treffer zählen, indem grep in wc -l geleitet wird"
+    - "Suchergebnisse mit einer Umleitung in eine Datei schreiben"
+
+theory:
+  - heading:
+      en: "grep finds lines, not files"
+      de: "grep findet Zeilen, keine Dateien"
+    body:
+      en: |
+        `grep pattern file` prints every line of the file that contains the
+        pattern. The pattern is a regular expression, so `.` matches any
+        character and `^`/`$` anchor the line. Exit code 0 means there was at
+        least one match, 1 means none.
+      de: |
+        `grep muster datei` gibt jede Zeile der Datei aus, die das Muster
+        enthält. Das Muster ist ein regulärer Ausdruck, `.` passt also auf ein
+        beliebiges Zeichen und `^`/`$` verankern die Zeile. Exit-Code 0
+        bedeutet mindestens ein Treffer, 1 bedeutet keiner.
+
+  - heading:
+      en: "Useful flags"
+      de: "Nützliche Flags"
+    body:
+      en: |
+        `-i` ignores case, `-n` prints line numbers, `-v` inverts the match and
+        `-c` counts matching lines instead of printing them. On a real system
+        `-r` searches a whole directory tree; this practice environment stays
+        with single files.
+      de: |
+        `-i` ignoriert die Schreibweise, `-n` zeigt Zeilennummern, `-v` kehrt
+        den Treffer um und `-c` zählt passende Zeilen, statt sie auszugeben. Auf
+        einem echten System durchsucht `-r` einen ganzen Verzeichnisbaum; diese
+        Übungsumgebung bleibt bei einzelnen Dateien.
+
+  - heading:
+      en: "Combine grep with pipes and redirection"
+      de: "grep mit Pipes und Umleitung kombinieren"
+    body:
+      en: |
+        `grep error log | wc -l` counts the matching lines, because `wc -l`
+        reads the output of `grep` as its input. `grep error log > errors.txt`
+        writes the matching lines into a file instead of the terminal.
+      de: |
+        `grep error log | wc -l` zählt die Treffer, weil `wc -l` die Ausgabe
+        von `grep` als Eingabe liest. `grep error log > errors.txt` schreibt die
+        Treffer in eine Datei statt ins Terminal.
+
+examples:
+  - command: "grep error logs/system.log"
+    explanation:
+      en: "Prints every line of the log that contains the word 'error'."
+      de: "Gibt jede Zeile des Logs aus, die das Wort 'error' enthält."
+  - command: "grep -i warning logs/system.log"
+    explanation:
+      en: "Same search, but 'Warning', 'WARNING' and 'warning' all match."
+      de: "Gleiche Suche, aber 'Warning', 'WARNING' und 'warning' passen alle."
+  - command: "grep error logs/system.log | wc -l"
+    explanation:
+      en: "Counts how many error lines the log has."
+      de: "Zählt, wie viele Fehlerzeilen das Log hat."
+  - command: "grep error logs/system.log > errors.txt"
+    explanation:
+      en: "Writes the matches to errors.txt instead of printing them."
+      de: "Schreibt die Treffer in errors.txt, statt sie auszugeben."
+
+common_mistakes:
+  en:
+    - "Forgetting `-i` and wondering why 'Warning' is not found by `grep warning`."
+    - "Passing the pattern after the file: `grep logs/system.log error` searches the wrong thing."
+    - "Expecting `grep` to print a count; that needs `-c` or a pipe to `wc -l`."
+  de:
+    - "`-i` vergessen und sich wundern, warum `grep warning` kein 'Warning' findet."
+    - "Das Muster hinter die Datei schreiben: `grep logs/system.log error` sucht das Falsche."
+    - "Erwarten, dass `grep` eine Anzahl ausgibt; dafür braucht es `-c` oder eine Pipe zu `wc -l`."
+
+simulation_note:
+  en: |
+    The log file lives in the simulated filesystem. `grep`, pipes and
+    redirection behave like the real tools for these tasks; repeat them on a
+    real system with a harmless text file.
+  de: |
+    Die Logdatei liegt im simulierten Dateisystem. `grep`, Pipes und Umleitung
+    verhalten sich in diesen Aufgaben wie die echten Werkzeuge; wiederhole sie
+    auf einem echten System mit einer harmlosen Textdatei.
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+  entries:
+    - path: /home/learner/logs
+      kind: dir
+    - path: /home/learner/logs/system.log
+      kind: file
+      mode: "0644"
+      content: |
+        boot: kernel loaded
+        warning: battery low
+        error: disk quota exceeded
+        error: module missing
+        warning: time drift
+        error: service failed
+
+tasks:
+  - id: task_1
+    text:
+      en: "Find every line that contains 'error' in logs/system.log."
+      de: "Finde jede Zeile in logs/system.log, die 'error' enthält."
+    hint:
+      en: "The pattern comes first, then the file: `grep <pattern> <file>`."
+      de: "Zuerst das Muster, dann die Datei: `grep <muster> <datei>`."
+    solution:
+      commands: ["grep error logs/system.log"]
+      explanation:
+        en: "`grep error logs/system.log` prints the three error lines."
+        de: "`grep error logs/system.log` gibt die drei Fehlerzeilen aus."
+    checks:
+      - type: command_executed
+        argv: ["grep", "error", "logs/system.log"]
+        fail_hint:
+          en: "Run `grep error logs/system.log` — pattern first, then the path."
+          de: "Führe `grep error logs/system.log` aus — erst das Muster, dann der Pfad."
+      - type: output_matches
+        pattern: "error: service failed"
+        scope: any
+        fail_hint:
+          en: "The last line 'error: service failed' was not in the output. Did you search the right file?"
+          de: "Die letzte Zeile 'error: service failed' war nicht in der Ausgabe. Hast du die richtige Datei durchsucht?"
+
+  - id: task_2
+    text:
+      en: "Search for warning lines without caring about upper or lower case."
+      de: "Suche nach Warnungen, ohne auf Groß- oder Kleinschreibung zu achten."
+    hint:
+      en: "grep has a flag that means 'ignore case'."
+      de: "grep hat ein Flag, das 'ignoriere Schreibweise' bedeutet."
+    solution:
+      commands: ["grep -i warning logs/system.log"]
+      explanation:
+        en: "`-i` makes the pattern case-insensitive, so 'warning' and 'Warning' both match."
+        de: "`-i` macht das Muster unabhängig von der Schreibweise, 'warning' und 'Warning' passen also beide."
+    checks:
+      - type: command_executed
+        argv: ["-i"]
+        match: contains
+        fail_hint:
+          en: "Use the `-i` flag so the search ignores case."
+          de: "Nutze das Flag `-i`, damit die Suche die Schreibweise ignoriert."
+      - type: output_matches
+        pattern: "(?i)warning: battery low"
+        scope: any
+        fail_hint:
+          en: "The warning lines did not show up. Try `grep -i warning logs/system.log`."
+          de: "Die Warnzeilen erschienen nicht. Probiere `grep -i warning logs/system.log`."
+
+  - id: task_3
+    text:
+      en: "Count how many error lines the log contains, using a pipe to wc."
+      de: "Zähle mit einer Pipe zu wc, wie viele Fehlerzeilen das Log enthält."
+    hint:
+      en: "`wc -l` counts lines; give it the output of grep through `|`."
+      de: "`wc -l` zählt Zeilen; gib ihm die Ausgabe von grep über `|`."
+    solution:
+      commands: ["grep error logs/system.log | wc -l"]
+      explanation:
+        en: "grep filters the lines, wc -l counts them: three error lines."
+        de: "grep filtert die Zeilen, wc -l zählt sie: drei Fehlerzeilen."
+    checks:
+      - type: commands_in_order
+        sequence:
+          - ["grep", "error", "logs/system.log"]
+          - ["wc", "-l"]
+        fail_hint:
+          en: "Pipe grep into wc -l: `grep error logs/system.log | wc -l`."
+          de: "Leite grep in wc -l: `grep error logs/system.log | wc -l`."
+      - type: output_matches
+        pattern: "^3\\s*$"
+        scope: last
+        fail_hint:
+          en: "The count should be 3. Does your pipeline print exactly the number?"
+          de: "Die Anzahl sollte 3 sein. Gibt deine Pipeline genau die Zahl aus?"
+
+  - id: task_4
+    text:
+      en: "Write all error lines into a new file named errors.txt in your home directory."
+      de: "Schreibe alle Fehlerzeilen in eine neue Datei namens errors.txt in deinem Home-Verzeichnis."
+    hint:
+      en: "A `>` redirects the output of a command into a file."
+      de: "Ein `>` leitet die Ausgabe eines Befehls in eine Datei um."
+    solution:
+      commands: ["grep error logs/system.log > errors.txt"]
+      explanation:
+        en: "The redirection sends the matching lines to errors.txt instead of the terminal."
+        de: "Die Umleitung schickt die Treffer nach errors.txt statt ins Terminal."
+    checks:
+      - type: path_exists
+        path: "/home/learner/errors.txt"
+        kind: file
+        fail_hint:
+          en: "errors.txt does not exist yet in /home/learner."
+          de: "errors.txt existiert noch nicht in /home/learner."
+      - type: file_contents
+        path: "/home/learner/errors.txt"
+        contains: "error: service failed"
+        fail_hint:
+          en: "errors.txt exists but does not contain the error lines. Did grep write into it?"
+          de: "errors.txt existiert, enthält aber nicht die Fehlerzeilen. Hat grep hineingeschrieben?"
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Which command counts the lines of a file that contain 'error'?"
+      de: "Welcher Befehl zählt die Zeilen einer Datei, die 'error' enthalten?"
+    options:
+      - text:
+          en: "grep -c error file"
+          de: "grep -c error file"
+        correct: true
+      - text:
+          en: "grep -n error file"
+          de: "grep -n error file"
+        correct: false
+      - text:
+          en: "wc error file"
+          de: "wc error file"
+        correct: false
+    explanation:
+      en: "`-c` counts matching lines. `-n` prints line numbers and `wc` needs `-l` for lines."
+      de: "`-c` zählt passende Zeilen. `-n` zeigt Zeilennummern und `wc` braucht `-l` für Zeilen."
+
+  - id: quiz_2
+    question:
+      en: "What does `grep -i Warning app.log` do differently from `grep Warning app.log`?"
+      de: "Was macht `grep -i Warning app.log` anders als `grep Warning app.log`?"
+    options:
+      - text:
+          en: "It also matches 'warning' and 'WARNING'."
+          de: "Es findet auch 'warning' und 'WARNING'."
+        correct: true
+      - text:
+          en: "It searches recursively through subdirectories."
+          de: "Es durchsucht Unterverzeichnisse rekursiv."
+        correct: false
+      - text:
+          en: "It counts the matches instead of printing them."
+          de: "Es zählt die Treffer, statt sie auszugeben."
+        correct: false
+    explanation:
+      en: "`-i` only changes case sensitivity; recursion is `-r`, counting is `-c`."
+      de: "`-i` ändert nur die Schreibweise-Empfindlichkeit; rekursiv ist `-r`, zählen ist `-c`."
+
+related_commands: [grep, wc]
+
+archwiki:
+  - title:
+      en: "grep"
+      de: "grep"
+    url: "https://wiki.archlinux.org/title/Core_utilities#grep"

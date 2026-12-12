@@ -1,0 +1,52 @@
+name: ps
+short:
+  en: "Show running processes"
+  de: "Laufende Prozesse anzeigen"
+description:
+  en: |
+    `ps` prints a snapshot of the processes that exist at that moment. Plain
+    `ps` only shows the processes of your own terminal, which is rarely what
+    you want. `ps aux` shows every process of every user with user, CPU and
+    memory columns. `ps` does not refresh; use `top` or `htop` for a live view.
+  de: |
+    `ps` gibt einen Schnappschuss der Prozesse aus, die in diesem Moment
+    existieren. Ein einfaches `ps` zeigt nur die Prozesse deines eigenen
+    Terminals, was selten reicht. `ps aux` zeigt alle Prozesse aller Benutzer
+    mit Benutzer-, CPU- und Speicherspalten. `ps` aktualisiert nicht; für die
+    Live-Ansicht nutzt du `top` oder `htop`.
+syntax: "ps [OPTION]..."
+options:
+  - flag: "aux"
+    description:
+      en: "Every process of every user (a), user-oriented output (u), including processes without a terminal (x)."
+      de: "Alle Prozesse aller Benutzer (a), benutzerorientierte Ausgabe (u), auch Prozesse ohne Terminal (x)."
+  - flag: "-ef"
+    description:
+      en: "The System V style alternative: every process with UID, PID and PPID."
+      de: "Die System-V-Variante: alle Prozesse mit UID, PID und PPID."
+  - flag: "-u USER"
+    description:
+      en: "Only processes that belong to USER."
+      de: "Nur Prozesse, die zu USER gehören."
+examples:
+  - command: "ps aux | grep firefox"
+    explanation:
+      en: "Find the browser and its helper processes."
+      de: "Den Browser und seine Hilfsprozesse finden."
+  - command: "ps -u learner"
+    explanation:
+      en: "Everything your own user is running."
+      de: "Alles, was dein eigener Benutzer ausführt."
+mistakes:
+  en:
+    - "Using plain `ps` and concluding a program is not running."
+    - "Forgetting that the `grep` line itself appears in piped output."
+  de:
+    - "Ein einfaches `ps` nutzen und daraus schließen, ein Programm laufe nicht."
+    - "Vergessen, dass die `grep`-Zeile selbst in der Pipe-Ausgabe erscheint."
+when:
+  en: "When you need a stable list of processes to search, script or compare."
+  de: "Wenn du eine stabile Prozessliste zum Suchen, Skripten oder Vergleichen brauchst."
+related: [kill, grep]
+man: ps
+archwiki: "https://wiki.archlinux.org/title/Processes"

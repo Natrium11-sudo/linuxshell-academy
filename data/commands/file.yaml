@@ -1,0 +1,48 @@
+name: file
+short:
+  en: "Guess what kind of data a file contains"
+  de: "Erraten, welche Art von Daten eine Datei enthält"
+description:
+  en: |
+    Linux does not store a type in the name the way Windows uses extensions.
+    `file` looks at the first bytes of a file and reports what it really is:
+    ASCII text, a shell script, an ELF binary, a PNG image, a directory or an
+    empty file. That is how you check a download before executing it.
+  de: |
+    Linux speichert den Typ nicht im Namen wie Windows in Dateiendungen.
+    `file` sieht sich die ersten Bytes an und meldet, was wirklich vorliegt:
+    ASCII-Text, ein Shell-Skript, ein ELF-Binary, ein PNG-Bild, ein
+    Verzeichnis oder eine leere Datei. So prüfst du einen Download, bevor du
+    ihn ausführst.
+syntax: "file [OPTION]... FILE..."
+options:
+  - flag: "-b"
+    description:
+      en: "Omit the file name, print only the type."
+      de: "Dateinamen weglassen, nur den Typ ausgeben."
+  - flag: "-i"
+    description:
+      en: "Print the MIME type, e.g. text/plain."
+      de: "Den MIME-Typ ausgeben, z. B. text/plain."
+  - flag: "-L"
+    description:
+      en: "Follow symbolic links and describe the target."
+      de: "Symbolischen Links folgen und das Ziel beschreiben."
+examples:
+  - command: "file notes.txt"
+    explanation:
+      en: "Reports `ASCII text`; a script would say `Bourne-Again shell script`."
+      de: "Meldet `ASCII text`; ein Skript würde `Bourne-Again shell script` sagen."
+mistakes:
+  en:
+    - "Trusting a file extension instead of the content."
+    - "Running an unknown binary before checking it with `file`."
+  de:
+    - "Einer Dateiendung statt dem Inhalt vertrauen."
+    - "Ein unbekanntes Binary ausführen, bevor du es mit `file` geprüft hast."
+when:
+  en: "Before opening, executing or unpacking a file you did not create."
+  de: "Bevor du eine Datei öffnest, ausführst oder entpackst, die du nicht erstellt hast."
+related: [stat, ls]
+man: file
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

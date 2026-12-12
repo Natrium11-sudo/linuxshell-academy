@@ -1,0 +1,51 @@
+name: df
+short:
+  en: "Show free space per filesystem"
+  de: "Freien Platz pro Dateisystem anzeigen"
+description:
+  en: |
+    `df` reports every mounted filesystem with its total size, used and
+    available space and the mount point. `df -h` prints human-readable units
+    instead of blocks. A filesystem at 100% can no longer create files, which
+    is a common reason for strange failures.
+  de: |
+    `df` meldet jedes eingehängte Dateisystem mit Gesamtgröße, belegtem und
+    freiem Platz sowie dem Einhängepunkt. `df -h` gibt lesbare Einheiten statt
+    Blöcke aus. Ein Dateisystem bei 100% kann keine Dateien mehr anlegen, was
+    eine häufige Ursache für seltsame Fehler ist.
+syntax: "df [OPTION]... [FILE]..."
+options:
+  - flag: "-h"
+    description:
+      en: "Human-readable sizes (K, M, G)."
+      de: "Lesbare Größen (K, M, G)."
+  - flag: "-i"
+    description:
+      en: "Inodes instead of blocks — a full inode table blocks new files too."
+      de: "Inodes statt Blöcke — eine volle Inode-Tabelle verhindert ebenfalls neue Dateien."
+  - flag: "-T"
+    description:
+      en: "Also show the filesystem type."
+      de: "Zusätzlich den Dateisystemtyp anzeigen."
+examples:
+  - command: "df -h"
+    explanation:
+      en: "The standard overview of all filesystems."
+      de: "Die Standardübersicht aller Dateisysteme."
+  - command: "df -h /home"
+    explanation:
+      en: "Only the filesystem that holds /home."
+      de: "Nur das Dateisystem, das /home enthält."
+mistakes:
+  en:
+    - "Reading the Use% column instead of Available when space seems low."
+    - "Assuming df and du report the same number — deleted-but-open files hide from du."
+  de:
+    - "Bei knappem Platz die Spalte Use% statt Available lesen."
+    - "Annehmen, df und du meldeten dieselbe Zahl — gelöschte, aber offene Dateien fehlen in du."
+when:
+  en: "When an installation, download or log fails and you suspect the disk is full."
+  de: "Wenn eine Installation, ein Download oder ein Log scheitert und du vermutest, dass die Platte voll ist."
+related: [du, find]
+man: df
+archwiki: "https://wiki.archlinux.org/title/Disk_usage"

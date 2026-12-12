@@ -1,0 +1,73 @@
+modules:
+  - id: 01_basics
+    order: 1
+    title:
+      en: "Terminal basics"
+      de: "Terminal-Grundlagen"
+    description:
+      en: "Shell, prompt, first commands and getting help."
+      de: "Shell, Prompt, erste Befehle und Hilfe holen."
+  - id: 02_filesystem
+    order: 2
+    title:
+      en: "Navigating the filesystem"
+      de: "Im Dateisystem navigieren"
+    description:
+      en: "pwd, cd, ls, absolute and relative paths."
+      de: "pwd, cd, ls, absolute und relative Pfade."
+  - id: 03_files
+    order: 3
+    title:
+      en: "Files and directories"
+      de: "Dateien und Verzeichnisse"
+    description:
+      en: "Create, copy, move, delete and inspect files."
+      de: "Dateien erstellen, kopieren, verschieben, löschen und prüfen."
+  - id: 04_permissions
+    order: 4
+    title:
+      en: "Permissions and users"
+      de: "Berechtigungen und Benutzer"
+    description:
+      en: "Read modes, change them, understand ownership and sudo."
+      de: "Modi lesen, ändern, Besitz verstehen und sudo einordnen."
+  - id: 05_text
+    order: 5
+    title:
+      en: "Processing text"
+      de: "Text verarbeiten"
+    description:
+      en: "Pipes, redirection, grep, sorting and counting."
+      de: "Pipes, Umleitung, grep, Sortieren und Zählen."
+  - id: 06_processes
+    order: 6
+    title:
+      en: "Processes and system"
+      de: "Prozesse und System"
+    description:
+      en: "ps, kill, systemctl, journalctl, df and du."
+      de: "ps, kill, systemctl, journalctl, df und du."
+  - id: 07_pacman
+    order: 7
+    title:
+      en: "Package management"
+      de: "Paketverwaltung"
+    description:
+      en: "Search, install, remove and maintain packages with pacman, dnf (Fedora) and apt (Ubuntu)."
+      de: "Pakete suchen, installieren, entfernen und pflegen mit pacman, dnf (Fedora) und apt (Ubuntu)."
+  - id: 08_shell
+    order: 8
+    title:
+      en: "Using the shell efficiently"
+      de: "Die Shell effizient nutzen"
+    description:
+      en: "Aliases, variables, .bashrc, scripts and history."
+      de: "Aliase, Variablen, .bashrc, Skripte und History."
+  - id: 09_safety
+    order: 9
+    title:
+      en: "Safe system administration"
+      de: "Sichere Systemadministration"
+    description:
+      en: "Backups, logs, updates and what never to copy blindly."
+      de: "Backups, Logs, Updates und was man nie blind kopiert."

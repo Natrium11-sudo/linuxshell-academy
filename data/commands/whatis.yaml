@@ -1,0 +1,35 @@
+name: whatis
+short:
+  en: "Show the one-line description of a command"
+  de: "Die einzeilige Beschreibung eines Befehls anzeigen"
+description:
+  en: |
+    `whatis` prints the NAME line of a manual page: one sentence that says
+    what the command does. Use it to confirm you reached for the right tool
+    before reading the full manual page.
+  de: |
+    `whatis` gibt die NAME-Zeile einer Handbuchseite aus: ein Satz, der sagt,
+    was der Befehl tut. Nutze es, um zu prüfen, ob du zum richtigen Werkzeug
+    gegriffen hast, bevor du die ganze Seite liest.
+syntax: "whatis COMMAND..."
+options:
+  - flag: "-w"
+    description:
+      en: "Use wildcards in the command name."
+      de: "Platzhalter im Befehlsnamen erlauben."
+examples:
+  - command: "whatis chmod"
+    explanation:
+      en: "One sentence about chmod before you read the full page."
+      de: "Ein Satz zu chmod, bevor du die ganze Seite liest."
+mistakes:
+  en:
+    - "Expecting more detail than a single line."
+  de:
+    - "Mehr Detail als eine einzige Zeile erwarten."
+when:
+  en: "As a quick check when a command name is unfamiliar."
+  de: "Als schnelle Prüfung, wenn ein Befehlsname unbekannt ist."
+related: [man, apropos]
+man: whatis
+archwiki: "https://wiki.archlinux.org/title/Man_page"

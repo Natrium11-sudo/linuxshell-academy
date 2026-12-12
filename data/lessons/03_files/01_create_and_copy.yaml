@@ -1,0 +1,187 @@
+schema_version: 1
+id: files_01
+module: 03_files
+order: 1
+level: beginner
+estimated_minutes: 12
+prerequisites: [filesystem_02]
+tags: [mkdir, touch, cp, directories]
+
+title:
+  en: "Creating directories and files"
+  de: "Verzeichnisse und Dateien erstellen"
+
+summary:
+  en: "Build a small folder structure with mkdir -p, touch and cp."
+  de: "Eine kleine Ordnerstruktur mit mkdir -p, touch und cp aufbauen."
+
+goals:
+  en:
+    - "Create nested directories with mkdir -p"
+    - "Create empty files with touch"
+    - "Copy a file and keep the original"
+  de:
+    - "Verschachtelte Verzeichnisse mit mkdir -p anlegen"
+    - "Leere Dateien mit touch erstellen"
+    - "Eine Datei kopieren und das Original behalten"
+
+theory:
+  - heading:
+      en: "mkdir and its -p flag"
+      de: "mkdir und sein -p"
+    body:
+      en: |
+        `mkdir name` creates one directory. For `projects/2026/november` the
+        parents must already exist — unless you add `-p`, which creates the whole
+        chain and stays silent if the target already exists. That makes
+        `mkdir -p` the safe variant in scripts.
+      de: |
+        `mkdir name` erstellt ein Verzeichnis. Für `projects/2026/november`
+        müssen die Eltern existieren — außer du nutzt `-p`, das die ganze Kette
+        anlegt und nicht meckert, wenn das Ziel schon da ist. Damit ist
+        `mkdir -p` die sichere Variante in Skripten.
+  - heading:
+      en: "Copy instead of move"
+      de: "Kopieren statt verschieben"
+    body:
+      en: |
+        `cp source target` leaves the source untouched and creates a second file.
+        If the target is an existing directory, the file is copied into it under
+        its own name. That is the safest way to change something: copy first, edit
+        the copy, compare, then replace.
+      de: |
+        `cp quelle ziel` lässt die Quelle unberührt und erzeugt eine zweite Datei.
+        Ist das Ziel ein vorhandenes Verzeichnis, wird die Datei unter ihrem
+        eigenen Namen hineinkopiert. Das ist der sicherste Weg, etwas zu ändern:
+        erst kopieren, die Kopie bearbeiten, vergleichen, dann ersetzen.
+
+examples:
+  - command: "mkdir -p projects/2026"
+    explanation:
+      en: "Creates `projects` if needed and `2026` inside it."
+      de: "Erstellt `projects`, falls nötig, und darin `2026`."
+  - command: "touch projects/2026/todo.md"
+    explanation:
+      en: "Creates an empty file. The parent directory must exist."
+      de: "Erstellt eine leere Datei. Das Elternverzeichnis muss existieren."
+  - command: "cp notes.txt projects/2026/notes-backup.txt"
+    explanation:
+      en: "Keeps notes.txt and writes a copy into the subdirectory."
+      de: "Behält notes.txt und schreibt eine Kopie in das Unterverzeichnis."
+
+common_mistakes:
+  en:
+    - "Using `mkdir` for a nested path and getting 'No such file or directory'."
+    - "Forgetting quotes around paths with spaces."
+    - "Copying onto an existing file without `-i` and losing its content."
+  de:
+    - "`mkdir` für einen verschachtelten Pfad nutzen und 'No such file or directory' bekommen."
+    - "Anführungszeichen um Pfade mit Leerzeichen vergessen."
+    - "Auf eine vorhandene Datei ohne `-i` kopieren und ihren Inhalt verlieren."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Create the directory 'projects/2026' in one command, including any missing parent."
+      de: "Erstelle das Verzeichnis 'projects/2026' in einem Befehl, inklusive fehlender Eltern."
+    hint:
+      en: "One flag tells mkdir to create parents."
+      de: "Ein Flag sagt mkdir, dass es Eltern anlegen soll."
+    solution:
+      commands: ["mkdir -p projects/2026"]
+      explanation:
+        en: "`-p` creates the whole chain and does not fail if `projects` exists already."
+        de: "`-p` legt die ganze Kette an und scheitert nicht, wenn `projects` schon existiert."
+    checks:
+      - type: path_exists
+        path: "/home/learner/projects/2026"
+        kind: dir
+        fail_hint:
+          en: "projects/2026 does not exist yet. `mkdir -p projects/2026` creates it."
+          de: "projects/2026 existiert noch nicht. `mkdir -p projects/2026` legt es an."
+
+  - id: task_2
+    text:
+      en: "Create an empty file 'todo.md' inside projects/2026."
+      de: "Erstelle eine leere Datei 'todo.md' in projects/2026."
+    hint:
+      en: "`touch` creates the file; the directory already exists."
+      de: "`touch` erstellt die Datei; das Verzeichnis existiert bereits."
+    solution:
+      commands: ["touch projects/2026/todo.md"]
+      explanation:
+        en: "`touch` creates an empty file if it does not exist."
+        de: "`touch` erstellt eine leere Datei, wenn sie nicht existiert."
+    checks:
+      - type: path_exists
+        path: "/home/learner/projects/2026/todo.md"
+        kind: file
+        fail_hint:
+          en: "todo.md is missing. Use `touch projects/2026/todo.md`."
+          de: "todo.md fehlt. Nutze `touch projects/2026/todo.md`."
+
+  - id: task_3
+    text:
+      en: "Copy notes.txt into projects/2026/ as 'notes-copy.txt' and keep the original."
+      de: "Kopiere notes.txt als 'notes-copy.txt' nach projects/2026/ und behalte das Original."
+    hint:
+      en: "`cp SOURCE DEST` — the destination includes the new name."
+      de: "`cp QUELLE ZIEL` — das Ziel enthält den neuen Namen."
+    solution:
+      commands: ["cp notes.txt projects/2026/notes-copy.txt"]
+      explanation:
+        en: "The copy has the same content; the original stays where it was."
+        de: "Die Kopie hat denselben Inhalt; das Original bleibt, wo es war."
+    checks:
+      - type: path_exists
+        path: "/home/learner/projects/2026/notes-copy.txt"
+        kind: file
+        fail_hint:
+          en: "The copy is missing. Check the path: projects/2026/notes-copy.txt."
+          de: "Die Kopie fehlt. Prüfe den Pfad: projects/2026/notes-copy.txt."
+      - type: path_exists
+        path: "/home/learner/notes.txt"
+        kind: file
+        fail_hint:
+          en: "The original notes.txt must still exist — copy, do not move."
+          de: "Das Original notes.txt muss weiter existieren — kopieren, nicht verschieben."
+      - type: file_contents
+        path: "/home/learner/projects/2026/notes-copy.txt"
+        contains: "coffee"
+        fail_hint:
+          en: "The copy should contain the list from notes.txt (including 'coffee')."
+          de: "Die Kopie sollte die Liste aus notes.txt enthalten (auch 'coffee')."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What does `mkdir -p a/b/c` do when `a` exists but `b` does not?"
+      de: "Was macht `mkdir -p a/b/c`, wenn `a` existiert, `b` aber nicht?"
+    options:
+      - text:
+          en: "It creates b and c and does not complain."
+          de: "Es erstellt b und c und beschwert sich nicht."
+        correct: true
+      - text:
+          en: "It fails because b is missing."
+          de: "Es schlägt fehl, weil b fehlt."
+        correct: false
+      - text:
+          en: "It deletes a and recreates the whole path."
+          de: "Es löscht a und legt den ganzen Pfad neu an."
+        correct: false
+    explanation:
+      en: "`-p` creates missing parents. Directories are never deleted by mkdir."
+      de: "`-p` legt fehlende Eltern an. Verzeichnisse werden von mkdir nie gelöscht."
+
+related_commands: [mkdir, touch, cp, mv]
+
+archwiki:
+  - title:
+      en: "Core utilities"
+      de: "Core utilities"
+    url: "https://wiki.archlinux.org/title/Core_utilities"

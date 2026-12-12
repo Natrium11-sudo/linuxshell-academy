@@ -1,0 +1,153 @@
+practice:
+  title: "Practice environment"
+  simulated: "simulated shell"
+  task_label: "Task {index} of {total}"
+  hint: "Hint"
+  no_hint: "No hint for this task."
+  solution: "Solution"
+  check_hint: "Run commands in the practice shell, then check your answer."
+  input_placeholder: "Type a command and press Enter"
+  reset_done: "Practice environment reset."
+  task_reset_done: "Task environment reset."
+  blocked_title: "Command blocked"
+  warning_title: "Careful"
+  why_dangerous: "Why is this dangerous?"
+  solved: "Task solved."
+  open: "Not solved yet."
+  lesson_complete: "All tasks solved — lesson complete."
+  attempts: "Attempts: {count}"
+  lesson_created: "A new lesson was written to your lesson directory — press F2 to open it."
+  press_enter: "Enter runs the command. F1 hint · F5 check · F7 reset task · F8 reset lesson · Esc back."
+
+reference:
+  title: "Command reference"
+  search_placeholder: "Search commands…"
+  results: "{count} commands"
+  empty: "No command matches your search."
+  syntax: "Syntax"
+  options: "Important options"
+  examples: "Examples"
+  mistakes: "Common mistakes"
+  risk: "Risks"
+  when: "When to use it"
+  related: "Related commands"
+  manual_hint: "In the practice shell: man {name}"
+
+settings:
+  title: "Settings"
+  language: "Language"
+  appearance: "Appearance"
+  learning: "Learning"
+  system: "Distribution"
+  system_note: "Lessons for this distribution's package manager appear in the learning path and in your progress. All other lessons are the same on Arch, Fedora and Ubuntu."
+  system_changed: "Distribution: {name}"
+  about: "About"
+  theme: "Colour scheme"
+  theme_changed: "Theme: {name}"
+  transparency: "Background"
+  transparency_solid: "Solid"
+  transparency_panels: "Soft panels"
+  transparency_full: "Transparent (terminal background)"
+  transparency_changed: "Background: {name}"
+  transparency_note: "Transparent lets your terminal's own background show through — enable transparency or blur in the terminal emulator as well. Ctrl+B cycles the mode."
+  density: "Text density"
+  glyphs: "Symbols"
+  difficulty: "Show difficulty"
+  man: "Use real man pages when available"
+  ai: "AI assistant (optional)"
+  ai_enabled: "Enable the assistant in the practice shell"
+  ai_base_url: "API base URL"
+  ai_model: "Model"
+  ai_api_key: "API key (stored locally)"
+  ai_note: "Off by default. When enabled, `man --ask <question>` answers in the practice shell and `man --learn <topic>` writes a new lesson that is validated before it appears in the learning path. Only these commands talk to the API — an OpenAI-compatible one such as OpenAI, OpenRouter, Groq, Ollama or LM Studio. Everything else stays offline."
+  saved: "Setting saved."
+  language_note: "Interface and lesson content switch immediately. English is the fallback."
+  density_comfortable: "Comfortable"
+  density_compact: "Compact"
+  glyphs_unicode: "Unicode"
+  glyphs_ascii: "ASCII only"
+  difficulty_all: "All levels"
+  "on": "On"
+  "off": "Off"
+  font_note: "The font itself is chosen in your terminal emulator, not in this app."
+  version: "Version {version}"
+  data_dir: "Content: {path}"
+  db_path: "Progress database: {path}"
+  offline: "Fully offline: no account, no tracking, no network requests (except the AI assistant above, when you switch it on). Every command runs in a simulated shell."
+
+progress:
+  title: "Progress"
+  overall: "Overall"
+  modules: "By module"
+  reset_lesson: "Reset this lesson"
+  reset_all: "Reset all progress"
+  reset_done: "Progress reset."
+  lessons: "lessons"
+  tasks: "tasks"
+  empty: "Nothing solved yet — start with the first lesson."
+  confirm_reset_all: "Reset all progress and quiz results? This cannot be undone."
+  confirm_reset_lesson: "Reset the progress of this lesson?"
+
+quiz:
+  title: "Quiz"
+  question: "Question {index} of {total}"
+  check: "Check answer"
+  choose: "Choose an answer with 1–9 or ↑/↓ and Enter."
+  correct: "Correct."
+  incorrect: "Not correct."
+  explanation: "Explanation"
+  next: "Next question"
+  finish: "Finish"
+  done: "Quiz complete."
+
+safety:
+  title: "Why is this dangerous?"
+  blocked: "This command was not executed."
+  why: "What it would do"
+  safer: "Safer alternative"
+  dismiss: "Understood"
+
+help:
+  title: "Help"
+  body: |
+    Learn the Linux terminal step by step. Each lesson has a short
+    explanation and tasks that you solve in the practice shell.
+
+    The practice shell is a simulation: filenames, permissions and package
+    management behave like a real Linux system, but nothing is executed on your
+    machine. Commands that are not simulated are refused with an explanation.
+
+    The lesson tasks check the resulting state (does the directory exist? does
+    the file have mode 600?), not the exact command you typed.
+  keys_title: "Keyboard shortcuts"
+  keys: |
+    | Key | Action |
+    | :- | :- |
+    | ↑ / ↓ | Move through lists, lessons and the settings fields |
+    | ← / → | Change a value in the settings |
+    | Enter | Open, answer or run; opens the full list of a setting |
+    | Esc | Back or close |
+    | Tab | Next control, complete commands and paths (empty command line: to the buttons) |
+    | Shift+Tab | Previous control |
+    | Space | Press the focused button |
+    | PgUp / PgDn | Scroll long text, terminal output and lists |
+    | 1–9 | Quick menu choices and quiz answers |
+    | C | Continue with the next lesson |
+    | P / Q | Practice / quiz for the open lesson |
+    | F1 | Hint for the current task |
+    | F2 / F3 / F4 | Lessons / reference / settings |
+    | F5 / F6 | Check answer / next task |
+    | F7 / F8 | Reset task environment / reset lesson environment |
+    | F9 | Show the solution |
+    | / | Search lessons in the learning path |
+    | F6 (outside practice) | Progress |
+    | Ctrl+P | Command palette |
+    | Ctrl+T | Next colour scheme |
+    | Ctrl+B | Next background mode |
+    | Ctrl+Q | Quit |
+  tips_title: "Tips"
+  tips: |
+    - **Ctrl+P** finds every screen and action without leaving the keyboard.
+    - **Ctrl+T** cycles all built-in colour schemes; **Ctrl+B** switches solid, soft and transparent backgrounds.
+    - The transparent mode paints no background at all, so your terminal's wallpaper or blur shows through — set the opacity in the terminal emulator too.
+    - Progress, quiz results and settings live in a local SQLite file, never online.

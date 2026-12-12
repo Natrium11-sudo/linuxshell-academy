@@ -1,0 +1,51 @@
+name: alias
+short:
+  en: "Define a short name for a command"
+  de: "Einen Kurznamen für einen Befehl definieren"
+description:
+  en: |
+    `alias` maps a name to a command line. The shell replaces the name before
+    it runs anything, so `alias ll='ls -l'` makes `ll` behave like `ls -l`.
+    Without arguments, `alias` lists everything currently defined. Aliases
+    only live in the current shell session; put them into `~/.bashrc` to keep
+    them. They do not work in scripts, which is a feature.
+  de: |
+    `alias` verbindet einen Namen mit einer Befehlszeile. Die Shell ersetzt den
+    Namen, bevor sie etwas ausführt: `alias ll='ls -l'` lässt `ll` wie
+    `ls -l` arbeiten. Ohne Argumente listet `alias` alles aktuell Definiert.
+    Aliase existieren nur in der aktuellen Shell-Sitzung; für dauerhaft
+    schreibst du sie in `~/.bashrc`. In Skripten gelten sie nicht, was gut ist.
+syntax: "alias [NAME='COMMAND']..."
+options:
+  - flag: "alias"
+    description:
+      en: "Without arguments: list all aliases."
+      de: "Ohne Argumente: alle Aliase auflisten."
+  - flag: "alias NAME"
+    description:
+      en: "Show the definition of one alias."
+      de: "Die Definition eines Alias anzeigen."
+examples:
+  - command: "alias ll='ls -l'"
+    explanation:
+      en: "The quotes keep the space inside the value."
+      de: "Die Quotes halten das Leerzeichen im Wert."
+  - command: "alias"
+    explanation:
+      en: "See what is defined in this session."
+      de: "Sehen, was in dieser Sitzung definiert ist."
+mistakes:
+  en:
+    - "Forgetting the quotes: `alias ll=ls -l` defines `ll=ls` and runs `-l`."
+    - "Expecting an alias in a new terminal without adding it to ~/.bashrc."
+    - "Aliasing over a command you need unchanged in scripts."
+  de:
+    - "Quotes vergessen: `alias ll=ls -l` definiert `ll=ls` und führt `-l` aus."
+    - "Einen Alias in einem neuen Terminal erwarten, ohne ihn in ~/.bashrc zu setzen."
+    - "Einen Befehl überschreiben, den du in Skripten unverändert brauchst."
+when:
+  en: "For small personal shortcuts you type many times a day."
+  de: "Für kleine persönliche Abkürzungen, die du täglich oft tippst."
+related: [unalias, export, history]
+man: alias
+archwiki: "https://wiki.archlinux.org/title/Bash"

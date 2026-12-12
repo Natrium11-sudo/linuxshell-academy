@@ -1,0 +1,57 @@
+name: export
+short:
+  en: "Put a variable into the environment"
+  de: "Eine Variable in die Umgebung legen"
+description:
+  en: |
+    A shell variable exists only in your shell. `export NAME=value` marks it
+    as part of the environment, so every program you start afterwards inherits
+    it. That is how `EDITOR`, `PAGER`, `LANG` and `PATH` reach the programs
+    that need them. Without arguments, `export -p` lists the exported
+    variables. Assignments are not persistent — `~/.bashrc` or
+    `~/.config/environment.d/` make them survive a new session.
+  de: |
+    Eine Shell-Variable existiert nur in deiner Shell. `export NAME=wert` macht
+    sie zum Teil der Umgebung, sodass jedes danach gestartete Programm sie
+    erbt. So erreichen `EDITOR`, `PAGER`, `LANG` und `PATH` die Programme, die
+    sie brauchen. Ohne Argumente listet `export -p` die exportierten Variablen.
+    Zuweisungen sind nicht dauerhaft — `~/.bashrc` oder
+    `~/.config/environment.d/` erhalten sie über eine neue Sitzung hinaus.
+syntax: "export [NAME[=VALUE]]..."
+options:
+  - flag: "NAME=VALUE"
+    description:
+      en: "Set and export in one step."
+      de: "In einem Schritt setzen und exportieren."
+  - flag: "-p"
+    description:
+      en: "List all exported variables."
+      de: "Alle exportierten Variablen auflisten."
+  - flag: "-n NAME"
+    description:
+      en: "Remove the export flag from a variable."
+      de: "Das Export-Flag von einer Variablen entfernen."
+examples:
+  - command: "export EDITOR=vim"
+    explanation:
+      en: "Programs that need an editor now find vim."
+      de: "Programme, die einen Editor brauchen, finden jetzt vim."
+  - command: "export PATH=\"$HOME/bin:$PATH\""
+    explanation:
+      en: "Prepend your own bin directory to the search path."
+      de: "Dein eigenes bin-Verzeichnis vorn an den Suchpfad hängen."
+mistakes:
+  en:
+    - "Spaces around the equals sign: `export EDITOR = vim` is not an assignment."
+    - "Setting a variable without export and wondering why a child program does not see it."
+    - "Overwriting PATH instead of extending it."
+  de:
+    - "Leerzeichen um das Gleichheitszeichen: `export EDITOR = vim` ist keine Zuweisung."
+    - "Eine Variable ohne export setzen und sich wundern, warum ein Kindprozess sie nicht sieht."
+    - "PATH überschreiben, statt ihn zu erweitern."
+when:
+  en: "When a program should read a value from the environment rather than from its config file."
+  de: "Wenn ein Programm einen Wert aus der Umgebung statt aus seiner Konfigurationsdatei lesen soll."
+related: [env, alias, echo]
+man: export
+archwiki: "https://wiki.archlinux.org/title/Environment_variables"

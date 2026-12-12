@@ -1,0 +1,57 @@
+name: ls
+short:
+  en: "List directory contents"
+  de: "Verzeichnisinhalte auflisten"
+description:
+  en: |
+    `ls` lists the entries of a directory. Plain `ls` hides names that start
+    with a dot; `ls -a` shows them. `ls -l` switches to the long format with
+    permissions, owner, group, size and modification time — the format you need
+    for every permissions question.
+  de: |
+    `ls` listet die Einträge eines Verzeichnisses. Ein einfaches `ls` verbirgt
+    Namen, die mit einem Punkt beginnen; `ls -a` zeigt sie. `ls -l` wechselt in
+    das lange Format mit Rechten, Besitzer, Gruppe, Größe und Änderungszeit —
+    das Format, das du für jede Rechte-Frage brauchst.
+syntax: "ls [OPTION]... [PATH]..."
+options:
+  - flag: "-l"
+    description:
+      en: "Long format: mode, links, owner, group, size, date, name."
+      de: "Langes Format: Modus, Links, Besitzer, Gruppe, Größe, Datum, Name."
+  - flag: "-a"
+    description:
+      en: "Show all entries, including hidden dot files, `.` and `..`."
+      de: "Alle Einträge zeigen, auch versteckte Punktdateien, `.` und `..`."
+  - flag: "-h"
+    description:
+      en: "Human readable sizes (K, M, G) together with -l."
+      de: "Lesbare Größen (K, M, G), zusammen mit -l."
+  - flag: "-R"
+    description:
+      en: "Recurse into subdirectories."
+      de: "Rekursiv in Unterverzeichnisse absteigen."
+examples:
+  - command: "ls -la /etc"
+    explanation:
+      en: "All files in /etc with full details — config files are often dot files."
+      de: "Alle Dateien in /etc mit Details — Konfigurationsdateien sind oft Punktdateien."
+  - command: "ls -lh ~/projects"
+    explanation:
+      en: "Readable sizes for the files in your projects directory."
+      de: "Lesbare Größen für die Dateien in deinem projects-Verzeichnis."
+mistakes:
+  en:
+    - "Expecting `ls` to show hidden files; that needs `-a`."
+    - "Reading the permission column from right to left: it is owner, group, others."
+    - "Using `ls` to list thousands of files — `ls -1` or `find` is easier to read."
+  de:
+    - "Erwarten, dass `ls` versteckte Dateien zeigt; dafür braucht es `-a`."
+    - "Die Rechte-Spalte von rechts lesen: Die Reihenfolge ist Besitzer, Gruppe, Andere."
+    - "`ls` auf tausende Dateien anwenden — `ls -1` oder `find` ist lesbarer."
+when:
+  en: "Before copying, moving, deleting or changing permissions."
+  de: "Vor dem Kopieren, Verschieben, Löschen oder Ändern von Rechten."
+related: [pwd, cd, stat]
+man: ls
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

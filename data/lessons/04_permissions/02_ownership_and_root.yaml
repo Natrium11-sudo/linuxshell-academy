@@ -1,0 +1,220 @@
+schema_version: 1
+id: permissions_02
+module: 04_permissions
+order: 2
+level: intermediate
+estimated_minutes: 15
+prerequisites: [permissions_01]
+tags: [chown, sudo, root, ownership]
+
+title:
+  en: "Ownership, root and why sudo is dangerous"
+  de: "Besitz, root und warum sudo gefährlich ist"
+
+summary:
+  en: "Who owns a file decides who may change it — and root bypasses every check."
+  de: "Wer eine Datei besitzt, entscheidet, wer sie ändern darf — und root umgeht jede Prüfung."
+
+goals:
+  en:
+    - "Read owner and group from ls -l"
+    - "Know why chown to another user fails without root"
+    - "Explain what sudo actually does"
+    - "Recognise the risk of running commands as root"
+  de:
+    - "Besitzer und Gruppe aus ls -l lesen"
+    - "Wissen, warum chown auf einen anderen Benutzer ohne root scheitert"
+    - "Erklären, was sudo tatsächlich tut"
+    - "Das Risiko von Befehlen als root erkennen"
+
+theory:
+  - heading:
+      en: "Owner, group, others"
+      de: "Besitzer, Gruppe, Andere"
+    body:
+      en: |
+        `ls -l` shows the owner in the third column and the group in the fourth.
+        Files in `/etc` belong to root because only root should change them. Your
+        own files belong to you, which is why you can edit them without sudo.
+      de: |
+        `ls -l` zeigt den Besitzer in der dritten und die Gruppe in der vierten
+        Spalte. Dateien in `/etc` gehören root, weil nur root sie ändern soll.
+        Deine eigenen Dateien gehören dir — deshalb kannst du sie ohne sudo
+        bearbeiten.
+  - heading:
+      en: "What sudo does"
+      de: "Was sudo tut"
+    body:
+      en: |
+        `sudo` starts one command with root's rights after checking your password
+        and `/etc/sudoers`. Everything after it runs without the permission checks
+        that normally protect the system. `sudo` is not a magic "make it work"
+        prefix; it is a temporary, complete handover of control.
+      de: |
+        `sudo` startet einen Befehl mit den Rechten von root, nachdem es dein
+        Passwort und `/etc/sudoers` geprüft hat. Alles danach läuft ohne die
+        Rechteprüfungen, die das System normalerweise schützen. `sudo` ist kein
+        magisches "mach, dass es geht", sondern eine zeitlich begrenzte,
+        vollständige Kontrollübergabe.
+
+examples:
+  - command: "ls -l /etc/passwd"
+    explanation:
+      en: "The user database is owned by root:root and readable by everyone."
+      de: "Die Benutzerdatenbank gehört root:root und ist für alle lesbar."
+    output: "-rw-r--r-- 1 root root 142 Nov  2 09:12 /etc/passwd"
+  - command: "chown root notes.txt"
+    explanation:
+      en: "As a normal user this fails: only root may give a file to another user."
+      de: "Als normaler Benutzer scheitert das: Nur root darf eine Datei einem anderen Benutzer geben."
+  - command: "sudo -l"
+    explanation:
+      en: "Shows which commands you may run with sudo — read this before using it."
+      de: "Zeigt, welche Befehle du mit sudo ausführen darfst — lies das, bevor du es nutzt."
+
+common_mistakes:
+  en:
+    - "Running `sudo` on commands that do not need it and creating root-owned files in your home."
+    - "Thinking chmod fixes ownership problems."
+    - "Copying commands with sudo from the internet without reading them."
+  de:
+    - "`sudo` für Befehle nutzen, die es nicht brauchen, und root-Dateien im Home hinterlassen."
+    - "Glauben, chmod löse Besitzprobleme."
+    - "Befehle mit sudo aus dem Internet kopieren, ohne sie zu lesen."
+
+simulation_note:
+  en: "The practice environment has no root. `sudo` is simulated and refuses to run anything — that is exactly the point of this lesson."
+  de: "Die Übungsumgebung hat kein root. `sudo` wird simuliert und führt nichts aus — genau darum geht es in dieser Lektion."
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Show the owner and group of /etc/passwd."
+      de: "Zeige Besitzer und Gruppe von /etc/passwd."
+    hint:
+      en: "The long listing has the owner in the third column."
+      de: "In der langen Auflistung steht der Besitzer in der dritten Spalte."
+    solution:
+      commands: ["ls -l /etc/passwd"]
+      explanation:
+        en: "`root root` means the file belongs to the root user and the root group."
+        de: "`root root` bedeutet: Die Datei gehört dem Benutzer root und der Gruppe root."
+    checks:
+      - type: command_executed
+        argv: ["ls", "-l", "/etc/passwd"]
+      - type: output_matches
+        pattern: "^-rw-r--r--\\s+1\\s+root\\s+root"
+        scope: last
+        fail_hint:
+          en: "Expected a line starting with -rw-r--r-- 1 root root. Did you use `ls -l /etc/passwd`?"
+          de: "Erwartet wird eine Zeile mit -rw-r--r-- 1 root root. Hast du `ls -l /etc/passwd` genutzt?"
+
+  - id: task_2
+    text:
+      en: "Try to give your own file notes.txt to root. Observe the error."
+      de: "Versuche, deine eigene Datei notes.txt root zu geben. Beobachte den Fehler."
+    hint:
+      en: "Only root may change the owner — that is exactly what this command will show."
+      de: "Nur root darf den Besitzer ändern — genau das zeigt dieser Befehl."
+    solution:
+      commands: ["chown root notes.txt"]
+      explanation:
+        en: "The sandbox refuses with a permission error, just like a real system without root rights."
+        de: "Die Sandbox verweigert mit einem Rechtefehler, genau wie ein echtes System ohne Root-Rechte."
+    checks:
+      - type: command_executed
+        argv: ["chown", "root", "notes.txt"]
+        ignore_exit_code: true
+        fail_hint:
+          en: "Run `chown root notes.txt` and read the error message."
+          de: "Führe `chown root notes.txt` aus und lies die Fehlermeldung."
+      - type: permissions_are
+        path: "/home/learner/notes.txt"
+        mode: "644"
+        fail_hint:
+          en: "notes.txt should still have mode 644 — the ownership change must have failed."
+          de: "notes.txt sollte weiterhin Modus 644 haben — die Besitzänderung muss fehlgeschlagen sein."
+
+  - id: task_3
+    text:
+      en: "Run a package installation with sudo and read what the practice environment answers."
+      de: "Führe eine Paketinstallation mit sudo aus und lies, was die Übungsumgebung antwortet."
+    hint:
+      en: "`sudo pacman -S vim` — do not expect it to succeed."
+      de: "`sudo pacman -S vim` — erwarte nicht, dass es klappt."
+    solution:
+      commands: ["sudo pacman -S vim"]
+      explanation:
+        en: "There is no root here. On a real system this command would install vim system-wide — with all the power that implies."
+        de: "Hier gibt es kein root. Auf einem echten System würde dieser Befehl vim systemweit installieren — mit all der Macht, die das bedeutet."
+    checks:
+      - type: command_executed
+        argv: ["sudo", "pacman", "-S", "vim"]
+        ignore_exit_code: true
+        fail_hint:
+          en: "Type `sudo pacman -S vim` and press Enter."
+          de: "Tippe `sudo pacman -S vim` und drücke Enter."
+      - type: exit_code_is
+        value: 1
+        fail_hint:
+          en: "The command should fail with exit code 1 — the environment has no root."
+          de: "Der Befehl sollte mit Rückgabewert 1 scheitern — die Umgebung hat kein root."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Why is `sudo rm -rf /` more dangerous than `rm -rf /`?"
+      de: "Warum ist `sudo rm -rf /` gefährlicher als `rm -rf /`?"
+    options:
+      - text:
+          en: "sudo removes the permission checks, so even system files that belong to root are deleted."
+          de: "sudo hebt die Rechteprüfungen auf, sodass auch root gehörende Systemdateien gelöscht werden."
+        correct: true
+      - text:
+          en: "sudo makes rm faster."
+          de: "sudo macht rm schneller."
+        correct: false
+      - text:
+          en: "There is no difference; sudo only prints a warning."
+          de: "Es gibt keinen Unterschied; sudo gibt nur eine Warnung aus."
+        correct: false
+    explanation:
+      en: "Without sudo the kernel refuses to delete most of the tree. With sudo nothing stops rm."
+      de: "Ohne sudo verweigert der Kernel das Löschen großer Teile des Baums. Mit sudo hält rm nichts mehr auf."
+
+  - id: quiz_2
+    question:
+      en: "A file in your home is owned by root after you used sudo. What is the clean fix?"
+      de: "Eine Datei in deinem Home gehört nach einer sudo-Aktion root. Was ist die saubere Lösung?"
+    options:
+      - text:
+          en: "`sudo chown learner:learner <file>`"
+          de: "`sudo chown learner:learner <datei>`"
+        correct: true
+      - text:
+          en: "`chmod 777 <file>`"
+          de: "`chmod 777 <datei>`"
+        correct: false
+      - text:
+          en: "Delete your home directory and recreate it."
+          de: "Das Home-Verzeichnis löschen und neu anlegen."
+        correct: false
+    explanation:
+      en: "Fix the ownership, not the permissions. 777 would hide the problem and open the file to everyone."
+      de: "Korrigiere den Besitz, nicht die Rechte. 777 würde das Problem verdecken und die Datei für alle öffnen."
+
+related_commands: [chown, chmod, sudo, ls]
+
+archwiki:
+  - title:
+      en: "Users and groups"
+      de: "Benutzer und Gruppen"
+    url: "https://wiki.archlinux.org/title/Users_and_groups"
+  - title:
+      en: "sudo"
+      de: "sudo"
+    url: "https://wiki.archlinux.org/title/Sudo"

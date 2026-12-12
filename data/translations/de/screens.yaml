@@ -1,0 +1,154 @@
+practice:
+  title: "Übungsumgebung"
+  simulated: "simulierte Shell"
+  task_label: "Aufgabe {index} von {total}"
+  hint: "Hinweis"
+  no_hint: "Für diese Aufgabe gibt es keinen Hinweis."
+  solution: "Lösung"
+  check_hint: "Führe Befehle in der Übungsshell aus und prüfe dann deine Antwort."
+  input_placeholder: "Befehl eingeben und Enter drücken"
+  reset_done: "Übungsumgebung zurückgesetzt."
+  task_reset_done: "Umgebung der Aufgabe zurückgesetzt."
+  blocked_title: "Befehl blockiert"
+  warning_title: "Vorsicht"
+  why_dangerous: "Warum ist das gefährlich?"
+  solved: "Aufgabe gelöst."
+  open: "Noch nicht gelöst."
+  lesson_complete: "Alle Aufgaben gelöst — Lektion abgeschlossen."
+  attempts: "Versuche: {count}"
+  lesson_created: "Eine neue Lektion wurde in deinem Lektionsordner gespeichert — F2 öffnet sie."
+  press_enter: "Enter führt den Befehl aus. F1 Hinweis · F5 prüfen · F7 Aufgabe zurücksetzen · F8 Lektion zurücksetzen · Esc zurück."
+
+reference:
+  title: "Befehlslexikon"
+  search_placeholder: "Befehle durchsuchen…"
+  results: "{count} Befehle"
+  empty: "Kein Befehl passt zur Suche."
+  syntax: "Syntax"
+  options: "Wichtige Optionen"
+  examples: "Beispiele"
+  mistakes: "Häufige Fehler"
+  risk: "Risiken"
+  when: "Wann man ihn verwendet"
+  related: "Verwandte Befehle"
+  manual_hint: "In der Übungsshell: man {name}"
+
+settings:
+  title: "Einstellungen"
+  language: "Sprache"
+  appearance: "Darstellung"
+  learning: "Lernen"
+  system: "Distribution"
+  system_note: "Lektionen für die Paketverwaltung dieser Distribution erscheinen im Lernpfad und im Fortschritt. Alle anderen Lektionen gelten für Arch, Fedora und Ubuntu gleichermaßen."
+  system_changed: "Distribution: {name}"
+  about: "Über die App"
+  theme: "Farbschema"
+  theme_changed: "Farbschema: {name}"
+  transparency: "Hintergrund"
+  transparency_solid: "Solide"
+  transparency_panels: "Weiche Flächen"
+  transparency_full: "Transparent (Terminal-Hintergrund)"
+  transparency_changed: "Hintergrund: {name}"
+  transparency_note: "Transparent lässt den Hintergrund deines Terminals durchscheinen — aktiviere zusätzlich Transparenz oder Blur im Terminal-Emulator. Strg+B wechselt den Modus."
+  density: "Textdichte"
+  glyphs: "Symbole"
+  difficulty: "Schwierigkeit anzeigen"
+  man: "Echte Manpages verwenden, wenn vorhanden"
+  ai: "KI-Assistent (optional)"
+  ai_enabled: "Assistent in der Übungsshell aktivieren"
+  ai_base_url: "API-Basis-URL"
+  ai_model: "Modell"
+  ai_api_key: "API-Schlüssel (lokal gespeichert)"
+  ai_note: "Standardmäßig aus. Wenn aktiv, beantwortet `man --ask <Frage>` Fragen in der Übungsshell und `man --learn <Thema>` schreibt eine neue Lektion, die vor dem Erscheinen im Lernpfad geprüft wird. Nur diese Befehle sprechen mit der API — einer OpenAI-kompatiblen wie OpenAI, OpenRouter, Groq, Ollama oder LM Studio. Alles andere bleibt offline."
+  saved: "Einstellung gespeichert."
+  language_note: "Oberfläche und Lerninhalte wechseln sofort. Englisch ist der Fallback."
+  density_comfortable: "Komfortabel"
+  density_compact: "Kompakt"
+  glyphs_unicode: "Unicode"
+  glyphs_ascii: "Nur ASCII"
+  difficulty_all: "Alle Stufen"
+  "on": "An"
+  "off": "Aus"
+  font_note: "Die Schriftart selbst stellst du in deinem Terminal-Emulator ein, nicht in dieser App."
+  version: "Version {version}"
+  data_dir: "Inhalte: {path}"
+  db_path: "Fortschrittsdatenbank: {path}"
+  offline: "Vollständig offline: kein Konto, kein Tracking, keine Netzwerkanfragen (außer dem KI-Assistenten oben, wenn du ihn einschaltest). Jeder Befehl läuft in einer simulierten Shell."
+
+progress:
+  title: "Fortschritt"
+  overall: "Gesamt"
+  modules: "Nach Modul"
+  reset_lesson: "Diese Lektion zurücksetzen"
+  reset_all: "Gesamten Fortschritt zurücksetzen"
+  reset_done: "Fortschritt zurückgesetzt."
+  lessons: "Lektionen"
+  tasks: "Aufgaben"
+  empty: "Noch nichts gelöst — beginne mit der ersten Lektion."
+  confirm_reset_all: "Gesamten Fortschritt und alle Quizergebnisse zurücksetzen? Das lässt sich nicht rückgängig machen."
+  confirm_reset_lesson: "Den Fortschritt dieser Lektion zurücksetzen?"
+
+quiz:
+  title: "Quiz"
+  question: "Frage {index} von {total}"
+  check: "Antwort prüfen"
+  choose: "Wähle eine Antwort mit 1–9 oder ↑/↓ und Enter."
+  correct: "Richtig."
+  incorrect: "Nicht richtig."
+  explanation: "Erklärung"
+  next: "Nächste Frage"
+  finish: "Abschließen"
+  done: "Quiz abgeschlossen."
+
+safety:
+  title: "Warum ist das gefährlich?"
+  blocked: "Dieser Befehl wurde nicht ausgeführt."
+  why: "Was er tun würde"
+  safer: "Sichere Alternative"
+  dismiss: "Verstanden"
+
+help:
+  title: "Hilfe"
+  body: |
+    Lerne das Linux-Terminal Schritt für Schritt. Jede Lektion hat eine
+    kurze Erklärung und Aufgaben, die du in der Übungsshell löst.
+
+    Die Übungsshell ist eine Simulation: Dateinamen, Berechtigungen und
+    Paketverwaltung verhalten sich wie auf einem echten Linux-System, aber auf
+    deinem Rechner wird nichts ausgeführt. Nicht simulierte Befehle werden mit
+    einer Erklärung abgelehnt.
+
+    Die Aufgaben prüfen den entstandenen Zustand (Existiert das Verzeichnis?
+    Hat die Datei Modus 600?), nicht den exakt getippten Befehl.
+  keys_title: "Tastenkürzel"
+  keys: |
+    | Taste | Aktion |
+    | :- | :- |
+    | ↑ / ↓ | Durch Listen, Lektionen und die Einstellungsfelder bewegen |
+    | ← / → | In den Einstellungen den Wert ändern |
+    | Enter | Öffnen, antworten oder ausführen; öffnet die vollständige Liste einer Einstellung |
+    | Esc | Zurück oder schließen |
+    | Tab | Nächstes Bedienelement, Befehle und Pfade vervollständigen (leere Befehlszeile: zu den Buttons) |
+    | Umschalt+Tab | Vorheriges Bedienelement |
+    | Leertaste | Drückt den fokussierten Button |
+    | Bild↑ / Bild↓ | Lange Texte, Terminalausgaben und Listen scrollen |
+    | 1–9 | Schnellwahl im Menü und Quizantworten |
+    | C | Mit der nächsten Lektion weitermachen |
+    | P / Q | Übung / Quiz zur offenen Lektion |
+    | F1 | Hinweis zur aktuellen Aufgabe |
+    | F2 / F3 / F4 | Lektionen / Lexikon / Einstellungen |
+    | F5 / F6 | Antwort prüfen / nächste Aufgabe |
+    | F7 / F8 | Umgebung der Aufgabe zurücksetzen / Lektion zurücksetzen |
+    | F9 | Lösung zeigen |
+    | / | Lektionen im Lernpfad durchsuchen |
+    | F6 (außerhalb der Übung) | Fortschritt |
+    | Strg+P | Befehlspalette |
+    | Strg+T | Nächstes Farbschema |
+    | Strg+B | Nächster Hintergrundmodus |
+    | Strg+Q | Beenden |
+  tips_title: "Tipps"
+  tips: |
+    - **Strg+P** findet jeden Bildschirm und jede Aktion, ohne die Tastatur zu verlassen.
+    - **Strg+T** wechselt durch alle eingebauten Farbschemata; **Strg+B** schaltet zwischen solidem, weichem und transparentem Hintergrund.
+    - Der transparente Modus zeichnet gar keinen eigenen Hintergrund mehr, sodass Hintergrundbild oder Blur deines Terminals durchscheinen — stelle die Deckkraft zusätzlich im Terminal-Emulator ein.
+    - Fortschritt, Quizergebnisse und Einstellungen liegen in einer lokalen SQLite-Datei, nie online.

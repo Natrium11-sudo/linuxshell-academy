@@ -1,0 +1,57 @@
+name: chown
+short:
+  en: "Change file owner and group"
+  de: "Besitzer und Gruppe einer Datei ändern"
+description:
+  en: |
+    `chown user file` sets the owner, `chown user:group file` sets both. Only
+    root may give a file to another user; as a normal user you can only change
+    the group to one of your own groups. This is why copying files as root
+    creates files that your normal user cannot edit afterwards.
+  de: |
+    `chown benutzer datei` setzt den Besitzer, `chown benutzer:gruppe datei`
+    beides. Nur root darf eine Datei einem anderen Benutzer geben; als normaler
+    Benutzer kannst du nur die Gruppe auf eine deiner Gruppen ändern. Deshalb
+    erzeugen als root kopierte Dateien Dateien, die dein normaler Benutzer
+    danach nicht bearbeiten kann.
+syntax: "chown [-R] USER[:GROUP] FILE..."
+options:
+  - flag: "-R"
+    description:
+      en: "Apply recursively."
+      de: "Rekursiv anwenden."
+  - flag: "user:group"
+    description:
+      en: "Set owner and group in one step."
+      de: "Besitzer und Gruppe in einem Schritt setzen."
+  - flag: "--reference=FILE"
+    description:
+      en: "Copy ownership from another file."
+      de: "Besitz von einer anderen Datei übernehmen."
+examples:
+  - command: "chown learner:learner notes.txt"
+    explanation:
+      en: "Ensure your own user owns the file (allowed for the owner)."
+      de: "Sicherstellen, dass dein Benutzer die Datei besitzt (als Besitzer erlaubt)."
+  - command: "sudo chown -R learner:learner /home/learner/projects"
+    explanation:
+      en: "Fix ownership after working as root — needs sudo."
+      de: "Besitz nach root-Arbeit korrigieren — braucht sudo."
+mistakes:
+  en:
+    - "Running `chown` as a normal user on files owned by root — 'Operation not permitted'."
+    - "Using `-R` on `/` or `/home` by accident."
+    - "Fixing permissions with chmod when the real problem is ownership."
+  de:
+    - "`chown` als normaler Benutzer auf root-Dateien anwenden — 'Operation not permitted'."
+    - "`-R` versehentlich auf `/` oder `/home` anwenden."
+    - "Rechte mit chmod reparieren, obwohl der Besitz das Problem ist."
+risk:
+  en: "Giving system files to a normal user removes a layer of protection. `chown -R` on the wrong path is hard to undo."
+  de: "Systemdateien einem normalen Benutzer zu geben entfernt eine Schutzschicht. Ein `chown -R` auf dem falschen Pfad ist schwer rückgängig zu machen."
+when:
+  en: "After copying files as root, or to set a shared group on a project directory."
+  de: "Nach dem Kopieren als root oder um eine gemeinsame Gruppe für ein Projektverzeichnis zu setzen."
+related: [chmod, ls, sudo]
+man: chown
+archwiki: "https://wiki.archlinux.org/title/File_permissions"

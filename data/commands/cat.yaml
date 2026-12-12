@@ -1,0 +1,47 @@
+name: cat
+short:
+  en: "Print file contents"
+  de: "Dateiinhalte ausgeben"
+description:
+  en: |
+    `cat` writes the contents of files to standard output. It is ideal for short
+    files and for building pipelines; for long files `less` is the better tool
+    because you can scroll and search. `cat file1 file2` concatenates them.
+  de: |
+    `cat` schreibt Dateiinhalte auf die Standardausgabe. Ideal für kurze Dateien
+    und für Pipelines; bei langen Dateien ist `less` besser, weil du scrollen und
+    suchen kannst. `cat datei1 datei2` hängt beide aneinander.
+syntax: "cat [OPTION]... [FILE]..."
+options:
+  - flag: "-n"
+    description:
+      en: "Number the output lines."
+      de: "Die Ausgabezeilen nummerieren."
+  - flag: "-A"
+    description:
+      en: "Show invisible characters such as tabs and line ends."
+      de: "Unsichtbare Zeichen wie Tabs und Zeilenenden anzeigen."
+examples:
+  - command: "cat notes.txt"
+    explanation:
+      en: "Print a short file to the terminal."
+      de: "Eine kurze Datei im Terminal ausgeben."
+  - command: "cat /etc/os-release"
+    explanation:
+      en: "See which distribution this system runs."
+      de: "Sehen, welche Distribution dieses System nutzt."
+mistakes:
+  en:
+    - "Using `cat` on a huge log file and flooding the terminal."
+    - "Using `cat file | grep x` instead of `grep x file`."
+    - "Believing `cat` changes the file: it only reads."
+  de:
+    - "`cat` auf eine riesige Logdatei anwenden und das Terminal fluten."
+    - "`cat datei | grep x` statt `grep x datei` nutzen."
+    - "Glauben, `cat` ändere die Datei: Es liest nur."
+when:
+  en: "Short files, config checks, or as the start of a pipeline."
+  de: "Kurze Dateien, Konfigurationsprüfungen oder als Start einer Pipeline."
+related: [less, head, tail]
+man: cat
+archwiki: "https://wiki.archlinux.org/title/Core_utilities"

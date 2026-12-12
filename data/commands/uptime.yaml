@@ -1,0 +1,48 @@
+name: uptime
+short:
+  en: "Show how long the system has been running"
+  de: "Anzeigen, wie lange das System läuft"
+description:
+  en: |
+    `uptime` prints the current time, how long the system has been up, how
+    many users are logged in and the load average of the last 1, 5 and 15
+    minutes. The load average counts runnable and waiting processes: a value
+    far above the number of CPU cores means the machine is saturated.
+  de: |
+    `uptime` gibt die aktuelle Uhrzeit, die Laufzeit des Systems, die Anzahl
+    angemeldeter Benutzer und die Load Average der letzten 1, 5 und 15 Minuten
+    aus. Die Load Average zählt laufbereite und wartende Prozesse: ein Wert
+    deutlich über der Zahl der CPU-Kerne bedeutet, dass die Maschine
+    ausgelastet ist.
+syntax: "uptime [OPTION]"
+options:
+  - flag: "-p"
+    description:
+      en: "Pretty output: 'up 2 hours, 3 minutes'."
+      de: "Lesbare Ausgabe: „up 2 hours, 3 minutes“."
+  - flag: "-s"
+    description:
+      en: "The date and time of the last boot."
+      de: "Datum und Uhrzeit des letzten Boots."
+examples:
+  - command: "uptime"
+    explanation:
+      en: "Quick check after a reboot or a long-running job."
+      de: "Schneller Check nach einem Neustart oder einem langen Job."
+  - command: "uptime -p"
+    explanation:
+      en: "The running time in plain words."
+      de: "Die Laufzeit in einfachen Worten."
+mistakes:
+  en:
+    - "Reading the load average as a percentage — it is a process count."
+    - "Assuming a high load always means a problem; I/O wait also counts."
+  de:
+    - "Die Load Average als Prozentwert lesen — sie zählt Prozesse."
+    - "Annehmen, hohe Last sei immer ein Problem; auch I/O-Wait zählt mit."
+when:
+  en: "For a one-line health check of a machine before digging deeper."
+  de: "Für einen einzeiligen Gesundheitscheck, bevor du tiefer gräbst."
+related: [free, ps, uname]
+man: uptime
+archwiki: "https://wiki.archlinux.org/title/Improving_performance"

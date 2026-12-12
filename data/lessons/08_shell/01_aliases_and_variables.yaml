@@ -1,0 +1,288 @@
+schema_version: 1
+id: shell_01
+module: 08_shell
+order: 1
+level: intermediate
+estimated_minutes: 14
+prerequisites: [basics_01, files_01]
+tags: [alias, variables, export, env, bashrc, shell]
+
+title:
+  en: "Aliases and variables"
+  de: "Aliase und Variablen"
+
+summary:
+  en: "Shorten commands you type every day with aliases and store values in shell variables."
+  de: "Befehle, die du täglich tippst, mit Aliasen verkürzen und Werte in Shell-Variablen speichern."
+
+goals:
+  en:
+    - "Create an alias for a long command"
+    - "Use the alias and understand that the shell expands it"
+    - "Set a shell variable with export"
+    - "Read variables back with echo and env"
+  de:
+    - "Für einen langen Befehl einen Alias anlegen"
+    - "Den Alias benutzen und verstehen, dass die Shell ihn ersetzt"
+    - "Eine Shell-Variable mit export setzen"
+    - "Variablen mit echo und env wieder auslesen"
+
+theory:
+  - heading:
+      en: "Aliases are text shortcuts"
+      de: "Aliase sind Textkürzel"
+    body:
+      en: |
+        An alias maps a short name to a longer command line: `alias ll='ls -l'`.
+        From then on the shell replaces `ll` before it runs anything. Aliases
+        only exist in the current shell session, which is why people put them
+        into `~/.bashrc` — that file is read for every new interactive shell.
+      de: |
+        Ein Alias verbindet einen kurzen Namen mit einer längeren Befehlszeile:
+        `alias ll='ls -l'`. Danach ersetzt die Shell `ll`, bevor irgendetwas
+        läuft. Aliase existieren nur in der aktuellen Shell-Sitzung, deshalb
+        schreibt man sie in `~/.bashrc` — diese Datei wird für jede neue
+        interaktive Shell gelesen.
+  - heading:
+      en: "Variables hold values"
+      de: "Variablen halten Werte"
+    body:
+      en: |
+        A shell variable is a name with a string: `EDITOR=vim` sets it, `echo
+        $EDITOR` reads it. `export` marks the variable as part of the
+        *environment*, so child programs inherit it — that is how programs find
+        your editor, pager or locale. `env` prints the exported environment,
+        while `set` would show every shell variable.
+      de: |
+        Eine Shell-Variable ist ein Name mit einem Wert: `EDITOR=vim` setzt sie,
+        `echo $EDITOR` liest sie. `export` macht die Variable zum Teil der
+        *Umgebung*, sodass Kindprozesse sie erben — so finden Programme deinen
+        Editor, Pager oder deine Sprache. `env` zeigt die exportierte Umgebung,
+        `set` würde alle Shell-Variablen zeigen.
+  - heading:
+      en: "Quote the value"
+      de: "Werte quoten"
+    body:
+      en: |
+        The right side of an alias usually contains spaces, so it must be quoted:
+        `alias ll='ls -l'`. Without quotes the shell splits the assignment into
+        two arguments and the alias ends up as `ll=ls`, which fails the moment
+        you use it. Single quotes keep everything literal; double quotes would
+        expand `$VARIABLES` immediately.
+      de: |
+        Die rechte Seite eines Alias enthält meist Leerzeichen und muss deshalb
+        gequotet werden: `alias ll='ls -l'`. Ohne Quotes zerlegt die Shell die
+        Zuweisung in zwei Argumente, der Alias wird zu `ll=ls` und scheitert
+        beim ersten Einsatz. Einfache Quotes halten alles wörtlich; doppelte
+        Quotes würden `$VARIABLEN` sofort ersetzen.
+
+examples:
+  - command: "alias ll='ls -l'"
+    explanation:
+      en: "Defines the alias. `alias` without arguments lists all defined aliases."
+      de: "Legt den Alias an. `alias` ohne Argumente listet alle definierten Aliase auf."
+  - command: "export EDITOR=vim"
+    explanation:
+      en: "Makes the value visible to programs you start afterwards."
+      de: "Macht den Wert für Programme sichtbar, die du danach startest."
+  - command: "echo $EDITOR"
+    explanation:
+      en: "Prints the value; the dollar sign tells the shell to expand the variable."
+      de: "Gibt den Wert aus; das Dollarzeichen sagt der Shell, dass sie die Variable ersetzen soll."
+  - command: "env | grep EDITOR"
+    explanation:
+      en: "Searches the exported environment for the variable."
+      de: "Durchsucht die exportierte Umgebung nach der Variable."
+
+common_mistakes:
+  en:
+    - "Forgetting the quotes: `alias ll=ls -l` creates the alias `ll=ls` and runs `-l`."
+    - "Expecting an alias to survive a new terminal without adding it to ~/.bashrc."
+    - "Setting a variable without export and wondering why a program does not see it."
+  de:
+    - "Quotes vergessen: `alias ll=ls -l` erzeugt den Alias `ll=ls` und führt `-l` aus."
+    - "Erwarten, dass ein Alias ein neues Terminal überlebt, ohne dass er in ~/.bashrc steht."
+    - "Eine Variable ohne export setzen und sich wundern, warum ein Programm sie nicht sieht."
+
+simulation_note:
+  en: |
+    Aliases and variables work in the practice shell exactly like in bash:
+    they live in the session and disappear when you reset the environment.
+    They are never written to your real ~/.bashrc.
+  de: |
+    Aliase und Variablen funktionieren in der Übungsshell genau wie in bash:
+    sie leben in der Sitzung und verschwinden, wenn du die Umgebung
+    zurücksetzt. In deine echte ~/.bashrc wird nie geschrieben.
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+
+tasks:
+  - id: task_1
+    text:
+      en: "Define an alias `ll` for `ls -l`."
+      de: "Lege einen Alias `ll` für `ls -l` an."
+    hint:
+      en: "`alias NAME='command with spaces'` — the quotes are part of the job."
+      de: "`alias NAME='befehl mit leerzeichen'` — die Quotes gehören dazu."
+    solution:
+      commands: ["alias ll='ls -l'"]
+      explanation:
+        en: "The quoted value becomes the command line the shell inserts for `ll`."
+        de: "Der gequotete Wert wird die Befehlszeile, die die Shell für `ll` einsetzt."
+    checks:
+      - type: command_executed
+        argv: ["alias", "ll=ls -l"]
+        fail_hint:
+          en: "Use quotes: `alias ll='ls -l'`."
+          de: "Nutze Quotes: `alias ll='ls -l'`."
+
+  - id: task_2
+    text:
+      en: "Use the new alias to list the current directory in the long format."
+      de: "Nutze den neuen Alias, um das aktuelle Verzeichnis im langen Format aufzulisten."
+    hint:
+      en: "Just type the alias name and press Enter."
+      de: "Tippe einfach den Aliasnamen und drücke Enter."
+    solution:
+      commands: ["ll"]
+      explanation:
+        en: "The shell replaces `ll` with `ls -l` before running it, so the history shows the real command."
+        de: "Die Shell ersetzt `ll` durch `ls -l`, bevor sie es ausführt; die History zeigt den echten Befehl."
+    checks:
+      - type: command_executed
+        argv: ["ls", "-l"]
+        fail_hint:
+          en: "Type `ll` and press Enter — the alias expands to `ls -l`."
+          de: "Tippe `ll` und drücke Enter — der Alias wird zu `ls -l`."
+      - type: output_matches
+        pattern: "^total \\d+"
+        scope: last
+        fail_hint:
+          en: "The long listing should start with a 'total' line."
+          de: "Die lange Auflistung sollte mit einer „total“-Zeile beginnen."
+
+  - id: task_3
+    text:
+      en: "Export a variable `EDITOR` with the value `vim`."
+      de: "Exportiere eine Variable `EDITOR` mit dem Wert `vim`."
+    hint:
+      en: "`export NAME=value` — no spaces around the equals sign."
+      de: "`export NAME=wert` — keine Leerzeichen um das Gleichheitszeichen."
+    solution:
+      commands: ["export EDITOR=vim"]
+      explanation:
+        en: "`export` puts the variable into the environment so other programs inherit it."
+        de: "`export` legt die Variable in die Umgebung, sodass andere Programme sie erben."
+    checks:
+      - type: command_executed
+        argv: ["export", "EDITOR=vim"]
+        fail_hint:
+          en: "Run `export EDITOR=vim`."
+          de: "Führe `export EDITOR=vim` aus."
+
+  - id: task_4
+    text:
+      en: "Print the value of your EDITOR variable."
+      de: "Gib den Wert deiner EDITOR-Variable aus."
+    hint:
+      en: "`echo` plus the variable with a leading dollar sign."
+      de: "`echo` plus die Variable mit vorangestelltem Dollarzeichen."
+    solution:
+      commands: ["echo $EDITOR"]
+      explanation:
+        en: "`$EDITOR` is expanded by the shell before echo sees the arguments."
+        de: "`$EDITOR` wird von der Shell ersetzt, bevor echo die Argumente sieht."
+    checks:
+      - type: command_executed
+        argv: ["echo", "vim"]
+        fail_hint:
+          en: "Run `echo $EDITOR`. If it prints nothing, export the variable first."
+          de: "Führe `echo $EDITOR` aus. Wenn nichts erscheint, exportiere die Variable zuerst."
+      - type: output_matches
+        pattern: "^vim$"
+        scope: last
+        fail_hint:
+          en: "The output should be exactly `vim`."
+          de: "Die Ausgabe sollte genau `vim` sein."
+
+  - id: task_5
+    text:
+      en: "Find EDITOR in the exported environment using a pipe into grep."
+      de: "Finde EDITOR in der exportierten Umgebung mit einer Pipe in grep."
+    hint:
+      en: "`env | grep EDITOR`."
+      de: "`env | grep EDITOR`."
+    solution:
+      commands: ["env | grep EDITOR"]
+      explanation:
+        en: "`env` prints one KEY=value line per variable; grep keeps the one you asked for."
+        de: "`env` gibt pro Variable eine KEY=Wert-Zeile aus; grep behält die gesuchte."
+    checks:
+      - type: commands_in_order
+        sequence: [["env"], ["grep", "EDITOR"]]
+        fail_hint:
+          en: "Use `env | grep EDITOR`."
+          de: "Nutze `env | grep EDITOR`."
+      - type: output_matches
+        pattern: "EDITOR=vim"
+        scope: last
+        fail_hint:
+          en: "The output should contain EDITOR=vim. Export the variable first."
+          de: "Die Ausgabe sollte EDITOR=vim enthalten. Exportiere die Variable zuerst."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "Why does `alias ll=ls -l` not do what you want?"
+      de: "Warum macht `alias ll=ls -l` nicht, was du willst?"
+    options:
+      - text:
+          en: "The shell splits it into two arguments, so the alias is `ll=ls` and `-l` is a separate argument."
+          de: "Die Shell zerlegt es in zwei Argumente, der Alias wird `ll=ls` und `-l` ist ein eigenes Argument."
+        correct: true
+      - text:
+          en: "Aliases must always be written in uppercase."
+          de: "Aliase müssen immer großgeschrieben werden."
+        correct: false
+      - text:
+          en: "Aliases cannot contain options."
+          de: "Aliase können keine Optionen enthalten."
+        correct: false
+    explanation:
+      en: "Quote the value: `alias ll='ls -l'`."
+      de: "Quote den Wert: `alias ll='ls -l'`."
+
+  - id: quiz_2
+    question:
+      en: "What does export change about a variable?"
+      de: "Was ändert export an einer Variablen?"
+    options:
+      - text:
+          en: "Child processes inherit it through the environment."
+          de: "Kindprozesse erben sie über die Umgebung."
+        correct: true
+      - text:
+          en: "It writes the variable permanently to ~/.bashrc."
+          de: "Es schreibt die Variable dauerhaft in ~/.bashrc."
+        correct: false
+      - text:
+          en: "It makes the variable read-only."
+          de: "Es macht die Variable schreibgeschützt."
+        correct: false
+    explanation:
+      en: "export affects the environment of the current session and everything started from it — not a file."
+      de: "export betrifft die Umgebung der aktuellen Sitzung und alles, was daraus gestartet wird — keine Datei."
+
+related_commands: [alias, export, env, echo, grep]
+
+archwiki:
+  - title:
+      en: "Bash"
+      de: "Bash"
+    url: "https://wiki.archlinux.org/title/Bash"
+  - title:
+      en: "Environment variables"
+      de: "Umgebungsvariablen"
+    url: "https://wiki.archlinux.org/title/Environment_variables"

@@ -1,0 +1,289 @@
+schema_version: 1
+id: safety_01
+module: 09_safety
+order: 1
+level: advanced
+estimated_minutes: 15
+prerequisites: [files_02, pacman_01]
+tags: [safety, backup, rm, pacman, cache, maintenance]
+
+title:
+  en: "Safe system administration"
+  de: "Sichere Systemadministration"
+
+summary:
+  en: "Back up before you change, delete only what you checked, and keep the package cache under control."
+  de: "Sichern, bevor du änderst, nur Geprüftes löschen und den Paket-Cache im Griff behalten."
+
+goals:
+  en:
+    - "Make a copy before editing or deleting anything"
+    - "Verify a copy with diff instead of trusting it"
+    - "Check the exact path before running rm"
+    - "Clean the pacman cache without removing installed packages"
+  de:
+    - "Eine Kopie anlegen, bevor du etwas änderst oder löschst"
+    - "Eine Kopie mit diff prüfen, statt ihr zu vertrauen"
+    - "Vor rm den genauen Pfad prüfen"
+    - "Den pacman-Cache leeren, ohne installierte Pakete zu entfernen"
+
+theory:
+  - heading:
+      en: "There is no undo"
+      de: "Es gibt kein Rückgängig"
+    body:
+      en: |
+        `rm` does not move anything to a trash can; the data is gone. The
+        shell also expands variables and wildcards *before* the command runs,
+        so `rm -r $DIR/` can delete far more than you meant if `DIR` is empty.
+        Rule of one: read the full command, check the path, then press Enter.
+      de: |
+        `rm` verschiebt nichts in einen Papierkorb; die Daten sind weg. Außerdem
+        ersetzt die Shell Variablen und Platzhalter, *bevor* der Befehl läuft —
+        `rm -r $DIR/` kann deutlich mehr löschen als gedacht, wenn `DIR` leer
+        ist. Regel: den ganzen Befehl lesen, den Pfad prüfen, dann Enter.
+  - heading:
+      en: "Copy, verify, then change"
+      de: "Kopieren, prüfen, dann ändern"
+    body:
+      en: |
+        A backup you never tested is a guess. `cp notes.txt notes.txt.bak`
+        creates one, `diff notes.txt notes.txt.bak` proves it is identical —
+        no output means no difference. For directories use `cp -a` to keep
+        modes and timestamps. Keep the backup until the change is confirmed.
+      de: |
+        Eine Sicherung, die du nie geprüft hast, ist eine Vermutung. `cp
+        notes.txt notes.txt.bak` legt sie an, `diff notes.txt notes.txt.bak`
+        beweist, dass sie identisch ist — keine Ausgabe heißt kein Unterschied.
+        Für Verzeichnisse nutze `cp -a`, um Modi und Zeitstempel zu erhalten.
+        Behalte die Sicherung, bis die Änderung bestätigt ist.
+  - heading:
+      en: "Maintenance that is actually safe"
+      de: "Wartung, die wirklich sicher ist"
+    body:
+      en: |
+        `pacman -Sc` deletes package files from the cache that are no longer
+        installed — installed packages are untouched. `pacman -Syu` updates the
+        whole system; never mix a refreshed database with old packages. And
+        dangerous lines such as `rm -rf /`, `mkfs`, `dd of=/dev/…` or
+        `curl … | sh` are blocked in this app and explained instead of run.
+      de: |
+        `pacman -Sc` löscht Paketdateien aus dem Cache, die nicht mehr
+        installiert sind — installierte Pakete bleiben unberührt. `pacman -Syu`
+        aktualisiert das ganze System; mische nie eine frische Datenbank mit
+        alten Paketen. Gefährliche Zeilen wie `rm -rf /`, `mkfs`, `dd of=/dev/…`
+        oder `curl … | sh` werden in dieser App blockiert und erklärt, statt
+        ausgeführt.
+
+examples:
+  - command: "cp notes.txt notes.txt.bak"
+    explanation:
+      en: "A copy next to the original; the original stays untouched."
+      de: "Eine Kopie neben dem Original; das Original bleibt unberührt."
+  - command: "diff notes.txt notes.txt.bak"
+    explanation:
+      en: "No output and exit code 0 mean the files are identical."
+      de: "Keine Ausgabe und Exit-Code 0 bedeuten, die Dateien sind identisch."
+  - command: "ls archive"
+    explanation:
+      en: "Look at the directory before deleting something inside it."
+      de: "Sieh das Verzeichnis an, bevor du darin etwas löschst."
+  - command: "pacman -Sc"
+    explanation:
+      en: "Removes cached package files that are not installed anymore."
+      de: "Entfernt zwischengespeicherte Paketdateien, die nicht mehr installiert sind."
+
+common_mistakes:
+  en:
+    - "Writing `rm -rf dir/` with a variable or typo and deleting the wrong directory."
+    - "Creating a backup and only checking it after the original is gone."
+    - "Confusing `pacman -Sc` (cache) with `pacman -Rns` (uninstall packages)."
+  de:
+    - "`rm -rf verzeichnis/` mit Variable oder Tippfehler schreiben und das falsche Verzeichnis löschen."
+    - "Eine Sicherung anlegen und erst prüfen, wenn das Original weg ist."
+    - "`pacman -Sc` (Cache) mit `pacman -Rns` (Pakete deinstallieren) verwechseln."
+
+simulation_note:
+  en: |
+    Even though nothing here can touch your real system, the practice
+    environment keeps the same rules: read-only system paths, root-owned files
+    and a simulated pacman. Dangerous commands are blocked before they run.
+  de: |
+    Auch wenn hier nichts dein echtes System erreichen kann, gelten in der
+    Übungsumgebung dieselben Regeln: schreibgeschützte Systempfade,
+    root-eigene Dateien und ein simuliertes pacman. Gefährliche Befehle werden
+    blockiert, bevor sie laufen.
+
+environment:
+  base: learner_home
+  cwd: /home/learner
+  pacman:
+    repos: [core, extra]
+    packages:
+      - {name: bash, repo: core, version: "5.2.037-2", description_en: "The GNU Bourne Again shell", description_de: "Die GNU Bourne Again Shell", size_mb: 8}
+      - {name: coreutils, repo: core, version: "9.5-1", description_en: "The basic file, shell and text manipulation utilities", description_de: "Die grundlegenden Datei-, Shell- und Textwerkzeuge", size_mb: 15}
+      - {name: pacman, repo: core, version: "6.1.0-1", description_en: "A library-based package manager", description_de: "Ein bibliotheksbasierter Paketmanager", size_mb: 4}
+      - {name: htop, repo: extra, version: "3.3.0-1", description_en: "Interactive process viewer", description_de: "Interaktiver Prozessbetrachter", size_mb: 1}
+    installed: [base, bash, coreutils, pacman]
+
+tasks:
+  - id: task_1
+    text:
+      en: "Before changing anything: create a backup copy of notes.txt named notes.txt.bak."
+      de: "Bevor du etwas änderst: Lege eine Sicherungskopie von notes.txt namens notes.txt.bak an."
+    hint:
+      en: "`cp` takes the source first, then the destination."
+      de: "`cp` nimmt zuerst die Quelle, dann das Ziel."
+    solution:
+      commands: ["cp notes.txt notes.txt.bak"]
+      explanation:
+        en: "The copy lives next to the original in /home/learner; the original is unchanged."
+        de: "Die Kopie liegt neben dem Original in /home/learner; das Original bleibt unverändert."
+    checks:
+      - type: path_exists
+        path: /home/learner/notes.txt.bak
+        kind: file
+        fail_hint:
+          en: "notes.txt.bak does not exist yet. Run `cp notes.txt notes.txt.bak`."
+          de: "notes.txt.bak existiert noch nicht. Führe `cp notes.txt notes.txt.bak` aus."
+      - type: file_contents
+        path: /home/learner/notes.txt.bak
+        contains: "coffee"
+        fail_hint:
+          en: "The backup should contain the same text as notes.txt. Did you copy the right file?"
+          de: "Die Sicherung sollte denselben Text wie notes.txt enthalten. Hast du die richtige Datei kopiert?"
+
+  - id: task_2
+    text:
+      en: "Verify that the backup is identical to the original."
+      de: "Prüfe, dass die Sicherung mit dem Original identisch ist."
+    hint:
+      en: "`diff` prints nothing when the files are equal."
+      de: "`diff` gibt nichts aus, wenn die Dateien gleich sind."
+    solution:
+      commands: ["diff notes.txt notes.txt.bak"]
+      explanation:
+        en: "`diff` exits 0 and stays silent for identical files; any output is a real difference."
+        de: "`diff` endet bei identischen Dateien mit 0 und bleibt still; jede Ausgabe ist ein echter Unterschied."
+    checks:
+      - type: command_executed
+        argv: ["diff", "notes.txt", "notes.txt.bak"]
+        fail_hint:
+          en: "Run `diff notes.txt notes.txt.bak`."
+          de: "Führe `diff notes.txt notes.txt.bak` aus."
+      - type: exit_code_is
+        value: 0
+        fail_hint:
+          en: "diff should report no differences (exit code 0)."
+          de: "diff sollte keine Unterschiede melden (Exit-Code 0)."
+
+  - id: task_3
+    text:
+      en: "Delete only the outdated file archive/old-notes.txt and keep the archive directory."
+      de: "Lösche nur die veraltete Datei archive/old-notes.txt und behalte das Verzeichnis archive."
+    hint:
+      en: "Name the exact file — no wildcard, no -r. `ls archive` shows what is inside."
+      de: "Nenne die genaue Datei — kein Platzhalter, kein -r. `ls archive` zeigt, was drin ist."
+    solution:
+      commands: ["ls archive", "rm archive/old-notes.txt"]
+      explanation:
+        en: "`rm` with one exact path removes exactly that file. The directory and your backup stay."
+        de: "`rm` mit einem genauen Pfad entfernt genau diese Datei. Das Verzeichnis und deine Sicherung bleiben."
+    checks:
+      - type: path_absent
+        path: /home/learner/archive/old-notes.txt
+        fail_hint:
+          en: "The outdated file is still there. Run `rm archive/old-notes.txt`."
+          de: "Die veraltete Datei ist noch da. Führe `rm archive/old-notes.txt` aus."
+      - type: path_exists
+        path: /home/learner/archive
+        kind: dir
+        fail_hint:
+          en: "The archive directory must still exist — delete the file, not the directory."
+          de: "Das Verzeichnis archive muss weiterhin existieren — lösche die Datei, nicht das Verzeichnis."
+      - type: path_exists
+        path: /home/learner/notes.txt
+        kind: file
+        fail_hint:
+          en: "notes.txt is gone. That file was not part of the task."
+          de: "notes.txt ist weg. Diese Datei gehörte nicht zur Aufgabe."
+
+  - id: task_4
+    text:
+      en: "Clean the pacman cache of package files that are no longer installed."
+      de: "Leere den pacman-Cache von Paketdateien, die nicht mehr installiert sind."
+    hint:
+      en: "Sync operation plus cache cleanup: `-S` and `-c`."
+      de: "Sync-Operation plus Cache-Bereinigung: `-S` und `-c`."
+    solution:
+      commands: ["pacman -Sc"]
+      explanation:
+        en: "`-Sc` removes cached archives; installed packages stay installed."
+        de: "`-Sc` entfernt zwischengespeicherte Archive; installierte Pakete bleiben installiert."
+    checks:
+      - type: command_executed
+        argv: ["pacman", "-Sc"]
+        fail_hint:
+          en: "Run `pacman -Sc`."
+          de: "Führe `pacman -Sc` aus."
+      - type: output_matches
+        pattern: "freed"
+        scope: last
+        fail_hint:
+          en: "The output should report the freed cache size."
+          de: "Die Ausgabe sollte die freigegebene Cache-Größe melden."
+
+quiz:
+  - id: quiz_1
+    question:
+      en: "What is the safest order before deleting an old file?"
+      de: "Was ist die sicherste Reihenfolge, bevor du eine alte Datei löschst?"
+    options:
+      - text:
+          en: "Check the exact path, make a backup if needed, then delete that one file."
+          de: "Den genauen Pfad prüfen, bei Bedarf eine Sicherung anlegen, dann genau diese Datei löschen."
+        correct: true
+      - text:
+          en: "Delete the parent directory with -r, it is faster."
+          de: "Das übergeordnete Verzeichnis mit -r löschen, das geht schneller."
+        correct: false
+      - text:
+          en: "Delete first and make a backup afterwards."
+          de: "Erst löschen und danach eine Sicherung anlegen."
+        correct: false
+    explanation:
+      en: "You cannot back up what is already deleted. Check, secure, then remove the exact path."
+      de: "Was gelöscht ist, lässt sich nicht mehr sichern. Prüfen, sichern, dann den genauen Pfad entfernen."
+
+  - id: quiz_2
+    question:
+      en: "What does `pacman -Sc` remove?"
+      de: "Was entfernt `pacman -Sc`?"
+    options:
+      - text:
+          en: "Cached package files that are no longer installed"
+          de: "Zwischengespeicherte Paketdateien, die nicht mehr installiert sind"
+        correct: true
+      - text:
+          en: "All installed packages"
+          de: "Alle installierten Pakete"
+        correct: false
+      - text:
+          en: "The sync databases in /var/lib/pacman"
+          de: "Die Sync-Datenbanken in /var/lib/pacman"
+        correct: false
+    explanation:
+      en: "It only touches the cache in /var/cache/pacman/pkg. To remove packages you use -R."
+      de: "Es betrifft nur den Cache in /var/cache/pacman/pkg. Pakete entfernst du mit -R."
+
+related_commands: [rm, cp, diff, pacman, journalctl]
+
+archwiki:
+  - title:
+      en: "System maintenance"
+      de: "Systemwartung"
+    url: "https://wiki.archlinux.org/title/System_maintenance"
+  - title:
+      en: "Pacman/Package cache"
+      de: "Pacman/Paket-Cache"
+    url: "https://wiki.archlinux.org/title/Pacman/Package_cache"

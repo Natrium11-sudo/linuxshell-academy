@@ -1,0 +1,43 @@
+name: apropos
+short:
+  en: "Search manual page descriptions for a keyword"
+  de: "Handbuch-Beschreibungen nach einem Stichwort durchsuchen"
+description:
+  en: |
+    `apropos` searches the short descriptions of all installed manual pages.
+    It is the tool to use when you know what you want to do but not which
+    command does it: `apropos compress` lists every program whose description
+    mentions compressing. It is the same as `man -k`.
+  de: |
+    `apropos` durchsucht die Kurzbeschreibungen aller installierten Handbuch-
+    seiten. Es ist das Werkzeug, wenn du weißt, was du tun willst, aber nicht,
+    welcher Befehl es tut: `apropos compress` listet jedes Programm, dessen
+    Beschreibung Komprimieren erwähnt. Entspricht `man -k`.
+syntax: "apropos KEYWORD..."
+options:
+  - flag: "-e"
+    description:
+      en: "Match keywords exactly instead of as substrings."
+      de: "Stichwörter exakt statt als Teilstring treffen."
+  - flag: "-s SECTION"
+    description:
+      en: "Restrict the search to one manual section, e.g. 1 for commands."
+      de: "Die Suche auf einen Abschnitt beschränken, z. B. 1 für Befehle."
+examples:
+  - command: "apropos permissions"
+    explanation:
+      en: "Find the commands that deal with file permissions."
+      de: "Die Befehle finden, die sich mit Dateirechten befassen."
+mistakes:
+  en:
+    - "Searching for a whole sentence; apropos matches single keywords."
+    - "Forgetting that the manual database must exist (mandb)."
+  de:
+    - "Nach einem ganzen Satz suchen; apropos trifft einzelne Stichwörter."
+    - "Vergessen, dass die Handbuch-Datenbank existieren muss (mandb)."
+when:
+  en: "When you know the task but not the command name."
+  de: "Wenn du die Aufgabe kennst, aber nicht den Befehlsnamen."
+related: [man, whatis]
+man: apropos
+archwiki: "https://wiki.archlinux.org/title/Man_page"
