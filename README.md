@@ -1,5 +1,7 @@
 # LinuxShell Academy
 
+[![Downloads](https://img.shields.io/github/downloads/Natrium11-sudo/linuxshell-academy/total?label=Downloads)](https://github.com/Natrium11-sudo/linuxshell-academy/releases)
+
 Learn the Linux command line by doing — on Arch Linux, Fedora or Ubuntu — in a terminal UI, completely offline, inside a simulated shell that cannot touch your real system.
 
 ![LinuxShell Academy home screen](docs/screenshots/home.png)
